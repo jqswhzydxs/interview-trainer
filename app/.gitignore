@@ -1,0 +1,16 @@
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/.npm-cache/
+frontend/dist/
+data/*.db*
+data/*.log
+data/server-*.pid
+data/server-*.json
+.env
+tests/artifacts/
+_verification/
+data/backups/
+data/images/

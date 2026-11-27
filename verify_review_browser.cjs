@@ -1,0 +1,106 @@
+/* node verify_review_browser.cjs [Playwright模块目录] [浏览器exe路径] */
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require(process.argv[2]||'playwright');
+const out=path.join(__dirname,'_verification/review');fs.mkdirSync(out,{recursive:true});
+const report={checks:[],errors:[],externalRequests:[]};
+function check(name,value=true){assert(value,name);report.checks.push(name);}
+const url=pathToFileURL(path.join(__dirname,'面试随机刷题.html')).href;
+const at=date=>new Date(date+'T04:00:00Z');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.argv[3]||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1000},timezoneId:'Asia/Singapore',acceptDownloads:true});
+  const page=await context.newPage();page.setDefaultTimeout(7000);await page.clock.setFixedTime(at('2026-11-23'));
+  page.on('pageerror',e=>report.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))report.externalRequests.push(r.url());});
+  await page.goto(url);
+  const ids=await page.evaluate(()=>({a:BANK.find(q=>q.topics.includes('J06')).id,b:BANK.find(q=>q.topics.includes('J08')).id,c:BANK.find(q=>q.resume&&q.c==='agent'&&q.sources[q.primary].brief).id}));
+  await page.evaluate(({a})=>{localStorage.clear();localStorage.setItem(STORAGE_KEY,JSON.stringify({view:'resume',views:{resume:{...defaults('resume'),current:a}},progress:{[a]:{viewed:true,status:'mastered'}},daily:{'2026-11-22':[a]}}));},ids);await page.reload();
+  check('旧版掌握状态和查看记录保留，不自动生成打卡',await page.evaluate(a=>state.progress[a].status==='mastered'&&state.daily['2026-11-22'].includes(a)&&ReviewModel.onDay(state.checkins,day()).length===0,ids.a));
+  check('本地日期按设备时区',await page.evaluate(()=>day())==='2026-11-23');
+  const info=async id=>page.evaluate(id=>ReviewModel.summary(state.checkins,id,day()),id);
+  const select=async id=>page.evaluate(id=>{switchView('resume');changeFilter({scope:'全部简历',search:'',topic:'',frequency:'all',weak:false,current:id});},id);
+  await page.locator('#checkin').click();let s=await info(ids.a);
+  check('无需展开答案即可打卡，首次安排明天',s.count===1&&s.nextDate==='2026-11-24'&&!await page.locator('#answer').isVisible());
+  check('当天按钮禁用，累计次数可见',await page.locator('#checkin').isDisabled()&&(await page.locator('#checkin-box').textContent()).includes('累计打卡 1 次'));
+  await page.evaluate(id=>performCheckin(id),ids.a);check('重复操作不会增加次数',(await info(ids.a)).count===1);
+  await page.reload();check('刷新恢复打卡记录且不重复计数',(await info(ids.a)).count===1&&await page.locator('#checkin').isDisabled());
+  await page.locator('#search').fill('J06');await page.waitForTimeout(220);await page.locator('[data-scope="质管平台"]').click();
+  await page.locator('[data-scope="协同优化平台"]').click();
+  check('同题跨项目共享当天打卡和累计次数',await page.evaluate(()=>currentState().current)===ids.a&&(await info(ids.a)).count===1&&await page.locator('#checkin').isDisabled());
+  await page.locator('#undo-checkin').click();check('撤销首次打卡同步移出复习计划',(await info(ids.a)).count===0&&(await info(ids.a)).nextDate===null);
+  await page.locator('#checkin').click();await select(ids.b);await page.locator('#checkin').click();
+  check('打卡独立于已查看和已掌握',await page.evaluate(id=>!state.progress[id]?.viewed&&!state.progress[id]?.status,ids.b));
+  await page.locator('#toggle-answer').click();check('查看答案不追加打卡',(await info(ids.b)).count===1);
+  await page.locator('[data-view="review"]').click();await page.locator('[data-review-tab="history"]').click();
+  check('每日记录列出当天去重题目',await page.locator('[data-review-id]').count()===2&&(await page.locator('#history-total').textContent()).includes('当天共打卡 2 题'));
+  await page.screenshot({path:path.join(out,'checkin-history-desktop.png'),fullPage:true});
+  await page.clock.setFixedTime(new Date('2026-11-24T00:01:00+08:00'));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  check('跨午夜自动刷新复习清单，不增加打卡',await page.locator('#reminder-list li').count()===2&&(await info(ids.a)).count===1);
+  await page.reload();check('打开页面直接显示到期题目清单',await page.locator('#reminder-list li').count()===2&&(await page.locator('#reminder-title').textContent()).includes('2 道题'));
+  check('已掌握题仍参加间隔复习',await page.evaluate(id=>reviewSnapshot().due.some(e=>e.id===id)&&state.progress[id].status==='mastered',ids.a));
+  await page.locator('#start-review').click();const first=await page.evaluate(()=>currentState().current);await page.locator('#checkin').click();
+  check('记住了完成到期复习，推进至两天后',(await info(first)).nextDate==='2026-11-26'&&(await info(first)).stage===1);
+  check('完成后当前答案可继续阅读且清单即时减少',await page.evaluate(()=>pool().length)===1&&await page.locator('#next').isEnabled());
+  await page.locator('#next').click();const second=await page.evaluate(()=>currentState().current);
+  check('下一题进入剩余待复习题，不跳过',first!==second&&[ids.a,ids.b].includes(second));
+  const priorStatus=await page.evaluate(id=>state.progress[id]?.status,second);
+  await page.locator('#forgot').click();check('没记住安排明天，标为待巩固但不计成功打卡',(await info(second)).nextDate==='2026-11-25'&&(await info(second)).count===1&&await page.evaluate(id=>state.progress[id].status==='weak',second));
+  await page.locator('#undo-forgot').click();check('撤销忘记恢复原复习安排与掌握状态',(await info(second)).nextDate==='2026-11-24'&&await page.evaluate(id=>state.progress[id]?.status,second)===priorStatus);
+  await page.locator('#forgot').click();
+  await select(ids.c);await page.locator('#toggle-answer').click();await page.locator('#answer .full-answer>summary').click();
+  await page.locator('#answer [data-checkin-action="checkin"]').click();
+  check('长答案底部也可打卡，完整解析保持展开',await page.locator('#answer .full-answer').evaluate(e=>e.open)&&(await info(ids.c)).count===1);
+  await page.clock.setFixedTime(at('2026-11-25'));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await select(first);await page.locator('#checkin').click();
+  check('提前练习增加每日记录，保持原到期日',(await info(first)).nextDate==='2026-11-26'&&(await info(first)).kinds['2026-11-25']==='practice');
+  await page.clock.setFixedTime(at('2026-11-30'));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.evaluate(id=>startDueReview(id),first);
+  check('逾期题显示逾期天数并优先排列',(await page.locator('#review-list').textContent()).includes('逾期')&&(await info(first)).overdueDays===4);
+  await page.locator('#checkin').click();check('逾期完成仅推进一阶段，从实际日期安排',(await info(first)).nextDate==='2026-12-04'&&(await info(first)).stage===2&&(await info(first)).count===4);
+  await page.locator('#undo-checkin').click();check('撤销到期打卡恢复逾期状态',(await info(first)).nextDate==='2026-11-26'&&(await info(first)).count===3);
+  await page.locator('#checkin').click();
+  await page.locator('[data-review-tab="all"]').click();await page.locator('#review-module').selectOption('algo');
+  check('复习模块筛选有清晰空状态',await page.locator('#empty').isVisible());
+  await page.locator('#review-module').selectOption('all');await page.locator('#review-scope').selectOption('质管平台');
+  await page.locator('#review-search').fill('J06');await page.waitForTimeout(220);
+  check('复习项目、模块与知识点搜索可组合',await page.evaluate(()=>pool().length>0&&pool().every(q=>q.topics.includes('J06'))));
+  await page.locator('#review-search').fill('');await page.waitForTimeout(220);await page.locator('#review-scope').selectOption('全部范围');
+  await page.waitForTimeout(200);
+  await page.screenshot({path:path.join(out,'review-plan-desktop.png'),fullPage:true});
+  await page.locator('.backup-tools>summary').click();
+  const downloadPromise=page.waitForEvent('download');await page.locator('#export-learning').click();const download=await downloadPromise;
+  const backupPath=path.join(out,'learning-backup.json');await download.saveAs(backupPath);const backup=JSON.parse(fs.readFileSync(backupPath,'utf8'));
+  check('可导出打卡、复习和既有掌握状态',backup.format==='interview-notebook-backup'&&backup.state.checkins.records[first]&&backup.state.progress[ids.a]);
+  await page.locator('#import-file').setInputFiles(backupPath);await page.waitForTimeout(100);
+  await page.locator('#import-file').setInputFiles(backupPath);await page.waitForTimeout(100);
+  check('重复导入合并记录，不叠加打卡次数',(await info(first)).count===4);
+  const invalid=path.join(out,'invalid.json');fs.writeFileSync(invalid,'not json');await page.locator('#import-file').setInputFiles(invalid);await page.waitForTimeout(100);
+  check('无效导入提示错误并保留现有数据',(await page.locator('#notice').textContent()).includes('不是有效 JSON')&&(await info(first)).count===4);
+  await page.locator('[data-review-tab="history"]').click();await page.locator('#history-date').fill('2026-11-23');await page.locator('#history-date').dispatchEvent('change');
+  check('历史日期可查询当时打卡题目',await page.locator('[data-review-id]').count()===2);
+  await page.clock.setFixedTime(at('2027-02-01'));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await select(ids.b);await page.locator('#toggle-answer').click();
+  await page.evaluate(()=>{switchView('review');updateReview({tab:'history',date:'2026-11-23'});});
+  check('打卡历史不随旧版查看记录的 45 天清理而消失',await page.locator('[data-review-id]').count()===2);
+  for(const width of [375,390,768,1024,1440]){await page.setViewportSize({width,height:900});check(`复习页 ${width}px 无横向溢出`,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+  await page.setViewportSize({width:390,height:844});await page.locator('[data-review-tab="due"]').click();await page.waitForTimeout(200);await page.screenshot({path:path.join(out,'review-mobile.png'),fullPage:true});
+  await page.locator('[data-review-tab="history"]').focus();await page.keyboard.press('Enter');check('复习入口支持键盘操作',await page.locator('[data-review-tab="history"]').getAttribute('aria-pressed')==='true');
+  await page.evaluate(()=>{const old=JSON.parse(localStorage.getItem(STORAGE_KEY));delete old.checkins;localStorage.setItem(STORAGE_KEY,JSON.stringify(old));});await page.reload();
+  check('独立保存打卡，旧版页面保存学习状态也不会清空新记录',(await info(first)).count===4);
+  // 新浏览器导入，既有记录不依赖旧浏览器的 localStorage。
+  const other=await browser.newContext({timezoneId:'Asia/Singapore'});const op=await other.newPage();await op.clock.setFixedTime(at('2026-11-30'));await op.goto(url);await op.locator('[data-view="review"]').click();await op.locator('#import-file').setInputFiles(backupPath);await op.waitForTimeout(150);
+  check('新浏览器导入可恢复打卡次数、计划和掌握状态',await op.evaluate(({id,a})=>ReviewModel.summary(state.checkins,id,day()).count===4&&state.progress[a].viewed,{id:first,a:ids.a}));
+  // 不在题库中的历史题目也应保留；安全处理外部 JSON。
+  const orphan=JSON.parse(JSON.stringify(backup));orphan.state.checkins.records['q-removed-question']={'2026-11-23':{checked:true}};
+  const orphanPath=path.join(out,'orphan-backup.json');fs.writeFileSync(orphanPath,JSON.stringify(orphan));await op.locator('#import-file').setInputFiles(orphanPath);await op.waitForTimeout(100);await op.evaluate(()=>updateReview({tab:'history',date:'2026-11-23'}));
+  check('题库外历史题目明确标记并保留打卡',await op.locator('[data-review-id="q-removed-question"]').isDisabled()&&(await op.locator('#review-list').textContent()).includes('暂不在当前题库'));
+  await op.evaluate(()=>{state.checkins=ReviewModel.empty();for(const q of BANK.slice(0,10))state.checkins=ReviewModel.checkin(state.checkins,q.id,'2026-11-20').book;save();updateReview({tab:'due',scope:'全部范围',module:'all',search:''});});
+  check('较长的复习清单分页展示',await op.locator('[data-review-id]').count()===8&&(await op.locator('#review-pagination').textContent()).includes('1/2'));
+  for(let i=0;i<8;i++)await op.locator('#next').click();
+  check('顺序切题后目录自动跟随到所在页',(await op.locator('#review-pagination').textContent()).includes('2/2')&&await op.locator('[data-review-id][aria-pressed="true"]').count()===1);
+  await other.close();
+  const west=await browser.newContext({timezoneId:'America/Los_Angeles'});const wp=await west.newPage();await wp.clock.setFixedTime(new Date('2026-11-23T00:30:00Z'));await wp.goto(url);await wp.locator('#checkin').click();
+  check('非 UTC 时区按本地日打卡，不提前跨天',await wp.evaluate(()=>day()==='2026-11-22'&&ReviewModel.onDay(state.checkins,'2026-11-22').length===1));await west.close();
+  check('新增功能无脚本错误',report.errors.length===0);check('新增功能仍可完全离线',report.externalRequests.length===0);
+  await context.close();report.result='PASS';
+ }catch(error){report.result='FAIL';report.failure=error.stack;throw error;}
+ finally{fs.writeFileSync(path.join(out,'browser-validation.json'),JSON.stringify(report,null,2));await browser.close();console.log(JSON.stringify(report,null,2));}
+})();

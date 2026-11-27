@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "description": "仅含虚构演示数据。个人配置放在被忽略的 private/notes.local.json。",
+  "files": [
+    {"key": "example-questions", "path": "示例题库.md", "aliases": [], "required": true, "role": "questions", "module": "db"},
+    {"key": "example-resume", "path": "示例简历.md", "aliases": [], "required": true, "role": "resume", "module": ""},
+    {"key": "example-index", "path": "知识点索引.md", "aliases": [], "required": true, "role": "resume_index", "module": ""}
+  ]
+}

@@ -1,0 +1,45 @@
+# Secrets and all local inputs / generated state
+.env
+.env.*
+!.env.example
+.privacy-markers.json
+private/
+local/
+*.local.json
+app/data/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pdf
+*.docx
+*.zip
+/面试随机刷题.html
+/bank_report.json
+/简历/
+/面试题/
+/项目学习/
+/output/
+/tmp/
+
+# Dependencies, build products and test artifacts
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.npm-cache/
+dist/
+artifacts/
+_verification/
+_shots/
+screenshots/
+
+# Personal validation reports copied from the old workspace
+app/docs/数据缺口核对清单.md
+app/docs/protected-inputs.json
+app/docs/verification.md
+app/docs/resume-verification.md
+app/docs/image-verification.md
+app/docs/sync-performance.md

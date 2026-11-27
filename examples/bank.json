@@ -1,0 +1,156 @@
+{
+  "version": 3,
+  "questions": [
+    {
+      "id": "q-e7885293803382a522d0",
+      "q": "什么是事务？",
+      "c": "db",
+      "f": "high",
+      "topics": [
+        "K01"
+      ],
+      "sources": [
+        {
+          "file": "示例题库.md",
+          "line": 3,
+          "end": 6,
+          "section": "示例题库 / 什么是事务？",
+          "markdown": "事务把一组数据库操作作为一个整体提交或回滚。",
+          "brief": "",
+          "raw": "## 什么是事务？\n\n事务把一组数据库操作作为一个整体提交或回滚。\n",
+          "kind": "heading",
+          "missing": ""
+        }
+      ],
+      "resume": true,
+      "primary": 0
+    },
+    {
+      "id": "q-710620d27e0774ce3ce4",
+      "q": "什么是幂等性？",
+      "c": "arch",
+      "f": "high",
+      "topics": [
+        "K01"
+      ],
+      "sources": [
+        {
+          "file": "示例题库.md",
+          "line": 7,
+          "end": 10,
+          "section": "示例题库 / 什么是幂等性？",
+          "markdown": "同一请求重复执行多次，业务结果与执行一次相同。",
+          "brief": "",
+          "raw": "## 什么是幂等性？\n\n同一请求重复执行多次，业务结果与执行一次相同。\n",
+          "kind": "heading",
+          "missing": ""
+        }
+      ],
+      "resume": true,
+      "primary": 0
+    },
+    {
+      "id": "q-1f4fbc530061fc355c94",
+      "q": "为什么需要结构化输出？",
+      "c": "llm",
+      "f": "high",
+      "topics": [
+        "K01"
+      ],
+      "sources": [
+        {
+          "file": "示例题库.md",
+          "line": 11,
+          "end": 13,
+          "section": "示例题库 / 为什么需要结构化输出？",
+          "markdown": "结构化输出便于程序解析字段，并对模型结果执行类型和必填项校验。",
+          "brief": "",
+          "raw": "## 为什么需要结构化输出？\n\n结构化输出便于程序解析字段，并对模型结果执行类型和必填项校验。",
+          "kind": "heading",
+          "missing": ""
+        }
+      ],
+      "resume": true,
+      "primary": 0
+    }
+  ],
+  "topics": [
+    {
+      "id": "K01",
+      "ids": [
+        "q-e7885293803382a522d0",
+        "q-710620d27e0774ce3ce4",
+        "q-1f4fbc530061fc355c94"
+      ]
+    }
+  ],
+  "categories": [
+    "软件基础"
+  ],
+  "modules": [
+    [
+      "java",
+      "Java",
+      "#C0562E"
+    ],
+    [
+      "db",
+      "数据库",
+      "#0E7A72"
+    ],
+    [
+      "cs",
+      "计算机基础",
+      "#2C5E8F"
+    ],
+    [
+      "arch",
+      "架构设计",
+      "#6C4FA0"
+    ],
+    [
+      "tool",
+      "工具命令",
+      "#7A6B2F"
+    ],
+    [
+      "agent",
+      "AI·Agent",
+      "#B3475E"
+    ],
+    [
+      "rag",
+      "AI·RAG",
+      "#2E8A5E"
+    ],
+    [
+      "toolcall",
+      "AI·工具调用",
+      "#C07B2E"
+    ],
+    [
+      "llm",
+      "AI·模型工程",
+      "#4263A0"
+    ],
+    [
+      "langchain",
+      "AI·LangChain",
+      "#6B7B2F"
+    ],
+    [
+      "agentarch",
+      "AI·Agent工程",
+      "#8A5FA8"
+    ],
+    [
+      "algo",
+      "算法手撕",
+      "#A84B8A"
+    ]
+  ],
+  "report": {
+    "allQuestions": 3,
+    "synthetic": true
+  }
+}
