@@ -14,12 +14,15 @@ ID = re.compile(r"^q-[a-zA-Z0-9-]{1,80}$")
 
 
 def normalize(payload):
+    if payload.get("version") == 3:
+        from backend.backup.v3 import normalize as normalize_v3
+        return normalize_v3(payload)
     if (
         payload.get("format")
         not in ("interview-notebook-backup", "interview-study-backup")
-        or payload.get("version") != 1
+        or payload.get("version") not in (1, 2)
     ):
-        raise ValueError("请选择旧页面或本应用导出的版本 1 JSON 备份")
+        raise ValueError("请选择旧页面版本 1 或本应用版本 1/2 JSON 备份")
     state = payload.get("state", {})
     if (
         not isinstance(state, dict)
@@ -64,6 +67,11 @@ def normalize(payload):
             )
         else:
             anomalies.append(dict(kind="invalid_daily", day=day))
+    if payload["version"] == 2:
+        from backend.review.event_backup import validate, transport_records
+        learning = validate(payload.get("learning"))
+        if transport_records(learning) != records:
+            raise ValueError("v2 每日投影与事件事实不一致")
     return dict(
         progress=progress,
         records=records,
@@ -82,15 +90,24 @@ def fingerprint(payload):
 
 
 def preview(session, payload):
+    from backend.backup import v3
+    if v3.supported(session):
+        return v3.preview(session, payload)
     from backend.images.backup import validate_images
     validate_images(payload.get("images"))
     clean = normalize(payload)
+    if payload["version"] == 2:
+        from backend.review.event_backup import check_conflicts, preview_records
+        check_conflicts(session, payload["learning"])
+        clean["records"] = preview_records(session, payload["learning"])
     known = set(session.scalars(select(Question.id).where(Question.active)))
     ids = (
         set(clean["progress"])
         | set(clean["records"])
         | {i for ids in clean["daily"].values() for i in ids}
     )
+    if payload["version"] == 2:
+        ids |= {e["question_id"] for e in payload["learning"]["events"]}
     new_checkins, duplicate, new_progress, duplicate_events = 0, 0, 0, 0
     for identity, p in clean["progress"].items():
         prior = session.get(LearningProgress, identity)
@@ -123,7 +140,12 @@ def preview(session, payload):
     )
 
 
-def merge(session, payload, digest):
+def merge(session, payload, digest, expected_target=None):
+    from backend.backup import v3
+    if v3.supported(session):
+        return v3.merge(session, payload, digest, expected_target)
+    from backend.review.events import require_ready, append_legacy_delta
+    require_ready(session)
     if fingerprint(payload) != digest:
         raise ValueError("备份已变化，请重新预览后确认")
     report = preview(session, payload)
@@ -144,17 +166,25 @@ def merge(session, payload, digest):
         for identity in ids:
             if not session.get(AnswerView, (identity, day)):
                 session.add(AnswerView(question_id=identity, day=day))
-    for identity, days in clean["records"].items():
-        for day, r in days.items():
-            prior = session.get(Checkin, (identity, day))
-            if prior:
-                prior.checked = prior.checked or r["checked"]
-                if not prior.forgotten and r["forgotten"]:
-                    prior.forgotten = True
-                    prior.prior_status = r["prior_status"]
-            else:
-                session.add(Checkin(question_id=identity, day=day, **r))
-        refresh_schedule(session, identity)
+    if payload["version"] == 2:
+        from backend.review.event_backup import merge as merge_events
+        from backend.review.replay import rebuild
+        merge_events(session, payload["learning"])
+        for identity in {e["question_id"] for e in payload["learning"]["events"]}:
+            rebuild(session, identity)
+    else:
+        for identity, days in clean["records"].items():
+            for day, r in days.items():
+                append_legacy_delta(session, identity, day, r, "legacy-import")
+                prior = session.get(Checkin, (identity, day))
+                if prior:
+                    prior.checked = prior.checked or r["checked"]
+                    if not prior.forgotten and r["forgotten"]:
+                        prior.forgotten = True
+                        prior.prior_status = r["prior_status"]
+                else:
+                    session.add(Checkin(question_id=identity, day=day, **r))
+            refresh_schedule(session, identity)
     # Preserve legacy positions verbatim, allowing the Vue store to adapt recognized fields.
     preferences = clean["preferences"]
     if not isinstance(preferences, dict):
@@ -192,12 +222,19 @@ def merge(session, payload, digest):
 
 
 def export(session):
+    from backend.backup import v3
+    if v3.supported(session):
+        return v3.export(session)
+    from backend.review.events import require_ready
+    from backend.review.event_backup import export as export_events
+    require_ready(session)
     records = {}
     for r in session.scalars(
         select(Checkin).order_by(Checkin.question_id, Checkin.day)
     ):
         records.setdefault(r.question_id, {})[r.day] = dict(
-            checked=r.checked, forgotten=r.forgotten, priorStatus=r.prior_status
+            checked=r.checked, forgotten=r.forgotten,
+            priorStatus=r.prior_status if r.forgotten else "",
         )
     daily = {}
     for v in session.scalars(
@@ -206,7 +243,8 @@ def export(session):
         daily.setdefault(v.day, []).append(v.question_id)
     return dict(
         format="interview-study-backup",
-        version=1,
+        version=2,
+        learning=export_events(session),
         exportedAt=datetime.now(timezone.utc).isoformat(),
         state=dict(
             progress={

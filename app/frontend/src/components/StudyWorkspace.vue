@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useLearningStore } from '../stores/learning'
 import { useCatalogStore } from '../stores/catalog'
 import { useUiStore } from '../stores/ui'
 import { useReviewStore } from '../stores/review'
 import type { TreeNode } from '../types'
+import type { Rating } from '../review/types'
 import CatalogTree from './CatalogTree.vue'
 import MobileCatalogDrawer from './MobileCatalogDrawer.vue'
 import FilterBar from './FilterBar.vue'
@@ -16,6 +17,22 @@ const learning = useLearningStore(),
   catalog = useCatalogStore(),
   ui = useUiStore(),
   review = useReviewStore()
+watch([() => learning.current?.id, () => review.capabilities?.policy.policy_revision], async () => {
+  if (learning.current && review.capabilities?.typed_rating) {
+    try { await review.loadState(learning.current.id) } catch (error) { ui.error = error instanceof Error ? error.message : '读取评分状态失败' }
+  }
+}, { immediate: true })
+async function ratingAction(action: 'rate' | 'retract' | 'retry' | 'cancel', rating?: Rating) {
+  if (!learning.current) return
+  const id = learning.current.id
+  if (action === 'rate') await review.submitRating(id, rating!)
+  else if (action === 'retract') await review.retractRating(id)
+  else if (action === 'retry') await review.retryRating(id)
+  else await review.cancelRating(id)
+  await learning.refreshCurrent()
+  await review.refresh()
+  ui.notice = '评分记录与复习安排已更新。'
+}
 const tree = computed(() =>
   catalog.tree(learning.view === 'resume' ? 'resume' : 'all', learning.pref.filters.scope),
 )
@@ -25,9 +42,22 @@ const selected = computed(
 const selectedTopic = computed(() =>
   catalog.data.topics.find((t) => t.id === learning.pref.filters.topic),
 )
-const projects = computed(() => [...new Set(catalog.data.questions.map(q => q.details?.project_name).filter((p): p is string => !!p))])
-const technicalModules = computed(() => [...new Set(catalog.data.questions.map(q => q.details?.module).filter((p): p is string => !!p))])
+const projects = computed(() => [
+  ...new Set(
+    catalog.data.questions.map((q) => q.details?.project_name).filter((p): p is string => !!p),
+  ),
+])
+const technicalModules = computed(() => [
+  ...new Set(catalog.data.questions.map((q) => q.details?.module).filter((p): p is string => !!p)),
+])
 const total = computed(() => new Set(tree.value.flatMap((t) => t.ids)).size)
+const catalogQuestions = computed(() =>
+  catalog.data.questions.map((q) => ({
+    id: q.id,
+    title: q.title,
+    progress: catalog.data.progress[q.id],
+  })),
+)
 async function choose(n: TreeNode) {
   await learning.choose(n)
 }
@@ -39,6 +69,7 @@ async function checkin(action: string) {
   if (!learning.current) return
   await review.act(learning.current.id, action)
   await learning.refreshCurrent()
+  await review.loadState(learning.current.id)
   ui.notice =
     action === 'checkin' ? '今日打卡已保存，复习计划已更新。' : '学习记录与复习计划已更新。'
 }
@@ -63,10 +94,11 @@ const selectedLabel = computed(
 )
 </script>
 <template>
-  <div class="study-layout" :class="{ single: learning.view === 'review' }">
-    <aside v-if="learning.view !== 'review'" class="desktop-catalog">
+  <div class="study-layout catalog-layout" :class="{ single: learning.view === 'review' }">
+    <aside v-if="learning.view !== 'review'" class="desktop-catalog catalog-panel">
       <CatalogTree
         :nodes="tree"
+        :questions="catalogQuestions"
         :selected="selected"
         :current="learning.current?.id || null"
         :total="total"
@@ -79,6 +111,7 @@ const selectedLabel = computed(
       <MobileCatalogDrawer v-if="learning.view !== 'review'" v-slot="{ close }"
         ><CatalogTree
           :nodes="tree"
+          :questions="catalogQuestions"
           :selected="selected"
           :current="learning.current?.id || null"
           :total="total"
@@ -132,11 +165,47 @@ const selectedLabel = computed(
         @change="ui.run(() => learning.filter($event))"
         @reset="ui.run(() => learning.reset())"
       >
-      <div v-if="projects.length || technicalModules.length" class="import-filters">
-        <label>题型<select :value="learning.pref.filters.kind || ''" @change="ui.run(() => learning.filter({ kind: ($event.target as HTMLSelectElement).value }))"><option value="">全部题型</option><option value="knowledge">八股题</option><option value="project_scenario">项目场景题</option><option value="algorithm">算法题</option></select></label>
-        <label>项目<select :value="learning.pref.filters.project_name || ''" @change="ui.run(() => learning.filter({ project_name: ($event.target as HTMLSelectElement).value }))"><option value="">全部项目</option><option v-for="project in projects" :key="project">{{ project }}</option></select></label>
-        <label>技术模块<select :value="learning.pref.filters.technical_module || ''" @change="ui.run(() => learning.filter({ technical_module: ($event.target as HTMLSelectElement).value }))"><option value="">全部技术模块</option><option v-for="name in technicalModules" :key="name">{{ name }}</option></select></label>
-      </div>
+        <div v-if="projects.length || technicalModules.length" class="import-filters">
+          <label
+            >题型<select
+              :value="learning.pref.filters.kind || ''"
+              @change="
+                ui.run(() => learning.filter({ kind: ($event.target as HTMLSelectElement).value }))
+              "
+            >
+              <option value="">全部题型</option>
+              <option value="knowledge">八股题</option>
+              <option value="project_scenario">项目场景题</option>
+              <option value="algorithm">算法题</option>
+            </select></label
+          >
+          <label
+            >项目<select
+              :value="learning.pref.filters.project_name || ''"
+              @change="
+                ui.run(() =>
+                  learning.filter({ project_name: ($event.target as HTMLSelectElement).value }),
+                )
+              "
+            >
+              <option value="">全部项目</option>
+              <option v-for="project in projects" :key="project">{{ project }}</option>
+            </select></label
+          >
+          <label
+            >技术模块<select
+              :value="learning.pref.filters.technical_module || ''"
+              @change="
+                ui.run(() =>
+                  learning.filter({ technical_module: ($event.target as HTMLSelectElement).value }),
+                )
+              "
+            >
+              <option value="">全部技术模块</option>
+              <option v-for="name in technicalModules" :key="name">{{ name }}</option>
+            </select></label
+          >
+        </div>
       </FilterBar>
       <div class="study-toolbar">
         <div>
@@ -170,10 +239,18 @@ const selectedLabel = computed(
         :question="learning.current"
         :show="learning.showAnswer"
         :busy="ui.busy"
+        :review-state="review.states[learning.current.id]"
+        :fsrs="review.isFsrs"
+        :review-readonly="review.readOnly || review.states[learning.current.id]?.policy.policy_revision !== review.capabilities?.policy.policy_revision"
+        :review-pending="!!review.pendingRatings[learning.current.id]"
         :module="catalog.data.modules.find((m) => m[0] === learning.current?.module)?.[1] || ''"
         @answer="ui.run(() => learning.toggleAnswer())"
         @progress="ui.run(() => learning.progress($event))"
         @review="ui.run(() => checkin($event))"
+        @rate="ui.run(() => ratingAction('rate', $event))"
+        @retract="ui.run(() => ratingAction('retract'))"
+        @retry-rating="ui.run(() => ratingAction('retry'))"
+        @cancel-rating="ui.run(() => ratingAction('cancel'))"
       /><EmptyState
         v-else
         :title="selectedTopic?.status === '暂无专属原题' ? '暂无专属原题' : '当前筛选下没有题目'"

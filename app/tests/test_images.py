@@ -179,7 +179,7 @@ def test_image_backup_roundtrip_and_validation(sync_app):
     assert preview.status_code == 200, preview.text
     restored = client.post(
         "/api/backup/import",
-        json={"payload": payload, "digest": preview.json()["digest"]},
+        json={"payload": payload, "digest": preview.json()["digest"], "target_digest": preview.json().get('target_digest')},
     )
     assert restored.status_code == 200, restored.text
     url = service.resolve(scope)["references"]["图.png"]["url"]

@@ -26,6 +26,8 @@ def progress_action(session, identity, action):
             session.add(AnswerView(question_id=identity, day=today()))
     else:
         progress.status = {"weak": "weak", "mastered": "mastered", "clear": ""}[action]
+        from backend.review.mastery import manual_change
+        manual_change(session, identity)
     return dict(viewed=progress.viewed, status=progress.status)
 
 
@@ -37,8 +39,8 @@ def save_setting(session, key, value):
         session.add(AppSetting(key=key, value=value))
 
 
-def navigate(session, filters: Filters, mode: str, current: str | None, delta: int):
-    pool = [q["id"] for q in filtered(session, filters)]
+def navigate(session, filters: Filters, mode: str, current: str | None, delta: int, pool_override=None):
+    pool = [q["id"] for q in filtered(session, filters)] if pool_override is None else pool_override
     if not pool:
         return dict(id=None, index=0, total=0, round=0)
     if mode == "sequential":

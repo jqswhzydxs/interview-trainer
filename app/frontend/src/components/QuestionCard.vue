@@ -7,6 +7,8 @@ import SourcePanel from './SourcePanel.vue'
 import ResumeRelationPanel from './ResumeRelationPanel.vue'
 import MasteryActions from './MasteryActions.vue'
 import CheckinPanel from './CheckinPanel.vue'
+import RatingPanel from './RatingPanel.vue'
+import type { QuestionReviewState, Rating } from '../review/types'
 import AlgorithmAnswer from './AlgorithmAnswer.vue'
 import { safeExternalUrl } from '../utils/links'
 const props = defineProps<{
@@ -14,8 +16,12 @@ const props = defineProps<{
   show: boolean
   busy: boolean
   module: string
+  reviewState?: QuestionReviewState
+  fsrs?: boolean
+  reviewReadonly?: boolean
+  reviewPending?: boolean
 }>()
-defineEmits<{ answer: []; progress: [action: string]; review: [action: string] }>()
+defineEmits<{ answer: []; progress: [action: string]; review: [action: string]; rate: [rating: Rating]; retract: []; retryRating: []; cancelRating: [] }>()
 const source = ref(props.question.primary_source)
 watch(
   () => [props.question.id, props.question.sources.map((s) => s.id).join(',')],
@@ -57,11 +63,13 @@ watch(
         @change="$emit('progress', $event)"
       />
     </div>
-    <CheckinPanel
+    <RatingPanel v-if="fsrs && reviewState" :state="reviewState" :busy="busy" :readonly="reviewReadonly" :pending="reviewPending" @rate="$emit('rate', $event)" @retract="$emit('retract')" @retry="$emit('retryRating')" @cancel="$emit('cancelRating')" />
+    <p v-else-if="fsrs" role="status">正在读取本题评分状态…</p>
+    <CheckinPanel v-else
       :review="question.review"
       :busy="busy"
       @action="$emit('review', $event)"
-    /><ResumeRelationPanel :topics="question.topics" /><SourcePanel
+    /><p v-if="!fsrs && reviewState?.active_rating" class="muted">旧撤销会撤销当日标记的全部原因，包括相应四级评分；另一类独立旧记录保留。</p><ResumeRelationPanel :topics="question.topics" /><SourcePanel
       :sources="question.sources"
       :selected="source"
       @select="source = $event"

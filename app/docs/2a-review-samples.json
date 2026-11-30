@@ -1,0 +1,911 @@
+{
+  "format": "interview-knowledge-review-samples",
+  "version": 1,
+  "status": "2A 方案及人工审核候选样本已提交，未实施",
+  "run_id": "20261130T012458166447Z-bb33360d",
+  "created_date_singapore": "2026-11-30",
+  "prepared_by_kind": "AI-assisted document preparation",
+  "human_review": "未发生",
+  "reviewer": null,
+  "external_model_call": false,
+  "execution": {
+    "application": "未运行",
+    "tests": "未运行",
+    "experiments": "未运行",
+    "migration": "未运行",
+    "benchmark": "未运行"
+  },
+  "counting": {
+    "grounded_question_candidates": 3,
+    "unverified_legacy_label_candidates": 1,
+    "synthetic_scenarios": 11,
+    "total_relation_candidates": 15,
+    "note": "descriptive artifact counts, not accuracy/approval/test pass metrics"
+  },
+  "contract_version": "knowledge-contract-v1-proposed",
+  "disclaimer": "All statuses are pending human review, including intentionally invalid inputs. This is not an importable approved publication/archive. Document placeholders are not registered production IDs. Structural rejection expectations are future tests, never current results.",
+  "source_hash_rule": {
+    "file_sha256": "SHA256 of raw file bytes",
+    "excerpt_sha256": "SHA256 of UTF-8 LF-joined 1-based inclusive lines with one final LF",
+    "bank_snapshot_version": "format version 3, not a running BankVersion ID",
+    "synthetic": "hash only the embedded literal; no circular self-file hash"
+  },
+  "source_inventory": {
+    "examples/bank.json": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+    "examples/notes/示例题库.md": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+    "examples/notes/知识点索引.md": "5cb33f69c6df3a0b16d6192a15345e8c6c95f4aaa0178e84505aa1a8af622470",
+    "examples/notes/示例简历.md": "3f4279dd122601a837eea4a78bcebbf783c7d1fc0d797ba4e717955fef436cf7"
+  },
+  "sources": [
+    {
+      "id": "P-Q1",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/notes/示例题库.md",
+      "start_line": 3,
+      "end_line": 5,
+      "excerpt": "## 什么是事务？\n\n事务把一组数据库操作作为一个整体提交或回滚。\n",
+      "file_sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+      "excerpt_sha256": "7385d671469448069e7cd2110f538c445fe7d9f58571753a1915ef1937cb7688",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval"
+    },
+    {
+      "id": "P-Q2",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/notes/示例题库.md",
+      "start_line": 7,
+      "end_line": 9,
+      "excerpt": "## 什么是幂等性？\n\n同一请求重复执行多次，业务结果与执行一次相同。\n",
+      "file_sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+      "excerpt_sha256": "1790b42a0f09ce83c5ca18fd49a496521d9fecd4d7ec5a710fb95d965dc33b0e",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval"
+    },
+    {
+      "id": "P-Q3",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/notes/示例题库.md",
+      "start_line": 11,
+      "end_line": 13,
+      "excerpt": "## 为什么需要结构化输出？\n\n结构化输出便于程序解析字段，并对模型结果执行类型和必填项校验。\n",
+      "file_sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+      "excerpt_sha256": "9f0f5f41b8b79df307e482cba1c9f9e5b85c9a311438fced2f8cd1d66d6f62e9",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval"
+    },
+    {
+      "id": "P-INDEX",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/notes/知识点索引.md",
+      "start_line": 7,
+      "end_line": 7,
+      "excerpt": "- **K01 应用开发基础**｜必要前置知识｜依据：示例基础技能\n",
+      "file_sha256": "5cb33f69c6df3a0b16d6192a15345e8c6c95f4aaa0178e84505aa1a8af622470",
+      "excerpt_sha256": "f3353471860f9057e9235dc8e1621c54b2dcd4fb7203e91eb640187229df9818",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "5cb33f69c6df3a0b16d6192a15345e8c6c95f4aaa0178e84505aa1a8af622470"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval"
+    },
+    {
+      "id": "P-RESUME",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/notes/示例简历.md",
+      "start_line": 3,
+      "end_line": 5,
+      "excerpt": "这是用于软件演示的合成数据，不代表任何真实个人。\n\n示例基础技能：Python、数据库事务、接口幂等和模型结构化输出。\n",
+      "file_sha256": "3f4279dd122601a837eea4a78bcebbf783c7d1fc0d797ba4e717955fef436cf7",
+      "excerpt_sha256": "0f1b8fca7feef16de1c9efa36d61b0132db657a4561d0873734f69af51a65fed",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "3f4279dd122601a837eea4a78bcebbf783c7d1fc0d797ba4e717955fef436cf7"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval"
+    },
+    {
+      "id": "P-UID1",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/bank.json",
+      "start_line": 5,
+      "end_line": 5,
+      "excerpt": "      \"id\": \"q-e7885293803382a522d0\",\n",
+      "file_sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+      "excerpt_sha256": "25ff5e2d20b86b346ae755391259d928086faae0fd32eb2aae26cb84b7a4b85d",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval",
+      "json_pointer": "/questions/0/id"
+    },
+    {
+      "id": "P-UID2",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/bank.json",
+      "start_line": 29,
+      "end_line": 29,
+      "excerpt": "      \"id\": \"q-710620d27e0774ce3ce4\",\n",
+      "file_sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+      "excerpt_sha256": "f03f2c0663783c7823795931ab4d1d81b40e689b6c2adac66164c81bd3964d70",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval",
+      "json_pointer": "/questions/1/id"
+    },
+    {
+      "id": "P-UID3",
+      "nature": "existing_public_fictional_file",
+      "file": "examples/bank.json",
+      "start_line": 53,
+      "end_line": 53,
+      "excerpt": "      \"id\": \"q-1f4fbc530061fc355c94\",\n",
+      "file_sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+      "excerpt_sha256": "c2208a8bf92f91a1f79aec9919f86b85c2af9bc1cfbbe6b0ab028acc2b145e8a",
+      "source_version": {
+        "kind": "file_sha256",
+        "value": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce"
+      },
+      "bank_version_id": null,
+      "verification": "literal source location only; not human semantic approval",
+      "json_pointer": "/questions/2/id"
+    },
+    {
+      "id": "S-BOUNDARY",
+      "nature": "explicit_synthetic_fixture",
+      "file": "app/docs/2a-review-samples.json",
+      "json_pointer": "/synthetic_fixture/text",
+      "start_line": 1,
+      "end_line": 6,
+      "excerpt": "# 明确合成的边界前提，不是现有题库或真实简历\n合成知识A与合成知识B均为公开测试概念；仅在未来测试中假定A为B的先修。\n合成知识A与合成知识B可以另作related_to去重场景；不证明真实学科关系。\nfixture-resume-a 的合成项目A演示数据库事务。\nfixture-resume-b 的合成私有知识只属于B。\n公开合成岗位要求A要求接口具备幂等性；它不是现实岗位要求。\n",
+      "excerpt_sha256": "bdbcf0b053681dabf9f35d257c85d310ee1b901ecc536c4b1b9c3ac828758fcb",
+      "file_sha256": null,
+      "source_version": {
+        "kind": "synthetic_literal_v1",
+        "value": "2a-boundaries-v1"
+      },
+      "verification": "invented future test premises; no human review or real resume"
+    }
+  ],
+  "synthetic_fixture": {
+    "id": "2a-boundaries-v1",
+    "text": "# 明确合成的边界前提，不是现有题库或真实简历\n合成知识A与合成知识B均为公开测试概念；仅在未来测试中假定A为B的先修。\n合成知识A与合成知识B可以另作related_to去重场景；不证明真实学科关系。\nfixture-resume-a 的合成项目A演示数据库事务。\nfixture-resume-b 的合成私有知识只属于B。\n公开合成岗位要求A要求接口具备幂等性；它不是现实岗位要求。\n",
+    "nature": "explicit fictional future test premises; no private data"
+  },
+  "nodes": [
+    {
+      "id": "candidate:knowledge:transaction",
+      "type": "knowledge",
+      "candidate_name": "数据库事务",
+      "aliases": [
+        "事务"
+      ],
+      "domain": "database",
+      "scope": "public",
+      "source_refs": [
+        "P-Q1"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "candidate:knowledge:idempotency",
+      "type": "knowledge",
+      "candidate_name": "接口幂等性",
+      "aliases": [
+        "幂等性",
+        "请求幂等性"
+      ],
+      "domain": "api-design",
+      "scope": "public",
+      "source_refs": [
+        "P-Q2"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "candidate:knowledge:structured-output",
+      "type": "knowledge",
+      "candidate_name": "模型结构化输出",
+      "aliases": [
+        "结构化输出"
+      ],
+      "domain": "llm-output",
+      "scope": "public",
+      "source_refs": [
+        "P-Q3"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "candidate:knowledge:application-foundation",
+      "type": "knowledge",
+      "candidate_name": "应用开发基础",
+      "aliases": [],
+      "domain": "software-foundation",
+      "scope": "public",
+      "source_refs": [
+        "P-INDEX"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "legacy_references": [
+        {
+          "catalog_topic_id": "K01",
+          "kind": "unverified_legacy_index_label"
+        }
+      ]
+    },
+    {
+      "id": "candidate:knowledge:synthetic-a",
+      "type": "knowledge",
+      "candidate_name": "合成知识A",
+      "aliases": [
+        "Fixture A"
+      ],
+      "domain": "synthetic",
+      "scope": "public",
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "candidate:knowledge:synthetic-b",
+      "type": "knowledge",
+      "candidate_name": "合成知识B",
+      "aliases": [
+        "Fixture B"
+      ],
+      "domain": "synthetic",
+      "scope": "public",
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "candidate:knowledge:private-b",
+      "type": "knowledge",
+      "candidate_name": "合成简历B私有知识",
+      "aliases": [],
+      "domain": "synthetic",
+      "scope": "resume:fixture-resume-b",
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "id_status": "document placeholder; not registered production identity",
+      "review_status": "待人工审核",
+      "reviewer": null
+    },
+    {
+      "id": "q-e7885293803382a522d0",
+      "type": "question",
+      "external_kind": "catalog_question",
+      "external_uid": "q-e7885293803382a522d0",
+      "title_snapshot": "什么是事务？",
+      "scope": "public",
+      "source_refs": [
+        "P-Q1",
+        "P-UID1"
+      ],
+      "bank_snapshot_format_version": 3,
+      "bank_version_id": null,
+      "id_status": "existing UID in public snapshot; no database lookup performed"
+    },
+    {
+      "id": "q-710620d27e0774ce3ce4",
+      "type": "question",
+      "external_kind": "catalog_question",
+      "external_uid": "q-710620d27e0774ce3ce4",
+      "title_snapshot": "什么是幂等性？",
+      "scope": "public",
+      "source_refs": [
+        "P-Q2",
+        "P-UID2"
+      ],
+      "bank_snapshot_format_version": 3,
+      "bank_version_id": null,
+      "id_status": "existing UID in public snapshot; no database lookup performed"
+    },
+    {
+      "id": "q-1f4fbc530061fc355c94",
+      "type": "question",
+      "external_kind": "catalog_question",
+      "external_uid": "q-1f4fbc530061fc355c94",
+      "title_snapshot": "为什么需要结构化输出？",
+      "scope": "public",
+      "source_refs": [
+        "P-Q3",
+        "P-UID3"
+      ],
+      "bank_snapshot_format_version": 3,
+      "bank_version_id": null,
+      "id_status": "existing UID in public snapshot; no database lookup performed"
+    },
+    {
+      "id": "fixture:project:a",
+      "type": "project",
+      "scope": "resume:fixture-resume-a",
+      "owner_resume_id": "fixture-resume-a",
+      "name": "合成项目A",
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "id_status": "explicit synthetic; no such uploaded resume asserted"
+    },
+    {
+      "id": "fixture:requirement:a",
+      "type": "requirement",
+      "scope": "public",
+      "name": "公开合成岗位要求A",
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "id_status": "explicit synthetic; no real job advertisement asserted"
+    }
+  ],
+  "candidates": [
+    {
+      "sample_id": "2A-P01",
+      "nature": "grounded_public_candidate",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-e7885293803382a522d0",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q1",
+        "P-UID1"
+      ],
+      "candidate_reason": "题面和答案直接解释数据库事务，可提议关联数据库事务。",
+      "known_ambiguities": "“事务”别名须限制在数据库命名空间；并不覆盖所有事务隔离细节。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "用户逐条核对后才可接受并发布；当前不发布。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-P02",
+      "nature": "grounded_public_candidate",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:idempotency",
+          "name": "接口幂等性",
+          "aliases": [
+            "幂等性",
+            "请求幂等性"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-710620d27e0774ce3ce4",
+        "to_id": "candidate:knowledge:idempotency",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q2",
+        "P-UID2"
+      ],
+      "candidate_reason": "答案以同一请求重复执行的业务结果解释幂等性。",
+      "known_ambiguities": "接口幂等性名称是规范化建议；未证明消息系统或所有数学幂等性的范围。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "用户核对名称/别名/来源后才可接受。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-P03",
+      "nature": "grounded_public_candidate",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:structured-output",
+          "name": "模型结构化输出",
+          "aliases": [
+            "结构化输出"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-1f4fbc530061fc355c94",
+        "to_id": "candidate:knowledge:structured-output",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q3",
+        "P-UID3"
+      ],
+      "candidate_reason": "答案明确说明字段解析及类型和必填校验。",
+      "known_ambiguities": "不把JSON、JSON Schema或Pydantic自动当同义词；未给出这些格式/库的依据。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "用户核对后才可接受；不能推断先修关系。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-L01",
+      "nature": "existing_public_label_unverified_inference",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:application-foundation",
+          "name": "应用开发基础",
+          "aliases": []
+        },
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "prerequisite",
+        "from_id": "candidate:knowledge:application-foundation",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "public",
+        "direction": "prerequisite -> dependent"
+      },
+      "source_refs": [
+        "P-INDEX",
+        "P-Q1"
+      ],
+      "candidate_reason": "旧索引把K01标为“必要前置知识”，故收录为待审歧义样本。",
+      "known_ambiguities": "原文未指定K01先于数据库事务；这是候选推断，不是已审核依赖。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "阻止以此证据发布先修；需补具体来源并重新人工审核。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B01",
+      "nature": "synthetic_boundary_using_public_input",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:idempotency",
+          "name": "接口幂等性",
+          "aliases": [
+            "幂等性",
+            "请求幂等性"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-710620d27e0774ce3ce4",
+        "to_id": "candidate:knowledge:idempotency",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q2",
+        "P-UID2"
+      ],
+      "candidate_reason": "同一题另以别名“请求幂等性”提交相同关系。",
+      "known_ambiguities": "别名解析不是语义自动合并；需已确认的别名版本。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "规范化后重复键只对应一条有效关系；不同证据可经人工修订并入，不生成双边。",
+      "scenario": {
+        "submitted_alias": "请求幂等性",
+        "assumed_existing_candidate": "2A-P02",
+        "premise": "future duplicate/alias test only"
+      }
+    },
+    {
+      "sample_id": "2A-B02",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        },
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "prerequisite",
+        "from_id": "candidate:knowledge:transaction",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "public",
+        "direction": "prerequisite -> dependent"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "故意构造先修自环以验证门禁。",
+      "known_ambiguities": "无真实知识结论。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "候选结构校验拒绝SELF_LOOP；不落发布版本。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B03",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:synthetic-b",
+          "name": "合成知识B",
+          "aliases": [
+            "Fixture B"
+          ]
+        },
+        {
+          "id": "candidate:knowledge:synthetic-a",
+          "name": "合成知识A",
+          "aliases": [
+            "Fixture A"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "prerequisite",
+        "from_id": "candidate:knowledge:synthetic-b",
+        "to_id": "candidate:knowledge:synthetic-a",
+        "scope": "public",
+        "direction": "prerequisite -> dependent"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "未来测试先放入A→B，再尝试B→A。",
+      "known_ambiguities": "A→B只是测试前提；本轮没有已审核或已发布关系。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "整批/增量发布均拒绝PREREQUISITE_CYCLE，活动版本和审核原记录不变。",
+      "scenario": {
+        "future_setup": {
+          "type": "prerequisite",
+          "from_id": "candidate:knowledge:synthetic-a",
+          "to_id": "candidate:knowledge:synthetic-b"
+        },
+        "setup_status": "not run; simulated review in future engineering tests, not a human result",
+        "batch_variant": "A->B and B->A in the same candidate release"
+      }
+    },
+    {
+      "sample_id": "2A-B04",
+      "nature": "synthetic_boundary_using_public_input",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-e7885293803382a522d0",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q1",
+        "P-UID1"
+      ],
+      "candidate_reason": "在公开副本中提交错误摘要，模拟失效或篡改来源。",
+      "known_ambiguities": "真实P-Q1摘要在sources保留正确值；只有未来注入字段被改。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "拒绝SOURCE_HASH_MISMATCH或SOURCE_STALE；目标摘要不变；合法旧历史仍可保留显示失效。",
+      "scenario": {
+        "future_mutation": "replace submitted source excerpt_sha256 on a copy",
+        "mutated_value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "actual_file_modified": false
+      }
+    },
+    {
+      "sample_id": "2A-B05",
+      "nature": "synthetic_boundary_using_public_input",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:structured-output",
+          "name": "模型结构化输出",
+          "aliases": [
+            "结构化输出"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "q-1f4fbc530061fc355c94",
+        "to_id": "candidate:knowledge:structured-output",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "P-Q3",
+        "P-UID3"
+      ],
+      "candidate_reason": "模拟已审核关系的题目从下一题库版本移除，再回滚题库。",
+      "known_ambiguities": "本轮原题没有移除，既有关系也尚未审核。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "保留原UID/关系/审核历史；当前视图标QUESTION_RETIRED不可用；恢复相同来源后可重建可用视图，不重建ID。",
+      "scenario": {
+        "future_catalog_operation": "retire question, then restore exact original source snapshot",
+        "actual_file_modified": false
+      }
+    },
+    {
+      "sample_id": "2A-B06",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:private-b",
+          "name": "合成简历B私有知识",
+          "aliases": []
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "fixture:project:a",
+        "to_id": "candidate:knowledge:private-b",
+        "scope": "resume:fixture-resume-a",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "故意让A项目指向B私有知识点。",
+      "known_ambiguities": "两个resume ID都是虚构占位，不是用户真实简历。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "拒绝OWNERSHIP_VIOLATION；公开/其他简历查询不可见，错误不泄露B内容。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B07",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "fixture:project:a",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "故意把私有项目的关系标成public。",
+      "known_ambiguities": "公共知识点可被私有关系引用，但不能使私有项目公开。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "拒绝SCOPE_MISMATCH；同一端点对在所属resume范围可另作正常候选。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B08",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:idempotency",
+          "name": "接口幂等性",
+          "aliases": [
+            "幂等性",
+            "请求幂等性"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "fixture:requirement:a",
+        "to_id": "q-e7885293803382a522d0",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "合成岗位要求本意关联接口幂等性，但故意把covers目标错设成题目，以验证端点门禁。",
+      "known_ambiguities": "岗位要求文本不授权任意端点类型。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "拒绝INVALID_ENDPOINT_TYPES，不影响原候选或活动版本。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B09",
+      "nature": "explicit_synthetic_boundary",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:synthetic-b",
+          "name": "合成知识B",
+          "aliases": [
+            "Fixture B"
+          ]
+        },
+        {
+          "id": "candidate:knowledge:synthetic-a",
+          "name": "合成知识A",
+          "aliases": [
+            "Fixture A"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "related_to",
+        "from_id": "candidate:knowledge:synthetic-b",
+        "to_id": "candidate:knowledge:synthetic-a",
+        "scope": "public",
+        "direction": "symmetric; canonicalize sorted endpoint IDs"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "演示无向相关关系的端点排序及反向重复检查。",
+      "known_ambiguities": "合成相关性不是对真实知识的判断；related_to不参与先修拓扑。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "排序为同一无向键；反向重复拒绝/提示已有关系，不能形成两条有效边。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B10",
+      "nature": "explicit_synthetic_positive",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:transaction",
+          "name": "数据库事务",
+          "aliases": [
+            "事务"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "fixture:project:a",
+        "to_id": "candidate:knowledge:transaction",
+        "scope": "resume:fixture-resume-a",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "演示私有项目覆盖公共知识点，但边仍属A。",
+      "known_ambiguities": "合成项目不是示例简历中实际存在的项目，不可借此补全真实简历。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "仅归属A且经人工确认后可发布到A私有版本；公共图/简历B始终不可见。",
+      "scenario": null
+    },
+    {
+      "sample_id": "2A-B11",
+      "nature": "explicit_synthetic_positive",
+      "knowledge_candidates": [
+        {
+          "id": "candidate:knowledge:idempotency",
+          "name": "接口幂等性",
+          "aliases": [
+            "幂等性",
+            "请求幂等性"
+          ]
+        }
+      ],
+      "relation": {
+        "type": "covers",
+        "from_id": "fixture:requirement:a",
+        "to_id": "candidate:knowledge:idempotency",
+        "scope": "public",
+        "direction": "subject -> knowledge"
+      },
+      "source_refs": [
+        "S-BOUNDARY"
+      ],
+      "candidate_reason": "演示一条明确要求接口幂等性的合成岗位要求。",
+      "known_ambiguities": "不是实际招聘信息，不证明任何岗位相关收益。",
+      "review_status": "待人工审核",
+      "reviewer": null,
+      "reviewed_at": null,
+      "approved_revision": null,
+      "expected_future_handling": "用户确认端点/依据后可纳入合成验收版本；真实业务须另给真实授权来源。",
+      "scenario": null
+    }
+  ],
+  "measurements": {
+    "candidate_coverage": "未测量；未来固定3题分母单列",
+    "human_outcomes": "未审核",
+    "relation_accuracy": "未测量；不以AI自审为标签",
+    "engineering_correctness": "未运行",
+    "performance": "未测量",
+    "actual_learning_gain": "未测量"
+  },
+  "evidence": {
+    "source_inventory": "app/artifacts/2a/20261130T012458166447Z-bb33360d/source-inventory-before.json",
+    "frozen_public_sources": "app/artifacts/2a/20261130T012458166447Z-bb33360d/source-baseline/examples/",
+    "proposal": "app/docs/2a-knowledge-proposal.md",
+    "scope": "document/source inspection only"
+  }
+}

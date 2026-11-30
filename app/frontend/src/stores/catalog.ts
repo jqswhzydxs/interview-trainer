@@ -15,7 +15,6 @@ export const useCatalogStore = defineStore('catalog', () => {
     settings: {},
     review: { today: '', due: [], planned: [], history: {} },
   })
-  const questions = computed(() => new Map(data.value.questions.map((q) => [q.id, q])))
   const mastered = computed(
     () =>
       data.value.questions.filter((q) => data.value.progress[q.id]?.status === 'mastered').length,
@@ -25,14 +24,7 @@ export const useCatalogStore = defineStore('catalog', () => {
   )
   async function refresh() {
     data.value = await api('/catalog/bootstrap')
-    useReviewStore().data = data.value.review
-  }
-  function metrics(ids: string[]) {
-    return {
-      total: ids.length,
-      viewed: ids.filter((i) => data.value.progress[i]?.viewed).length,
-      mastered: ids.filter((i) => data.value.progress[i]?.status === 'mastered').length,
-    }
+    await useReviewStore().refresh()
   }
   function tree(view: 'all' | 'resume', scope: string): TreeNode[] {
     if (view === 'all') {
@@ -67,5 +59,5 @@ export const useCatalogStore = defineStore('catalog', () => {
     }
     return [...categories.values()]
   }
-  return { data, questions, mastered, viewed, refresh, metrics, tree }
+  return { data, mastered, viewed, refresh, tree }
 })

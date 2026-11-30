@@ -34,9 +34,17 @@ def progress(identity: str, body: Action, db=Depends(engine)):
 
 @router.post("/navigate")
 def navigate(body: Navigation, db=Depends(engine)):
+    from backend.review import online
+    from backend.review.registry import profiles
+    rows, snapshot = online.catalog_pool(db, body.filters)
     with writing(db) as session:
+        current = online.capture(session)
+        modern = current['policy']['profile_id'] != profiles()['fixed']['id']
+        if modern and (online.snapshot_hash(current) != online.snapshot_hash(snapshot) or current['local_day'] != snapshot['local_day']):
+            raise online.ReviewError('FACTS_CHANGED', '题库或计划已变化，请刷新')
         return service.navigate(
-            session, body.filters, body.mode, body.current, body.delta
+            session, body.filters, body.mode, body.current, body.delta,
+            pool_override=[q['id'] for q in rows] if modern else None,
         )
 
 

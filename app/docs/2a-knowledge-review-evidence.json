@@ -1,0 +1,67 @@
+{
+  "run_id": "20261130T070043236822Z-2f8d427b",
+  "date_singapore": "2026-11-30",
+  "decision": "D-013",
+  "status": "需定向修订后复核；关键选择待用户确认，2A实施未开放",
+  "scope": "static proposal review only",
+  "submission_run_id": "20261130T012458166447Z-bb33360d",
+  "submission_files": {
+    "app/docs/2a-knowledge-proposal.md": "5dabcbf65a4c93cc2f8f4da300f37fb616fba8b3aa7a5345cb7b6fc5d3579be9",
+    "app/docs/2a-review-samples.json": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e"
+  },
+  "review_methods": ["coordinator source review", "independent domain static review", "independent backup static review", "independent file/JSON/SHA256/AST verification"],
+  "static_verification": {
+    "command": "app/.venv/Scripts/python.exe -B app/artifacts/2a-review/20261130T070043236822Z-2f8d427b/static_review.py begin",
+    "exit_code": 0,
+    "matched_checks": 42,
+    "issues": [],
+    "submission_manifest_files": 51,
+    "submission_checksum_entries": 52,
+    "preserved_existing_sources": 426,
+    "delivered_sources_matched": 429,
+    "public_files": 4,
+    "literal_citations": 9,
+    "migration_file_head": "0009",
+    "database_head": "未查询",
+    "note": "静态文档审计，不是业务测试或人工语义批准"
+  },
+  "samples": {
+    "grounded_public_candidates": 3,
+    "unverified_legacy_inferences": 1,
+    "synthetic_scenarios": 11,
+    "total": 15,
+    "human_review": "未发生",
+    "no_fabricated_approval_records": true,
+    "actual_prerequisite_related_positive_labels": "尚缺，不用合成标签冒充"
+  },
+  "findings": [
+    {"id": "PLAN-2A-001", "priority": "P2", "status": "待修订", "summary": "明确私有题目当前标题/答案内容hash、归属及存在性进入证据、当前视图与发布CAS"},
+    {"id": "PLAN-2A-002", "priority": "P2", "status": "待修订及确认", "summary": "明确canonical端点停用时既有关系、merge目标和历史回滚行为"},
+    {"id": "PLAN-2A-003", "priority": "P2", "status": "待修订", "summary": "收窄旧reader对伪装旧head归档的拒绝保证，未来reader成套验证真实schema及知识闭包"},
+    {"id": "NOTE-2A-001", "priority": "P3", "status": "待勘误", "summary": "SourceDocument.id是字符串，QuestionSource.id为整数"}
+  ],
+  "pending_user_decisions": ["P2A-01 身份/技术", "P2A-02 关系/停用可用性", "P2A-03 人工审核", "P2A-04 备份/候选迁移", "P2A-05 整份简历删除和自动备份保留边界", "P2A-06 单题删除是否保留失效审核摘录"],
+  "execution": {
+    "application": "未运行",
+    "tests": {"status": "未运行", "passed": null, "failed": null, "skipped": null},
+    "experiments": "未运行",
+    "benchmarks": "未运行",
+    "migrations": "未运行",
+    "database_connections": 0,
+    "dependency_installation": false,
+    "external_model_calls": false,
+    "git_stage_or_commit": false,
+    "static_tool_correction": "首次审计访问部分既有节点不存在的reviewer字段而中断；修正文档审计脚本后重新完成核对，不算应用测试"
+  },
+  "preserved": ["D-012及一期验收", "C1-C5及冻结C4", "原提案和待审样本", "旧归档", "应用/测试/迁移/依赖", "用户已有修改"],
+  "artifacts": {
+    "root": "app/artifacts/2a-review/20261130T070043236822Z-2f8d427b",
+    "static_result": "static-verification.json",
+    "source_before": "source-inventory-before.json",
+    "source_after": "source-inventory-after.json",
+    "preservation": "preservation-audit.json",
+    "seal": "checksums.sha256"
+  },
+  "stage_gate": {"stage1": "已验收，保持D-012", "2A": "提案修订/确认，实施未开放", "2B_and_later": "未开放"},
+  "resume_claim_boundary": "可描述知识关系版本化设计与待审核样本准备；不可声称已实现图谱、人工准确率、学习或性能收益"
+}

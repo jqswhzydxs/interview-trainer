@@ -11,9 +11,24 @@ if context.is_offline_mode():
     with context.begin_transaction():
         context.run_migrations()
 else:
-    with make_engine().connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=Base.metadata, render_as_batch=True
-        )
-        with context.begin_transaction():
-            context.run_migrations()
+    from backend.migration_backup import backup_before_migration
+    engine = make_engine()
+    try:
+        backup_before_migration(engine)
+        with engine.connect() as connection:
+            # Python sqlite3 does not begin a transaction for DDL by default.
+            # An explicit reservation makes a failed schema upgrade fully retryable.
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+            context.configure(
+                connection=connection, target_metadata=Base.metadata, render_as_batch=True
+            )
+            with context.begin_transaction():
+                context.run_migrations()
+            connection.commit()
+        # Deliberately outside the frozen DDL migration: resumable application work.
+        from sqlalchemy import inspect
+        if inspect(engine).has_table("learning_event_backfill"):
+            from backend.review.events import backfill
+            backfill(engine)
+    finally:
+        engine.dispose()

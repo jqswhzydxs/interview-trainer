@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, useId } from 'vue'
 import MarkdownContent from './MarkdownContent.vue'
+import SegmentedControl from './SegmentedControl.vue'
 import type { DirectoryOption } from '../resume/types'
 const props = defineProps<{
   title?: string
@@ -41,10 +42,14 @@ onMounted(() => titleInput.value?.focus())
       <option value="">未分类</option>
       <option v-for="d in directories" :key="d.id" :value="d.id">{{ d.path }}</option>
     </select>
-    <div class="resume-actions" aria-label="Markdown 编辑模式">
-      <button type="button" :aria-pressed="!preview" @click="preview = false">编辑答案</button>
-      <button type="button" :aria-pressed="preview" @click="preview = true">预览答案</button>
-    </div>
+    <SegmentedControl
+      v-model="preview"
+      label="Markdown 编辑模式"
+      :options="[
+        { value: false, label: '编辑答案' },
+        { value: true, label: '预览答案' },
+      ]"
+    />
     <label :for="id + '-answer'">Markdown 答案</label>
     <textarea
       v-show="!preview"

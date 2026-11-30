@@ -72,7 +72,9 @@ function setup() {
   return w
 }
 function button(w: ReturnType<typeof mount>, name: string) {
-  const b = w.findAll('button').find((b) => b.text() === name)
+  const b = w
+    .findAll('button')
+    .find((b) => b.text() === name || b.attributes('aria-label') === name)
   if (!b) throw new Error('Missing button: ' + name)
   return b
 }
@@ -155,6 +157,56 @@ afterEach(() => {
 })
 
 describe('resume notebook', () => {
+  it('uses a collapsible directory tree with descendant counts and local question links', async () => {
+    const doc = docs[0]!
+    doc.directories.push(
+      { ...doc.directories[0]!, id: 'child', parent_id: 'a-d', name: '事务专题', position: 1 },
+      { ...doc.directories[0]!, id: 'empty', name: '待整理', position: 2 },
+    )
+    doc.questions.push(
+      {
+        ...clone(doc.questions[0]!),
+        id: 'child-q',
+        directory_id: 'child',
+        title: '事务隔离级别？',
+      },
+      { ...clone(doc.questions[0]!), id: 'loose-q', directory_id: null, title: '未分类追问' },
+    )
+    const w = setup()
+    await flushPromises()
+    const catalog = w.get('#resume-directory-panel')
+    expect(catalog.get('.catalog-heading').text()).toContain('3 题')
+    expect(catalog.get('[data-node-id="a-d"] .branch-count').text()).toBe('2')
+    expect(catalog.get('[data-node-id="empty"] .branch-count').text()).toBe('0')
+    await click(w, '事务专题')
+    expect(w.findAll('.resume-question h3').map((h) => h.text())).toEqual(['事务隔离级别？'])
+    expect(catalog.get('[data-node-id="a-d"] > details').attributes('open')).toBeDefined()
+    await catalog.get('[data-node-id="uncategorized"] .catalog-question').trigger('click')
+    await flushPromises()
+    expect(w.findAll('.resume-question h3').map((h) => h.text())).toEqual(['未分类追问'])
+    expect(w.emitted('open')).toBeUndefined()
+    await click(w, '全部题目')
+    expect(w.findAll('.resume-question')).toHaveLength(3)
+  })
+
+  it('keeps directory and search navigation disabled until a question draft is closed', async () => {
+    const w = setup()
+    await flushPromises()
+    await click(w, '编辑题目')
+    expect(w.findAll('#resume-directory-panel .catalog-tree button').length).toBeGreaterThan(0)
+    expect(
+      w
+        .findAll('#resume-directory-panel .catalog-tree nav button')
+        .every((b) => b.attributes('disabled') !== undefined),
+    ).toBe(true)
+    expect(w.get('#resume-search').attributes('disabled')).toBeDefined()
+    await click(w, '取消编辑')
+    await click(w, '未分类')
+    expect(w.findAll('.resume-question')).toHaveLength(0)
+    await click(w, '全部题目')
+    expect(w.findAll('.resume-question')).toHaveLength(1)
+  })
+
   it('shows an empty state and Markdown-only upload control', async () => {
     docs = []
     const w = setup()

@@ -1,6 +1,8 @@
 import os
 import shutil
 import subprocess
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 import pytest
 from alembic import command
@@ -87,3 +89,44 @@ def engine(baseline, tmp_path):
 def client(engine):
     with TestClient(create_app(engine)) as client:
         yield client
+
+
+@pytest.fixture(scope="session")
+def public_baseline(tmp_path_factory):
+    """Frozen fictional catalog; never reads the ignored personal baseline."""
+    database = tmp_path_factory.mktemp("public-baseline") / "study.db"
+    examples = ROOT.parent / "examples/notes"
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("DATABASE_URL", "sqlite:///" + database.as_posix())
+        patch.setenv("NOTES_ROOT", str(examples))
+        patch.setenv("NOTES_SYNC_CONFIG", str(ROOT / "importer/notes.json"))
+        patch.setenv("BANK_SNAPSHOT", str(ROOT.parent / "examples/bank.json"))
+        patch.delenv("PROJECT_LINKS_FILE", raising=False)
+        patch.setattr(old, "BASE", examples)
+        patch.setattr(old, "INDEX", examples / "知识点索引.md")
+        patch.setattr(old, "RESUME", examples / "示例简历.md")
+        command.upgrade(Config(str(ROOT / "alembic.ini")), "head")
+        db = make_engine("sqlite:///" + database.as_posix())
+        try:
+            with writing(db) as session:
+                publish(session)
+                from sqlalchemy import select
+                from backend.catalog.models import CatalogNode, Question, QuestionCatalogNode
+                session.add(CatalogNode(id="public-all", parent_id=None, name="公开练习", module="example", position=99))
+                session.flush()
+                for position, identity in enumerate(session.scalars(select(Question.id))):
+                    session.add(QuestionCatalogNode(question_id=identity, node_id="public-all", position=position))
+        finally:
+            db.dispose()
+    return database
+
+
+@pytest.fixture
+def public_engine(public_baseline, tmp_path):
+    database = tmp_path / "public-study.db"
+    # SQLite backup includes committed WAL pages even while other handles exist.
+    with closing(sqlite3.connect(public_baseline)) as source, closing(sqlite3.connect(database)) as target:
+        source.backup(target)
+    db = make_engine("sqlite:///" + database.as_posix())
+    yield db
+    db.dispose()

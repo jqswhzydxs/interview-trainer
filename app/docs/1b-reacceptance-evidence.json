@@ -1,0 +1,220 @@
+{
+  "schema": "coordinator-reacceptance-v1",
+  "phase": "1B",
+  "status": "accepted",
+  "decision": "D-009",
+  "reviewed_at_utc": "2026-11-29T05:15:50.073256+00:00",
+  "run_id": "20261129T050839391Z-022a5729",
+  "raw_artifacts": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-reacceptance\\20261129T050839391Z-022a5729",
+  "closed_issues": [
+    "ACC-1B-001",
+    "ACC-1B-002"
+  ],
+  "config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+  "baseline_schema_version": 2,
+  "state_schema_version": 1,
+  "independent_public_tests": {
+    "total": 217,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 217,
+    "new_fix_regressions": 93,
+    "previous_1b_and_public": 124,
+    "wall_seconds": 27.51516690000426
+  },
+  "submitter_full_suite_verified_from_xml": {
+    "total": 403,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 6,
+    "passed": 397
+  },
+  "independent_full_suite_rerun": false,
+  "submitter_red_regressions_verified": {
+    "total": 91,
+    "failed": 64,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 27
+  },
+  "submission_archive_verification": {
+    "files": 148,
+    "mismatches": [],
+    "checksum_sha256": "492f84c4fd3701b6b17917703f8bac20e0f4b6535f4f45d59452ea32978b90ec"
+  },
+  "source_hash_verification": {
+    "files": 11,
+    "mismatches": []
+  },
+  "source_hashes": {
+    "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+    "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+    "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993",
+    "backend/review/fsrs_profile_v1.json": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+    "backend/requirements.txt": "c094c2a4d5965d0f0dfef3ff84131ca5a9ddd786bd4490efb4193b7e128cff2b",
+    "backend/requirements.lock.txt": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748",
+    "scripts/replay_learning.py": "15ecc4d816898e4d185c75e5a2a808ca1d01ca6d4f9bb66dd4994d9bb7aff5f7",
+    "tests/test_learning_reuse_boundaries.py": "01b92492ad86371bc43c8074c1ff4c59b1d78ced3e7afa330bd7120b3b64994c",
+    "tests/test_learning_baseline_seal.py": "b270716a6a79d020d8e7b148820a0f6bbad8f75dbd7d834a570bc92c7bc8666f",
+    "tests/fixtures/public-1a-v2.json": "b85f3f3d7d6e50510a78311e52f37abd82feec8b41ac8e75b75c4ceea4504667",
+    "tests/fixtures/fsrs-public-paired-v1.json": "4b16b4df2031c825ff7007fafdf69752d885ad9fbdcaff9437d543de233fe56d"
+  },
+  "original_archive_verification": {
+    "1b/20261128T164100441338Z-1b": {
+      "files": 214,
+      "mismatches": [],
+      "checksum_sha256": "29895a93e0f26f859bd319d71a07005b6592860f5d45235d79fdd43c0ccd419d"
+    },
+    "1b-acceptance/20261128T171256377Z-333c9903": {
+      "files": 421,
+      "mismatches": [],
+      "checksum_sha256": "572bb2717772490bb1f627a654ba8cf925451e669258a30e40deaeadf0e761e8"
+    }
+  },
+  "history_and_scope": {
+    "implementation_preservation": {
+      "files": 266,
+      "changed": [
+        "PLANS.md",
+        "app/backend/review/fsrs_adapter.py",
+        "app/backend/review/offline_replay.py",
+        "app/backend/review/offline_report.py",
+        "app/docs/1b-work-log.md",
+        "app/docs/architecture.md"
+      ],
+      "unchanged": 260,
+      "missing": []
+    },
+    "D008_row_sha256": "046c885a59cbcd89ee218f5d0691f39b02f0599cc32eb308695f3403717d72bc",
+    "independent_rejections": 12,
+    "first_acceptance_document_sha256": "e502fe096a50f01181f50f3274a4369a61b0cb25fb01de773a5a12807bd03a60",
+    "first_acceptance_evidence_sha256": "af06221f916b634e383d22d0bc297eb907a8266b437cf415e687997ae4f893ad",
+    "fix_evidence_sha256": "f9ae816c1e130983f54af2604bea721eec78447f4eb283e0c4bd9324ddad93e4",
+    "source_hashes": {
+      "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+      "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+      "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993",
+      "backend/review/fsrs_profile_v1.json": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+      "backend/requirements.txt": "c094c2a4d5965d0f0dfef3ff84131ca5a9ddd786bd4490efb4193b7e128cff2b",
+      "backend/requirements.lock.txt": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748",
+      "scripts/replay_learning.py": "15ecc4d816898e4d185c75e5a2a808ca1d01ca6d4f9bb66dd4994d9bb7aff5f7",
+      "tests/test_learning_reuse_boundaries.py": "01b92492ad86371bc43c8074c1ff4c59b1d78ced3e7afa330bd7120b3b64994c",
+      "tests/test_learning_baseline_seal.py": "b270716a6a79d020d8e7b148820a0f6bbad8f75dbd7d834a570bc92c7bc8666f",
+      "tests/fixtures/public-1a-v2.json": "b85f3f3d7d6e50510a78311e52f37abd82feec8b41ac8e75b75c4ceea4504667",
+      "tests/fixtures/fsrs-public-paired-v1.json": "4b16b4df2031c825ff7007fafdf69752d885ad9fbdcaff9437d543de233fe56d"
+    },
+    "config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+  },
+  "independent_verification": {
+    "status": "passed",
+    "nature": "public synthetic only",
+    "database_access": "forbidden",
+    "cases": [
+      {
+        "name": "replay-cross-config-previous-zero-suffix",
+        "status": "rejected",
+        "error": "Previous state/config version mismatch"
+      },
+      {
+        "name": "replay-cross-config-adapter",
+        "status": "rejected",
+        "error": "Adapter configuration does not match requested profile"
+      },
+      {
+        "name": "incremental-inner-question_uid-zero-suffix",
+        "status": "rejected",
+        "error": "State identity/version mismatch"
+      },
+      {
+        "name": "incremental-inner-profile_hash-zero-suffix",
+        "status": "rejected",
+        "error": "State identity/version mismatch"
+      },
+      {
+        "name": "manifest-window-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-window-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-cutoff-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-cutoff-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-run-id-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-run-id-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "old-unsealed-v1-explicit-rejection",
+        "status": "rejected",
+        "error": "Missing baseline body seal or required files; freeze a new v2 baseline (v1 is unsupported)"
+      },
+      {
+        "name": "manifest-change-before-publication",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      }
+    ],
+    "config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+    "baseline_schema_version": 2,
+    "state_schema_version": 1,
+    "uid_count": 200,
+    "all_per_question_states_equal": true,
+    "business_hash": "ddfe6961d8f26f3a4b01d8ece6efe4dbb5591ee28bc00ac2794ccb71cf36ca99",
+    "zero_suffix_equal": true,
+    "full_incremental_equal": true,
+    "package_changes": {},
+    "timing_scope": "functional checks only; no benchmark or memory benefit claim",
+    "before_publish_failure_files": [
+      ".rejected-during-compare.failed-7ff372cff60f\\failure.json"
+    ]
+  },
+  "independent_reviews": [
+    {
+      "agent": "/root/review_1b_scheduler",
+      "scope": "ACC-1B-001; read-only",
+      "verdict": "original defect covered; no new blocking regression; coordinator tests required"
+    },
+    {
+      "agent": "/root/review_1b_cli_evidence",
+      "scope": "ACC-1B-002; read-only",
+      "verdict": "independent manifest seal and both integrity gates cover original defect; no new blocker"
+    }
+  ],
+  "old_baseline_policy": "Offline v1 explicitly rejected; recreate v2 from original inputs in a new run. Business JSON v1/v2 unchanged.",
+  "benchmark_scope": "Functional compare/rebuild only, warmup=0 and repeats=1; no measured performance or memory improvement claim.",
+  "stage_status": {
+    "one_a": "accepted; unchanged",
+    "one_b": "accepted by D-009",
+    "one_c": "proposal preparation allowed; implementation and online switching not authorized"
+  },
+  "coordinator_scope": {
+    "application_code_changes": false,
+    "test_changes": false,
+    "dependency_changes": false,
+    "migration_changes": false,
+    "production_database_access": false,
+    "next_phase_implemented": false,
+    "existing_file_changes": [
+      "PLANS.md"
+    ]
+  },
+  "retention": "Original D-008 documents/evidence and old raw runs retained unchanged. New raw evidence retained locally under ignored app/artifacts; sanitized summaries only in app/docs."
+}

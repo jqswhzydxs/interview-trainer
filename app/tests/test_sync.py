@@ -20,7 +20,7 @@ from backend.config import ROOT
 from backend.db import make_engine, writing
 from backend.learning.models import AnswerView, AppSetting, LearningProgress
 from backend.main import create_app
-from backend.review.models import Checkin, ReviewSchedule
+from backend.review.models import Checkin, ReviewSchedule, LearningEvent
 from backend.sync.config import SyncError, SyncSettings
 from backend.sync.identity import document_uid, enrich_question, legacy_id
 from backend.sync.models import (
@@ -247,7 +247,7 @@ def test_answer_diff_publish_idempotent_backup_and_learning_rollback(sync_app):
                     {c.name: getattr(row, c.name) for c in row.__table__.columns}
                     for row in s.scalars(select(m))
                 ]
-                for m in (LearningProgress, AnswerView, Checkin, ReviewSchedule)
+                for m in (LearningProgress, AnswerView, Checkin, ReviewSchedule, LearningEvent)
             }
 
     learning = learning_snapshot()
@@ -315,6 +315,9 @@ def test_line_move_and_rename_preserve_uid(sync_app):
 
 def test_title_change_requires_manual_same_preserves_learning_and_alias(sync_app):
     env = sync_app
+    env["client"].post(f"/api/review/{env['uid']}", json=dict(action="checkin")).raise_for_status()
+    with Session(env["db"]) as session:
+        event_ids = list(session.scalars(select(LearningEvent.event_id)))
     env["client"].post(
         f"/api/learning/{env['uid']}/progress", json=dict(action="mastered")
     ).raise_for_status()
@@ -339,6 +342,7 @@ def test_title_change_requires_manual_same_preserves_learning_and_alias(sync_app
     assert result["id"] == env["uid"] and "事务是什么" in result["title"]
     assert result["progress"]["status"] == "mastered"
     with Session(env["db"]) as s:
+        assert list(s.scalars(select(LearningEvent.event_id))) == event_ids
         assert s.scalar(
             select(QuestionAlias.id).where(
                 QuestionAlias.question_uid == env["uid"],
@@ -892,6 +896,9 @@ def test_new_question_and_document_identity_survive_title_rename_and_rollback(sy
     publish(env, run)
     uid = legacy_id("1.2.1 什么是缓存？")
     original_document = detail(env, uid)["sources"][0]["source_document_id"]
+    env["client"].post(f"/api/review/{uid}", json=dict(action="checkin")).raise_for_status()
+    with Session(env["db"]) as session:
+        events_before = [(r.event_id, r.question_id, r.bank_version_id) for r in session.scalars(select(LearningEvent))]
     env["client"].post(
         f"/api/learning/{uid}/progress", json=dict(action="mastered")
     ).raise_for_status()
@@ -915,6 +922,9 @@ def test_new_question_and_document_identity_survive_title_rename_and_rollback(sy
     response = env["client"].post("/api/sync/versions/" + env["base"] + "/rollback")
     response.raise_for_status()
     assert env["client"].get("/api/catalog/questions/" + uid).status_code == 422
+    with Session(env["db"]) as session:
+        assert [(r.event_id, r.question_id, r.bank_version_id) for r in session.scalars(select(LearningEvent))] == events_before
+    assert any(r["id"] == uid and r["orphan"] for r in env["client"].get("/api/review").json()["planned"])
     assert env["client"].get("/api/catalog/version").json()["status"] == "changed"
     run = scan(env)
     assert run["status"] == "ready", anomalies(env, run)
@@ -926,6 +936,8 @@ def test_new_question_and_document_identity_survive_title_rename_and_rollback(sy
     )
     assert restored["title"] == "1.2.1 缓存是什么？"
     assert restored["sources"][0]["source_document_id"] == original_document
+    with Session(env["db"]) as session:
+        assert [(r.event_id, r.question_id, r.bank_version_id) for r in session.scalars(select(LearningEvent))] == events_before
 
 
 def test_symlink_or_windows_junction_cannot_escape_notes_root(sync_app):

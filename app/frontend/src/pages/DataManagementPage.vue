@@ -39,10 +39,10 @@ async function confirm() {
   result.value = await api('/backup/import', {
     payload: payload.value,
     digest: preview.value.digest,
+    target_digest: preview.value.target_digest,
   })
   preview.value = null
-  await catalog.refresh()
-  learning.restore(catalog.data.settings)
+  await learning.reloadCatalog()
   ui.notice = '备份导入完成，学习记录已合并。'
 }
 async function exportData() {

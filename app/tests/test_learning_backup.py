@@ -1,7 +1,13 @@
 import copy
+import pytest
 from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 from backend.learning.models import AnswerView
+
+
+@pytest.fixture
+def engine(public_engine):
+    return public_engine
 
 
 def sample(client):
@@ -92,7 +98,7 @@ def test_legacy_backup_preview_commit_idempotence_orphans_and_roundtrip(client):
         ).status_code
         == 422
     )
-    body = dict(payload=payload, digest=preview["digest"])
+    body = dict(payload=payload, digest=preview["digest"], target_digest=preview.get('target_digest'))
     assert not client.post("/api/backup/import", json=body).json()["repeated"]
     repeated = client.post("/api/backup/import", json=body).json()
     assert (
@@ -107,7 +113,7 @@ def test_legacy_backup_preview_commit_idempotence_orphans_and_roundtrip(client):
     assert again["newCheckins"] == 0 and again["newLearning"] == 0
     assert (
         client.post(
-            "/api/backup/import", json=dict(payload=export, digest=again["digest"])
+            "/api/backup/import", json=dict(payload=export, digest=again["digest"], target_digest=again.get('target_digest'))
         ).status_code
         == 200
     )

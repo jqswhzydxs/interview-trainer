@@ -1,0 +1,693 @@
+{
+  "unit": "1B fixes only",
+  "status": "修复已提交，待统筹复验",
+  "issues": [
+    "ACC-1B-001",
+    "ACC-1B-002"
+  ],
+  "issues_closed_by_implementer": false,
+  "first_acceptance": "D-008 unchanged",
+  "run_id": "20261129T042153174775Z-54b930d7",
+  "artifact_root": "app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7",
+  "executed_at_utc": "2026-11-29T04:36:40.503835+00:00",
+  "config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+  "baseline_schema_version": 2,
+  "state_schema_version": 1,
+  "code_sha256": {
+    "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+    "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+    "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993",
+    "backend/review/fsrs_profile_v1.json": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+    "backend/requirements.txt": "c094c2a4d5965d0f0dfef3ff84131ca5a9ddd786bd4490efb4193b7e128cff2b",
+    "backend/requirements.lock.txt": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748",
+    "scripts/replay_learning.py": "15ecc4d816898e4d185c75e5a2a808ca1d01ca6d4f9bb66dd4994d9bb7aff5f7",
+    "tests/test_learning_reuse_boundaries.py": "01b92492ad86371bc43c8074c1ff4c59b1d78ced3e7afa330bd7120b3b64994c",
+    "tests/test_learning_baseline_seal.py": "b270716a6a79d020d8e7b148820a0f6bbad8f75dbd7d834a570bc92c7bc8666f",
+    "tests/fixtures/public-1a-v2.json": "b85f3f3d7d6e50510a78311e52f37abd82feec8b41ac8e75b75c4ceea4504667",
+    "tests/fixtures/fsrs-public-paired-v1.json": "4b16b4df2031c825ff7007fafdf69752d885ad9fbdcaff9437d543de233fe56d"
+  },
+  "application_source_versions": {
+    "red": {
+      "backend/review/offline_replay.py": "87ec52f6da17bec5ab00fd005e510ba91d01dfac3946d7598c30d38f22eb7e45",
+      "backend/review/fsrs_adapter.py": "535f813cc9a9abeea99cee6a8f99de6e529a78a23a77f19da4d4abb855473a8d",
+      "backend/review/offline_report.py": "9de5f342c598d0aad54e9818b8d265544bcc8b79d27911750322dfab34334729"
+    },
+    "green-001": {
+      "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+      "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+      "backend/review/offline_report.py": "9de5f342c598d0aad54e9818b8d265544bcc8b79d27911750322dfab34334729"
+    },
+    "green-002": {
+      "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+      "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+      "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993"
+    },
+    "public-regressions": {
+      "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+      "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+      "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993"
+    },
+    "full-backend": {
+      "backend/review/offline_replay.py": "dcd65138ed51a5903090a60a9217b525708e9d20daa931838416b2df90638313",
+      "backend/review/fsrs_adapter.py": "4c4dc91999a0bed40f23b89655b05a8d64a7e53a0a1b0a6a2493f9d02ddd5b99",
+      "backend/review/offline_report.py": "7178ca9b58b7d08fff0109a95d9d085a3d82f5d46ddd053d36af2f89b9edb993"
+    }
+  },
+  "git_head": "f65b8bf32b1822f904cc766fb3ce808a2bebd411",
+  "git_dirty": true,
+  "data": {
+    "dataset_id": "fsrs-public-paired-v1",
+    "nature": "synthetic",
+    "real_rating_count": 0,
+    "synthetic_rating_count": 760,
+    "simulation_count": 0,
+    "raw_events": 840,
+    "raw_ratings": 800,
+    "retractions": 40,
+    "effective_ratings": 760,
+    "rating_counts": {
+      "1": 180,
+      "2": 200,
+      "3": 180,
+      "4": 200
+    },
+    "uids": 200,
+    "legacy_uids": 100,
+    "legacy_day_rows": 200,
+    "snapshot_hash": "1af0f31b2f986b99a060a16b2ed9e8c442a1cd517760a7d28ff61424a3e978be",
+    "effective_events_hash": "04e193cd28a667842f1d91da03203580a81d06a870bdd41e2a4e798f24919206",
+    "events_after_cutoff": 0,
+    "as_of": "2026-12-31T15:59:59+00:00",
+    "local_day": "2026-12-31",
+    "applicable_metrics": [
+      "replay correctness",
+      "next-due plan burden",
+      "overdue distribution",
+      "replay milliseconds"
+    ],
+    "missing": [
+      "real four-level follow-up / memory outcomes"
+    ]
+  },
+  "tests": {
+    "red": {
+      "passed": 27,
+      "failed": 64,
+      "errors": 0,
+      "skipped": 0
+    },
+    "green-001": {
+      "passed": 134,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "green-002": {
+      "passed": 25,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "public-regressions": {
+      "passed": 217,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "full-backend": {
+      "passed": 397,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 6
+    }
+  },
+  "paired_regressions": {
+    "sample_count": 90,
+    "before": {
+      "passed": 27,
+      "failed": 63,
+      "errors": 0,
+      "skipped": 0
+    },
+    "after": {
+      "passed": 90,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replaced_case": [
+      "test_old_unsealed_version_is_explicitly_rejected"
+    ],
+    "reason": "old-format test split into sealed/unsealed branches; new-window positive case added"
+  },
+  "verification": {
+    "status": "fix verification passed; coordinator reacceptance pending",
+    "nature": "public synthetic only",
+    "database_access": "forbidden",
+    "config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+    "cases": [
+      {
+        "name": "replay-cross-config-previous-zero-suffix",
+        "status": "rejected",
+        "error": "Previous state/config version mismatch"
+      },
+      {
+        "name": "replay-cross-config-injected-adapter",
+        "status": "rejected",
+        "error": "Adapter configuration does not match requested profile"
+      },
+      {
+        "name": "incremental-inner-question_uid-zero-suffix",
+        "status": "rejected",
+        "error": "State identity/version mismatch"
+      },
+      {
+        "name": "incremental-inner-profile_hash-zero-suffix",
+        "status": "rejected",
+        "error": "State identity/version mismatch"
+      },
+      {
+        "name": "manifest-window-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-window-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-cutoff-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-cutoff-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-run-id-verify",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "manifest-run-id-compare",
+        "status": "rejected",
+        "error": "Frozen baseline checksum mismatch: manifest.json"
+      },
+      {
+        "name": "legacy-unsealed-v1-rejected",
+        "status": "rejected",
+        "error": "Missing baseline body seal or required files; freeze a new v2 baseline (v1 is unsupported)"
+      }
+    ],
+    "state_schema_version": 1,
+    "baseline_schema_version": 2,
+    "unchanged_uid_count": 200,
+    "original_business_hash": "ddfe6961d8f26f3a4b01d8ece6efe4dbb5591ee28bc00ac2794ccb71cf36ca99",
+    "fixed_business_hash": "ddfe6961d8f26f3a4b01d8ece6efe4dbb5591ee28bc00ac2794ccb71cf36ca99",
+    "rebuilt_business_hash": "ddfe6961d8f26f3a4b01d8ece6efe4dbb5591ee28bc00ac2794ccb71cf36ca99",
+    "per_question_state_and_due_equal": true,
+    "zero_suffix_equal": true,
+    "full_dataset_incremental_equal": true,
+    "old_schema_policy": "v1 rejected; preserve old archives and freeze new v2 from original inputs",
+    "manifest_sha256": "9adf97bf6b1181c866954be0be7dfdb9905148c02a36f2d61b2f569230738572",
+    "independent_seal_sha256": "f9adb478b1840f617edf1f80048bbb08b78daa2d50c5f910b13be16f2fc46f5e",
+    "timing_scope": "functional runs only; warmup=0, repeats=1. Raw values retained, no performance improvement claim.",
+    "memory_effect": "not measured"
+  },
+  "skips": [
+    {
+      "test": "tests.test_catalog.test_snapshot_ids_counts_sources_topics_and_gaps",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    },
+    {
+      "test": "tests.test_catalog.test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    },
+    {
+      "test": "tests.test_catalog.test_project_evidence_and_shared_identity",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    },
+    {
+      "test": "tests.test_catalog.test_combined_filters_and_explicit_order",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    },
+    {
+      "test": "tests.test_catalog.test_publish_is_deterministic_and_idempotent",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    },
+    {
+      "test": "tests.test_sync.test_full_registered_notes_copy_and_complete_spring_answer",
+      "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+    }
+  ],
+  "commands": {
+    ".candidate.attempt-d8a77f535587": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\sealed-baseline\\manifest.json",
+        "config_path": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\candidate",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "scripts/replay_learning.py",
+        "compare",
+        "--baseline",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-baseline/manifest.json",
+        "--config",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/approved-profile.json",
+        "--warmup",
+        "0",
+        "--repeats",
+        "1",
+        "--output",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/candidate"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:29:59.311027+00:00",
+      "exit_code": 0,
+      "status": "ok",
+      "ended_at": "2026-11-29T04:30:00.654580+00:00",
+      "wall_seconds": 1.3435430999961682
+    },
+    ".legacy-must-not-publish.attempt-a57371a39255": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b\\20261128T164100441338Z-1b\\paired-baseline\\manifest.json",
+        "config_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\legacy-must-not-publish",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:57.145858+00:00",
+      "exit_code": 1,
+      "status": "failed",
+      "ended_at": "2026-11-29T04:30:57.155074+00:00",
+      "wall_seconds": 0.009215099998982623
+    },
+    ".must-not-publish-cutoff.attempt-93eca3a0c181": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\tampered-cutoff\\manifest.json",
+        "config_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\must-not-publish-cutoff",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:57.072283+00:00",
+      "exit_code": 1,
+      "status": "failed",
+      "ended_at": "2026-11-29T04:30:57.090806+00:00",
+      "wall_seconds": 0.018520799989346415
+    },
+    ".must-not-publish-run-id.attempt-2fd342cb6d82": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\tampered-run-id\\manifest.json",
+        "config_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\must-not-publish-run-id",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:57.121122+00:00",
+      "exit_code": 1,
+      "status": "failed",
+      "ended_at": "2026-11-29T04:30:57.137150+00:00",
+      "wall_seconds": 0.016027100005885586
+    },
+    ".must-not-publish-window.attempt-2e2e9f843935": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\tampered-window\\manifest.json",
+        "config_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\must-not-publish-window",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:57.027502+00:00",
+      "exit_code": 1,
+      "status": "failed",
+      "ended_at": "2026-11-29T04:30:57.042828+00:00",
+      "wall_seconds": 0.015321899991249666
+    },
+    ".rebuilt.attempt-71cb9d9e5fa1": {
+      "operation": "compare",
+      "arguments": {
+        "baseline_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\sealed-baseline\\manifest.json",
+        "config_path": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\approved-profile.json",
+        "output": "D:\\桌面\\interview-trainer\\app\\artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\rebuilt",
+        "warmup": "0",
+        "repeats": "1"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:56.353181+00:00",
+      "exit_code": 0,
+      "status": "ok",
+      "ended_at": "2026-11-29T04:30:56.988195+00:00",
+      "wall_seconds": 0.6350067000021227
+    },
+    ".sealed-baseline.attempt-e04d21481cb8": {
+      "operation": "freeze",
+      "arguments": {
+        "legacy_path": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\public-1a-v2.json",
+        "ratings_path": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\inputs\\fsrs-public-paired-v1.json",
+        "as_of": "2026-12-31T15:59:59Z",
+        "window_start": "2027-01-01",
+        "window_days": "30",
+        "output": "artifacts\\1b-fixes\\20261129T042153174775Z-54b930d7\\sealed-baseline"
+      },
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "scripts/replay_learning.py",
+        "freeze",
+        "--legacy-backup",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/public-1a-v2.json",
+        "--rating-dataset",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/fsrs-public-paired-v1.json",
+        "--as-of",
+        "2026-12-31T15:59:59Z",
+        "--window-start",
+        "2027-01-01",
+        "--window-days",
+        "30",
+        "--output",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-baseline"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:29:55.954073+00:00",
+      "exit_code": 0,
+      "status": "ok",
+      "ended_at": "2026-11-29T04:29:57.022627+00:00",
+      "wall_seconds": 1.0685527000168804
+    },
+    "full-backend": {
+      "name": "full-backend",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/full-backend/tmp",
+        "--junitxml",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/full-backend/results.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:29:44.266093+00:00",
+      "ended_at": "2026-11-29T04:31:36.995355+00:00",
+      "wall_seconds": 112.72926939997706,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/full-backend/explicit-test-only.db"
+    },
+    "green-001": {
+      "name": "green-001",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_learning_reuse_boundaries.py",
+        "tests/test_fsrs_scheduler.py",
+        "tests/test_learning_replay.py",
+        "-q",
+        "-rs",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-001/tmp",
+        "--junitxml",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-001/results.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:25:55.467015+00:00",
+      "ended_at": "2026-11-29T04:26:00.724471+00:00",
+      "wall_seconds": 5.25745740000275,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-001/explicit-test-only.db"
+    },
+    "green-002": {
+      "name": "green-002",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_learning_baseline_seal.py",
+        "tests/test_learning_offline_cli.py",
+        "-q",
+        "-rs",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-002/tmp",
+        "--junitxml",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-002/results.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:27:12.499124+00:00",
+      "ended_at": "2026-11-29T04:27:27.768241+00:00",
+      "wall_seconds": 15.26911399999517,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/green-002/explicit-test-only.db"
+    },
+    "public-regressions": {
+      "name": "public-regressions",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_learning_reuse_boundaries.py",
+        "tests/test_learning_baseline_seal.py",
+        "tests/test_fsrs_scheduler.py",
+        "tests/test_learning_replay.py",
+        "tests/test_learning_offline_cli.py",
+        "tests/test_learning_events.py",
+        "tests/test_learning_event_migrations.py",
+        "tests/test_learning_event_identity.py",
+        "tests/test_review.py",
+        "tests/test_learning_backup.py",
+        "tests/test_public_bootstrap.py",
+        "-q",
+        "-rs",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/public-regressions/tmp",
+        "--junitxml",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/public-regressions/results.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:28:51.001873+00:00",
+      "ended_at": "2026-11-29T04:29:18.707832+00:00",
+      "wall_seconds": 27.705966799985617,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/public-regressions/explicit-test-only.db"
+    },
+    "red": {
+      "name": "red",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_learning_reuse_boundaries.py",
+        "tests/test_learning_baseline_seal.py",
+        "-q",
+        "-rs",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/red/tmp",
+        "--junitxml",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/red/results.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:24:08.907833+00:00",
+      "ended_at": "2026-11-29T04:24:20.992440+00:00",
+      "wall_seconds": 12.084608200006187,
+      "exit_code": 1,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/red/explicit-test-only.db"
+    },
+    "sealed-compare": {
+      "name": "sealed-compare",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/replay_learning.py",
+        "compare",
+        "--baseline",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-baseline/manifest.json",
+        "--config",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/approved-profile.json",
+        "--warmup",
+        "0",
+        "--repeats",
+        "1",
+        "--output",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/candidate"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:29:59.087666+00:00",
+      "ended_at": "2026-11-29T04:30:00.841806+00:00",
+      "wall_seconds": 1.7541401000053156,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-compare/explicit-test-only.db"
+    },
+    "sealed-freeze": {
+      "name": "sealed-freeze",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/replay_learning.py",
+        "freeze",
+        "--legacy-backup",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/public-1a-v2.json",
+        "--rating-dataset",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/inputs/fsrs-public-paired-v1.json",
+        "--as-of",
+        "2026-12-31T15:59:59Z",
+        "--window-start",
+        "2027-01-01",
+        "--window-days",
+        "30",
+        "--output",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-baseline"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:29:55.715552+00:00",
+      "ended_at": "2026-11-29T04:29:57.162372+00:00",
+      "wall_seconds": 1.4468227000033949,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/sealed-freeze/explicit-test-only.db"
+    },
+    "verification": {
+      "name": "verification",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verify_fixes.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-11-29T04:30:54.138426+00:00",
+      "ended_at": "2026-11-29T04:30:57.325299+00:00",
+      "wall_seconds": 3.186875199986389,
+      "exit_code": 0,
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1b-fixes/20261129T042153174775Z-54b930d7/verification/explicit-test-only.db"
+    }
+  },
+  "unchanged_existing_files": 260,
+  "changed_existing_files": [
+    "PLANS.md",
+    "app/backend/review/fsrs_adapter.py",
+    "app/backend/review/offline_replay.py",
+    "app/backend/review/offline_report.py",
+    "app/docs/1b-work-log.md",
+    "app/docs/architecture.md"
+  ],
+  "new_files": [
+    "app/tests/test_learning_reuse_boundaries.py",
+    "app/tests/test_learning_baseline_seal.py",
+    "app/docs/1b-fix-evidence.json"
+  ],
+  "old_evidence_files_verified": 637,
+  "d008_row_sha256": "046c885a59cbcd89ee218f5d0691f39b02f0599cc32eb308695f3403717d72bc",
+  "packages_unchanged": true,
+  "environment": {
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+    "os": "Windows-11-10.0.26100-SP0",
+    "packages": {
+      "Mako": "1.4.3",
+      "MarkupSafe": "3.0.4",
+      "Pygments": "2.21.0",
+      "SQLAlchemy": "2.0.58",
+      "alembic": "1.20.1",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "fastapi": "0.165.0",
+      "fsrs": "6.3.3",
+      "greenlet": "3.5.6",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "pip": "26.2.1",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pytest": "9.2.0",
+      "python-dotenv": "1.2.4",
+      "ruff": "0.17.6",
+      "starlette": "1.10.0",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "uvicorn": "0.54.0"
+    }
+  },
+  "data_inventory_sha256": "6743080f9fe9438669cb2e9cc535b8ecc660ea23bc5e234dbe4ebf00f09214b2",
+  "limitations": [
+    "Old offline baseline v1 explicitly rejected; freeze new v2 from original inputs without editing old archives.",
+    "SHA256 consistency is not authentication if content and seal are both deliberately rewritten.",
+    "Six private baseline tests skipped; not counted as passed.",
+    "No real memory or performance improvement measured."
+  ],
+  "scope": {
+    "production_database_accessed": false,
+    "dependency_install_or_upgrade": false,
+    "new_business_migrations": false,
+    "business_backup_protocol_changed": false,
+    "online_fixed_strategy_changed": false,
+    "rating_api_ui_changed": false,
+    "next_phase_started": false
+  }
+}

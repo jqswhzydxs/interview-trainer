@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { FileText, Upload, FolderPlus } from 'lucide-vue-next'
 import { api } from '../api/client'
 import MarkdownContent from '../components/MarkdownContent.vue'
 import ResumeQuestionCard from '../components/ResumeQuestionCard.vue'
 import ResumeQuestionEditor from '../components/ResumeQuestionEditor.vue'
 import ResumeQuestionImport from '../components/ResumeQuestionImport.vue'
+import CatalogTree from '../components/CatalogTree.vue'
+import { resumeCatalog } from '../resume/catalog'
 import {
   directoryOptions,
   type ResumeDetail,
@@ -22,7 +24,8 @@ const loading = ref(true),
   busy = ref(false),
   error = ref(''),
   notice = ref('')
-const importOpen = ref(false), importer = ref<InstanceType<typeof ResumeQuestionImport>>()
+const importOpen = ref(false),
+  importer = ref<InstanceType<typeof ResumeQuestionImport>>()
 const fileInput = ref<HTMLInputElement>(),
   directoryFilter = ref('all'),
   search = ref(''),
@@ -33,11 +36,22 @@ const mobileSection = ref<'resume' | 'directories' | 'questions'>('questions')
 function tabKey(event: KeyboardEvent) {
   const sections = ['resume', 'directories', 'questions'] as const
   const index = sections.indexOf(mobileSection.value)
-  const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : event.key === 'ArrowRight' ? (index + 1) % 3 : event.key === 'ArrowLeft' ? (index + 2) % 3 : -1
+  const next =
+    event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? 2
+        : event.key === 'ArrowRight'
+          ? (index + 1) % 3
+          : event.key === 'ArrowLeft'
+            ? (index + 2) % 3
+            : -1
   if (next < 0) return
   event.preventDefault()
   mobileSection.value = sections[next]!
-  ;(event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
+  ;(event.currentTarget as HTMLElement)
+    .querySelectorAll<HTMLButtonElement>('[role=tab]')
+    [next]?.focus()
 }
 const rename = ref(false),
   displayName = ref('')
@@ -56,6 +70,41 @@ const active = computed(
     ['uploaded', 'analyzing', 'retrieving', 'assembling'].includes(current.value.status),
 )
 const options = computed(() => directoryOptions(current.value?.directories || []))
+const tree = computed(() =>
+  resumeCatalog(current.value?.directories || [], current.value?.questions || []),
+)
+const catalogQuestions = computed(() =>
+  (current.value?.questions || []).map((q) => ({
+    id: q.id,
+    title: q.title,
+    progress: q.learning_state,
+  })),
+)
+const currentQuestion = ref<string | null>(null)
+watch(
+  () => current.value?.id,
+  () => {
+    currentQuestion.value = null
+  },
+)
+function chooseDirectory(id: string) {
+  if (busy.value || hasQuestionDraft.value) return
+  directoryFilter.value = id
+  currentQuestion.value = null
+}
+async function openQuestion(id: string) {
+  if (busy.value || hasQuestionDraft.value) return
+  const question = current.value?.questions.find((q) => q.id === id)
+  if (!question) return
+  directoryFilter.value = question.directory_id || 'uncategorized'
+  search.value = ''
+  currentQuestion.value = id
+  mobileSection.value = 'questions'
+  await nextTick()
+  const card = document.getElementById('resume-question-' + id)
+  card?.scrollIntoView?.({ block: 'start' })
+  card?.focus({ preventScroll: true })
+}
 const selectedDirectory = computed(() =>
   current.value?.directories.find((d) => d.id === directoryFilter.value),
 )
@@ -127,13 +176,15 @@ function openImport() {
 }
 function imported(detail: ResumeDetail) {
   current.value = detail
-  resumes.value = [detail, ...resumes.value.filter(r => r.id !== detail.id)]
+  resumes.value = [detail, ...resumes.value.filter((r) => r.id !== detail.id)]
   directoryFilter.value = 'all'
   search.value = ''
   importOpen.value = false
   notice.value = '简历题已导入，可继续编辑或删除。'
   mobileSection.value = 'questions'
-  try { localStorage.setItem('resume-notebook:selected', detail.id) } catch {}
+  try {
+    localStorage.setItem('resume-notebook:selected', detail.id)
+  } catch {}
 }
 
 async function chooseResume(id: string) {
@@ -457,7 +508,14 @@ onBeforeUnmount(() => {
       </button>
     </div>
     <p v-show="notice" class="resume-save-state" role="status" aria-live="polite">{{ notice }}</p>
-    <ResumeQuestionImport v-if="importOpen" ref="importer" :current="current" :directories="options" @close="importOpen = false" @imported="imported" />
+    <ResumeQuestionImport
+      v-if="importOpen"
+      ref="importer"
+      :current="current"
+      :directories="options"
+      @close="importOpen = false"
+      @imported="imported"
+    />
     <template v-else>
       <p v-if="loading" role="status">正在加载简历笔记…</p>
       <div v-else-if="!resumes.length" class="resume-empty">
@@ -467,115 +525,160 @@ onBeforeUnmount(() => {
           仅支持 UTF-8 / UTF-8 BOM 的 .md 文件，最大 2 MB。分析会将简历发送到已配置的模型服务。
         </p>
       </div>
-      <div v-if="current && !loading" :key="current.id" class="resume-layout">
+      <div v-if="current && !loading" :key="current.id" class="resume-layout catalog-layout">
         <div class="resume-mobile-tabs" role="tablist" aria-label="简历笔记视图" @keydown="tabKey">
-          <button id="resume-tab-document" role="tab" :aria-selected="mobileSection === 'resume'" aria-controls="resume-document-panel" @click="mobileSection = 'resume'">简历</button>
-          <button id="resume-tab-directories" role="tab" :aria-selected="mobileSection === 'directories'" aria-controls="resume-directory-panel" @click="mobileSection = 'directories'">目录</button>
-          <button id="resume-tab-questions" role="tab" :aria-selected="mobileSection === 'questions'" aria-controls="resume-question-panel" @click="mobileSection = 'questions'">题目</button>
+          <button
+            id="resume-tab-document"
+            role="tab"
+            :aria-selected="mobileSection === 'resume'"
+            aria-controls="resume-document-panel"
+            @click="mobileSection = 'resume'"
+          >
+            简历
+          </button>
+          <button
+            id="resume-tab-directories"
+            role="tab"
+            :aria-selected="mobileSection === 'directories'"
+            aria-controls="resume-directory-panel"
+            @click="mobileSection = 'directories'"
+          >
+            目录
+          </button>
+          <button
+            id="resume-tab-questions"
+            role="tab"
+            :aria-selected="mobileSection === 'questions'"
+            aria-controls="resume-question-panel"
+            @click="mobileSection = 'questions'"
+          >
+            题目
+          </button>
           <p>{{ current.display_name }} · {{ current.questions.length }} 题</p>
         </div>
-        <aside id="resume-document-panel" class="resume-sidebar" :class="{ 'resume-mobile-hidden': mobileSection !== 'resume' }" role="tabpanel" aria-labelledby="resume-tab-document">
+        <aside
+          id="resume-document-panel"
+          class="resume-sidebar"
+          :class="{ 'resume-mobile-hidden': mobileSection !== 'resume' }"
+          role="tabpanel"
+          aria-labelledby="resume-tab-document"
+        >
           <div class="resume-selector-field">
-          <label for="resume-select">我的简历 · {{ resumes.length }}</label>
-          <select id="resume-select" :value="current.id" :disabled="busy" @change="selectResume">
-            <option v-for="r in resumes" :key="r.id" :value="r.id">{{ r.display_name }}</option>
-          </select>
+            <label for="resume-select">我的简历 · {{ resumes.length }}</label>
+            <select id="resume-select" :value="current.id" :disabled="busy" @change="selectResume">
+              <option v-for="r in resumes" :key="r.id" :value="r.id">{{ r.display_name }}</option>
+            </select>
           </div>
           <div class="resume-actions resume-document-actions">
             <button :disabled="busy" @click="beginRename">
               {{ current.source_kind === 'questions' ? '重命名笔记' : '重命名简历' }}
             </button>
-            <button v-if="current.source_kind !== 'questions'" :disabled="busy || active" @click="analyze">重新分析</button>
-            <button :disabled="busy" @click="deleteResume">{{ current.source_kind === 'questions' ? '删除笔记' : '删除简历' }}</button>
+            <button
+              v-if="current.source_kind !== 'questions'"
+              :disabled="busy || active"
+              @click="analyze"
+            >
+              重新分析
+            </button>
+            <button :disabled="busy" @click="deleteResume">
+              {{ current.source_kind === 'questions' ? '删除笔记' : '删除简历' }}
+            </button>
           </div>
           <form v-if="rename" class="resume-editor resume-rename-form" @submit.prevent="saveName">
-            <label for="resume-name">{{ current.source_kind === 'questions' ? '笔记名称' : '简历名称' }}</label
-            ><input id="resume-name" v-model="displayName" required maxlength="255" />
+            <label for="resume-name">{{
+              current.source_kind === 'questions' ? '笔记名称' : '简历名称'
+            }}</label><input id="resume-name" v-model="displayName" required maxlength="255" />
             <button class="primary" :disabled="busy || !displayName.trim()">保存名称</button
             ><button type="button" :disabled="busy" @click="rename = false">取消</button>
           </form>
           <details class="resume-original">
-            <summary>{{ current.source_kind === 'questions' ? '查看题目文档原文' : '查看简历原文' }}</summary>
+            <summary>
+              {{ current.source_kind === 'questions' ? '查看题目文档原文' : '查看简历原文' }}
+            </summary>
             <p class="muted resume-filename">
-              {{ current.filename }} · {{ current.source_kind === 'questions' ? '已导入' : `第 ${current.analysis_version} 版 · ${steps[current.status]}` }}
+              {{ current.filename }} ·
+              {{
+                current.source_kind === 'questions'
+                  ? '已导入'
+                  : `第 ${current.analysis_version} 版 · ${steps[current.status]}`
+              }}
             </p>
             <MarkdownContent :content="current.content" :image-scope="'resume:' + current.id" />
           </details>
         </aside>
-        <div id="resume-directory-panel" class="resume-directory-panel" :class="{ 'resume-mobile-hidden': mobileSection !== 'directories' }" role="tabpanel" aria-labelledby="resume-tab-directories">
-          <div class="resume-directory-heading"><h3>笔记目录</h3><span>{{ current.directories.length }}</span></div>
-          <nav aria-label="当前简历目录">
-            <button
-              :disabled="hasQuestionDraft"
-              :aria-pressed="directoryFilter === 'all'"
-              @click="directoryFilter = 'all'"
-            >
-              全部题目 · {{ current.questions.length }}
-            </button>
-            <button
-              :disabled="hasQuestionDraft"
-              :aria-pressed="directoryFilter === 'uncategorized'"
-              @click="directoryFilter = 'uncategorized'"
-            >
-              未分类
-            </button>
-            <ul class="resume-directory-list">
-              <li v-for="d in options" :key="d.id">
-                <button
-                  :disabled="hasQuestionDraft"
-                  :aria-pressed="directoryFilter === d.id"
-                  :title="d.path"
-                  :style="{ paddingInlineStart: `${12 + Math.min(d.depth, 6) * 12}px` }"
-                  @click="directoryFilter = d.id"
-                >
-                  <span>{{ d.depth ? '› ' : '' }}{{ d.name }}</span>
-                </button>
-              </li>
-            </ul>
-          </nav>
-          <div class="resume-actions resume-directory-actions">
-            <button :disabled="busy" @click="newDirectory(false)">
-              <FolderPlus :size="16" />新建根目录
-            </button>
-            <button :disabled="busy || !selectedDirectory" @click="newDirectory(true)">
-              新建子目录
-            </button>
-            <button :disabled="busy || !selectedDirectory" @click="editDirectory">
-              重命名或移动目录
-            </button>
-            <button :disabled="busy || !selectedDirectory" @click="removeDirectory">
-              删除目录
-            </button>
-            <button
-              :disabled="
-                busy || !selectedDirectory || directorySiblings[0]?.id === selectedDirectory.id
-              "
-              @click="shift(directorySiblings, selectedDirectory!, -1, true)"
-            >
-              目录上移
-            </button>
-            <button
-              :disabled="
-                busy || !selectedDirectory || directorySiblings.at(-1)?.id === selectedDirectory.id
-              "
-              @click="shift(directorySiblings, selectedDirectory!, 1, true)"
-            >
-              目录下移
-            </button>
-          </div>
-          <form v-if="directoryForm" class="resume-editor" @submit.prevent="saveDirectory">
-            <label for="directory-name">目录名称</label
-            ><input id="directory-name" v-model="directoryForm.name" required maxlength="300" />
-            <label for="directory-parent">上级目录</label
-            ><select id="directory-parent" v-model="directoryForm.parent_id">
-              <option value="">根目录</option>
-              <option v-for="d in parentOptions" :key="d.id" :value="d.id">{{ d.path }}</option>
-            </select>
-            <button class="primary" :disabled="busy || !directoryForm.name.trim()">保存目录</button
-            ><button type="button" :disabled="busy" @click="directoryForm = null">取消</button>
-          </form>
+        <div
+          id="resume-directory-panel"
+          class="resume-directory-panel catalog-panel"
+          :class="{ 'resume-mobile-hidden': mobileSection !== 'directories' }"
+          role="tabpanel"
+          aria-labelledby="resume-tab-directories"
+        >
+          <CatalogTree
+            :nodes="tree"
+            :questions="catalogQuestions"
+            :selected="directoryFilter === 'all' ? '' : directoryFilter"
+            :current="currentQuestion"
+            :total="current.questions.length"
+            title="笔记目录"
+            all-label="全部题目"
+            :disabled="busy || hasQuestionDraft"
+            @choose="chooseDirectory($event.id)"
+            @question="openQuestion"
+            @reset="chooseDirectory('all')"
+          >
+            <div class="resume-actions resume-directory-actions">
+              <button :disabled="busy" @click="newDirectory(false)">
+                <FolderPlus :size="16" />新建根目录
+              </button>
+              <button :disabled="busy || !selectedDirectory" @click="newDirectory(true)">
+                新建子目录
+              </button>
+              <button :disabled="busy || !selectedDirectory" @click="editDirectory">
+                重命名或移动目录
+              </button>
+              <button :disabled="busy || !selectedDirectory" @click="removeDirectory">
+                删除目录
+              </button>
+              <button
+                :disabled="
+                  busy || !selectedDirectory || directorySiblings[0]?.id === selectedDirectory.id
+                "
+                @click="shift(directorySiblings, selectedDirectory!, -1, true)"
+              >
+                目录上移
+              </button>
+              <button
+                :disabled="
+                  busy ||
+                  !selectedDirectory ||
+                  directorySiblings.at(-1)?.id === selectedDirectory.id
+                "
+                @click="shift(directorySiblings, selectedDirectory!, 1, true)"
+              >
+                目录下移
+              </button>
+            </div>
+            <form v-if="directoryForm" class="resume-editor" @submit.prevent="saveDirectory">
+              <label for="directory-name">目录名称</label
+              ><input id="directory-name" v-model="directoryForm.name" required maxlength="300" />
+              <label for="directory-parent">上级目录</label
+              ><select id="directory-parent" v-model="directoryForm.parent_id">
+                <option value="">根目录</option>
+                <option v-for="d in parentOptions" :key="d.id" :value="d.id">{{ d.path }}</option>
+              </select>
+              <button class="primary" :disabled="busy || !directoryForm.name.trim()">
+                保存目录</button
+              ><button type="button" :disabled="busy" @click="directoryForm = null">取消</button>
+            </form>
+          </CatalogTree>
         </div>
-        <main id="resume-question-panel" class="resume-questions-panel" :class="{ 'resume-mobile-hidden': mobileSection !== 'questions' }" role="tabpanel" aria-labelledby="resume-tab-questions">
+        <main
+          id="resume-question-panel"
+          class="resume-questions-panel"
+          :class="{ 'resume-mobile-hidden': mobileSection !== 'questions' }"
+          role="tabpanel"
+          aria-labelledby="resume-tab-questions"
+        >
           <div v-if="active" class="resume-analysis" role="status">
             <strong>{{ steps[current.status] }} · {{ current.progress }}%</strong
             ><progress :value="current.progress" max="100" :aria-label="steps[current.status]" />
@@ -611,11 +714,7 @@ onBeforeUnmount(() => {
             @cancel="creating = false"
           />
           <p v-if="!questions.length && !creating" class="resume-empty">
-            {{
-              active
-                ? '正在准备这份简历的题目…'
-                : '暂无题目'
-            }}
+            {{ active ? '正在准备这份简历的题目…' : '暂无题目' }}
           </p>
           <ResumeQuestionCard
             v-for="q in questions"
@@ -663,15 +762,10 @@ onBeforeUnmount(() => {
   margin: 8px 0;
   color: var(--green);
 }
-.resume-layout {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
+.resume-mobile-tabs {
+  display: none;
 }
-.resume-mobile-tabs { display: none; }
 .resume-sidebar,
-.resume-directory-panel,
 .resume-questions-panel {
   min-width: 0;
   background: var(--paper);
@@ -719,30 +813,6 @@ onBeforeUnmount(() => {
 .resume-rename-form label {
   grid-column: 1 / -1;
 }
-.resume-directory-panel {
-  position: sticky;
-  top: 24px;
-  max-height: calc(100dvh - 48px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  padding: 20px 16px;
-}
-.resume-directory-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 8px;
-  margin-bottom: 16px;
-}
-.resume-directory-heading h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-.resume-directory-heading > span {
-  font-size: .875rem;
-  color: var(--muted);
-}
 .resume-notebook .resume-directory-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -753,38 +823,11 @@ onBeforeUnmount(() => {
 }
 .resume-directory-actions button {
   padding-inline: 8px;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
 }
 .resume-filename {
   font-size: 0.8rem;
   margin: 12px 0;
-  overflow-wrap: anywhere;
-}
-.resume-directory-panel nav > button {
-  width: 100%;
-  justify-content: flex-start;
-  margin-bottom: 6px;
-}
-.resume-directory-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
-  max-height: clamp(180px, calc(100dvh - 460px), 520px);
-  overflow-y: auto;
-}
-.resume-directory-list button {
-  border: 0;
-  width: 100%;
-  text-align: left;
-  justify-content: flex-start;
-  background: transparent;
-  padding-right: 6px;
-}
-.resume-directory-list button[aria-pressed='true'] {
-  background: var(--green-soft);
-}
-.resume-directory-list span {
-  min-width: 0;
   overflow-wrap: anywhere;
 }
 .resume-error {
@@ -835,7 +878,7 @@ onBeforeUnmount(() => {
 .resume-question-toolbar label {
   display: grid;
   gap: 8px;
-  font-size: .875rem;
+  font-size: 0.875rem;
   min-width: 0;
 }
 .resume-question-toolbar input {
@@ -848,7 +891,7 @@ onBeforeUnmount(() => {
 }
 .resume-original summary {
   cursor: pointer;
-  font-size: .875rem;
+  font-size: 0.875rem;
   min-height: 48px;
   align-content: center;
   padding: 10px 14px;
@@ -936,10 +979,6 @@ onBeforeUnmount(() => {
   max-width: 100%;
 }
 @media (max-width: 1100px) {
-  .resume-layout {
-    grid-template-columns: 248px minmax(0, 1fr);
-    gap: 20px;
-  }
   .resume-sidebar {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -954,18 +993,34 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-width: 720px) {
-  .resume-mobile-tabs { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-  .resume-mobile-tabs button { flex: 1; }
-  .resume-mobile-tabs button[aria-selected='true'] { background: var(--green); color: var(--paper); }
-  .resume-mobile-tabs p { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
-  .resume-mobile-hidden { display: none; }
+  .resume-mobile-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .resume-mobile-tabs button {
+    flex: 1;
+  }
+  .resume-mobile-tabs button[aria-selected='true'] {
+    background: var(--green);
+    color: var(--paper);
+  }
+  .resume-mobile-tabs p {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .resume-mobile-hidden {
+    display: none;
+  }
   .resume-layout {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
   .resume-sidebar,
-  .resume-directory-panel,
   .resume-questions-panel {
     width: 100%;
     padding: 16px;
@@ -981,11 +1036,9 @@ onBeforeUnmount(() => {
     justify-content: flex-start;
   }
   .resume-directory-panel {
+    width: 100%;
     position: static;
     max-height: none;
-  }
-  .resume-directory-list {
-    max-height: 220px;
   }
   .resume-toolbar > .resume-actions {
     width: 100%;
@@ -1001,9 +1054,6 @@ onBeforeUnmount(() => {
   }
   .resume-notebook :deep(.resume-actions button) {
     padding-inline: 12px;
-  }
-  .resume-directory-panel > .resume-actions {
-    gap: 8px;
   }
 }
 </style>

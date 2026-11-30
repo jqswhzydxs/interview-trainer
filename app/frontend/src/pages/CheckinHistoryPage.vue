@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { ratingLabels } from '../review/types'
 const review = useReviewStore(),
   date = ref(review.data.today)
 const entries = computed(() => review.data.history[date.value] || [])
@@ -49,5 +50,9 @@ const kinds: Record<string, string> = {
       </li>
     </ol>
     <p v-else class="empty-inline">这一天还没有打卡记录。</p>
+    <section aria-label="四级评分历史"><h3>四级评分历史 · 有效 {{ review.ratingHistory.filter(e => e.effective).length }} 次</h3>
+      <p>评分次数与成功日期数分别统计，改分和撤销保留原事实。</p>
+      <ol><li v-for="entry in review.ratingHistory" :key="entry.event_id"><button type="button" :disabled="entry.orphan" @click="$emit('open', entry.question_uid)">{{ entry.title }}</button> · {{ entry.local_day }} · {{ ratingLabels[entry.rating] }} · {{ entry.effective ? '有效' : '已撤销' }}<small>{{ entry.profile_id }}</small></li></ol>
+    </section>
   </main>
 </template>

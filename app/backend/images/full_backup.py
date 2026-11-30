@@ -3,12 +3,14 @@
 import hashlib
 import json
 import sqlite3
+import stat
 import tempfile
 import zipfile
 from contextlib import closing
 from pathlib import Path
+from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import inspect, select
 from sqlalchemy.orm import Session
 
 from backend.db import make_engine
@@ -18,6 +20,43 @@ from backend.images.storage import LocalImageStorage
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+MINIMUM_READER = 'interview-study-reader-v3'
+
+
+def schema_head(connection):
+    try:
+        rows = connection.execute('select version_num from alembic_version').fetchall()
+    except sqlite3.DatabaseError as error:
+        raise ValueError('完整备份缺少可验证 schema head') from error
+    if len(rows) != 1 or rows[0][0] not in tuple(f'{n:04d}' for n in range(1, 10)):
+        raise ValueError('完整备份 schema head 未受支持')
+    return rows[0][0]
+
+
+def manifest_context(engine, head):
+    from backend.review.registry import validate_profiles
+    from backend.review.models import SchedulerProfile
+    from backend.review.online import policy
+    from backend.review.event_backup_v3 import CAPABILITIES
+    with Session(engine) as session:
+        session.connection().exec_driver_sql('BEGIN')
+        schema = inspect(session.connection())
+        profiles = [dict(id=p.id, config=p.config, config_hash=p.config_hash) for p in session.scalars(select(SchedulerProfile).order_by(SchedulerProfile.id))] if schema.has_table('scheduler_profiles') else []
+        validate_profiles(profiles)
+        source_policy = policy(session)
+        if schema.has_table('scheduler_profiles') and not any(p['id'] == source_policy['profile_id'] and p['config_hash'] == source_policy['profile_hash'] for p in profiles):
+            raise ValueError('来源策略缺少已登记的完整配置')
+        if head == '0009':
+            from backend.review.event_backup_v3 import export
+            export(session)
+        elif schema.has_table('learning_events'):
+            from backend.review.event_backup import export, validate
+            validate(export(session))
+        return dict(schema_head=head, minimum_reader=MINIMUM_READER,
+                    required_capabilities=list(CAPABILITIES), profiles=profiles,
+                    source_policy=source_policy)
 
 
 def export_full(service, destination):
@@ -36,19 +75,24 @@ def export_full(service, destination):
             source.backup(target)
             if target.execute("pragma integrity_check").fetchone()[0] != "ok":
                 raise ValueError("数据库备份完整性校验失败")
+            head = schema_head(target)
         manifest = {
             "format": "interview-study-full",
-            "version": 1,
+            "version": 2 if head == '0009' else 1,
             "database_sha256": digest(snapshot.read_bytes()),
             "images": [],
         }
         engine = make_engine("sqlite:///" + snapshot.as_posix())
         try:
+            context = manifest_context(engine, head)
+            if manifest['version'] == 2:
+                manifest.update(context)
             staged = Path(folder) / "backup.zip"
             with (
                 zipfile.ZipFile(staged, "w", compression=zipfile.ZIP_DEFLATED) as z,
                 Session(engine) as session,
             ):
+                manifest['database_sha256'] = digest(snapshot.read_bytes())
                 z.write(snapshot, "study.db")
                 for row in session.scalars(select(ImageResource)):
                     data = (
@@ -85,11 +129,27 @@ def restore_full(archive, destination):
                 raise ValueError("完整备份超过文件数量或 2 GB 解压限制")
             if len({i.filename for i in entries}) != len(entries):
                 raise ValueError("备份含重复文件")
+            for entry in entries:
+                if stat.S_ISLNK(entry.external_attr >> 16) or entry.flag_bits & 1:
+                    raise ValueError('完整备份不允许符号链接或加密文件')
             if z.getinfo("manifest.json").file_size > 10 * 1024**2:
                 raise ValueError("备份清单过大")
             manifest = json.loads(z.read("manifest.json"))
-            if manifest["format"] != "interview-study-full" or manifest["version"] != 1:
+            if manifest["format"] != "interview-study-full" or type(manifest['version']) is not int or manifest["version"] not in (1, 2):
                 raise ValueError("完整备份格式无效")
+            from backend.review.event_backup_v3 import CAPABILITIES
+            expected_fields = {'format', 'version', 'database_sha256', 'images'}
+            if manifest['version'] == 2:
+                expected_fields |= {'schema_head', 'minimum_reader', 'required_capabilities', 'profiles', 'source_policy'}
+                if manifest.get('schema_head') != '0009' or manifest.get('minimum_reader') != MINIMUM_READER or manifest.get('required_capabilities') != CAPABILITIES:
+                    raise ValueError('完整备份需要未知 schema、能力或读取器')
+            if set(manifest) != expected_fields or type(manifest['images']) is not list:
+                raise ValueError('完整备份清单字段无效')
+            image_keys = set()
+            for image in manifest['images']:
+                if type(image) is not dict or set(image) != {'key', 'sha256', 'size'} or type(image['key']) is not str or image['key'] in image_keys or type(image['size']) is not int or image['size'] < 0:
+                    raise ValueError('完整备份图片清单无效或重复')
+                image_keys.add(image['key'])
             expected = {
                 "manifest.json",
                 "study.db",
@@ -113,6 +173,13 @@ def restore_full(archive, destination):
                         != "ok"
                     ):
                         raise ValueError("恢复数据库完整性校验失败")
+                    if connection.execute('PRAGMA foreign_key_check').fetchone() is not None:
+                        raise ValueError('恢复数据库外键校验失败')
+                    head = schema_head(connection)
+                    if manifest['version'] == 1 and (head > '0008' or connection.execute("select 1 from sqlite_master where type='table' and name='review_commands'").fetchone()):
+                        raise ValueError('ZIP v1 不得携带新 schema 或类型事实')
+                    if manifest['version'] == 2 and head != manifest['schema_head']:
+                        raise ValueError('完整备份声明与实际 schema 不一致')
                     rows = connection.execute(
                         "select storage_key, sha256, size from image_resources"
                     ).fetchall()
@@ -121,6 +188,13 @@ def restore_full(archive, destination):
                 }
                 if set(rows) != expected_rows:
                     raise ValueError("数据库图片关联与清单不一致")
+                staged_engine = make_engine('sqlite:///' + db.as_posix())
+                try:
+                    context = manifest_context(staged_engine, head)
+                    if manifest['version'] == 2 and any(manifest[k] != context[k] for k in context):
+                        raise ValueError('完整备份配置或策略声明与数据库不一致')
+                finally:
+                    staged_engine.dispose()
                 storage = LocalImageStorage(staged / "images")
                 for value in manifest["images"]:
                     storage.path(value["key"])
@@ -128,6 +202,17 @@ def restore_full(archive, destination):
                     if digest(data) != value["sha256"] or len(data) != value["size"]:
                         raise ValueError("图片哈希或大小校验失败")
                     storage.put(value["key"], data)
+                # The marker belongs to this restoration, never to source authorization.
+                position = z.fp.tell()
+                z.fp.seek(0)
+                archive_hash = hashlib.sha256()
+                for chunk in iter(lambda: z.fp.read(1024 * 1024), b''):
+                    archive_hash.update(chunk)
+                z.fp.seek(position)
+                marker = dict(schema_version=1, restore_id=str(uuid4()), archive_sha256=archive_hash.hexdigest(), status='pending', source_policy=context['source_policy'], confirmed_request_key=None)
+                with closing(sqlite3.connect(str(db))) as connection:
+                    connection.execute('INSERT INTO app_settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', ('review:restore-v1', json.dumps(marker, ensure_ascii=False)))
+                    connection.commit()
                 # Commit by renaming only after all checks. No existing tree is moved/deleted.
                 staged.rename(destination)
     except (

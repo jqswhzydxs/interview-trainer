@@ -1,28 +1,77 @@
 # 模块与扩展边界
 
+## 1C 当前接入边界（2026-11-29 追加）
+
+用户在 D-010 后确认 P1C-01～07，授权完整 A～D。当前交付状态：**完整 1C 已实施，待统筹验收**。下方 1A/1B 的“仅离线、无评分、默认 v2”等文字保留为对应阶段历史；当前实现以本节、[事件说明](learning-events.md) 的 1C 追加及 [实施记录](1c-work-log.md) 为准，历史统筹结论不改写。
+
+`review.registry` 只登记 fixed 与冻结 C4 配置，登记不激活。`online` 提供单题状态、四级评分和完整每日队列；`policy` 负责备份、预览和 CAS 确认。第三方 FSRS 类型仍只在适配器内部。未转换题继续固定到期日；首次有效明确评分冷启动，旧布尔历史不推断评分、不预热。正式库没有执行迁移或策略切换，默认策略仍 fixed。
+
+一致读显式 `BEGIN`，复制事件、题库、掌握状态、配置及 policy 后关闭读事务，队列及切换候选在事务外计算；发布使用短 `BEGIN IMMEDIATE` 复核事实、题库、掌握版本、配置、policy revision、观察日期及有效期。单题写入在同一写事务内核对 CAS、追加事实、重建 C3 与该题记忆状态、保存幂等结果。事件与返回状态共享首次观察时刻，跨 Singapore 午夜不混用两个日期。旧请求和新命令共用幂等键冲突边界。
+
+新增冻结 DDL `0009`（实际旧 head 为 0008）只增加命令、状态缓存、预览、mastery owner/guard 五张表；0001～0008 不变。缓存由 UID、配置摘要和有效事实集合隔离，含状态/适配/投影版本及有效评分前缀。同键内容不一致拒绝发布，GET 从事实计算，不信任缓存；显式重建可丢弃派生缓存。不可变命令和 guard 有 UPDATE/DELETE 拒绝触发器。掌握状态通过旁表保护归属与版本，四级评分不改 mastery。
+
+0009 库默认业务 JSON v3（完整配置、typed events、commands/自足 switch receipt、mastery guard、来源策略上下文），继续完整读取合法 v1/v2；旧 0008 读取路径维持严格 v2。JSON 合并绑定源与目标摘要，事务内校验闭包和冲突，不执行源策略切换。完整 ZIP v2 含 head/capability/config/source policy，仍读取合法旧 ZIP v1；不提供有损降版。完整恢复只到新目录，写入本次独立 pending marker。启动期间停止后台恢复/预热，请求逐次读持久门禁；除确认外所有写入及图片解析、草稿刷新等有写副作用的 GET 均拒绝。确认验证事实/配置、丢弃并重建派生缓存后同事务启用，重启不绕过。
+
+前端策略与顺序/随机模式独立；评分、刷新后的当日改分/撤销、历史、队列、策略损失确认及全局恢复确认闭环已接入。fixed 保留旧操作，新四级写入拒绝；FSRS 拒绝新旧动作写入。旧请求重取返回首次结果。回退到理解新事实的兼容 fixed 服务；有新命令/辅助状态/评分时拒绝 schema downgrade，不能退到不认识新事实的旧二进制持续写。
+
+实测及限制见 [结构化证据](1c-evidence.json)：公开合成数据、200 UID 参考一致性、临时库迁移/备份/回退及真实本机 Chrome；不代表真实记忆、保持率或性能收益。第二阶段未开始。
+
+## 1B 离线调度边界（2026-11-29 追加）
+
+ACC-1B-001/002 修复追加：`replay` 是 previous、adapter 与内层状态的统一验证入口，零新增评分也验证身份/配置、状态 schema/阶段、数值、日级日期及有效前缀；配置不匹配明确拒绝，合法撤销/迟到导致前缀变化则从事实重放。离线 `learning-offline-baseline` 格式升为 v2：先写 manifest，再由独立 `checksums.sha256` 覆盖正文及六个必要文件，比较前/发布前均验证。旧离线 v1 缺少可独立验证的正文封存，明确拒绝并从原输入新建基线；旧归档不改写。此处离线 v2 与业务备份 JSON v2 不同，业务协议和派生状态 v1 均保持不变。提交状态见 [修复记录](1b-work-log.md)，仍待统筹复验。
+
+用户已冻结 [精确配置](1b-fsrs-proposal.md) 并仅授权 1B。新增 `review/scheduler.py` 的业务 Feedback/状态 DTO、`fsrs_adapter.py` 的唯一库边界、离线配置清单及纯文件回放/报告；在线 `service`、API、事件、固定投影和 v1/v2 备份协议不变。`offline_calendar` 从锁定的 tzdata 包读取新加坡规则，真实发生时刻不改，只有计算锚点使用本地日零点转 UTC。
+
+`scripts/replay_learning.py freeze` 先冻结明确输入、C3 固定影子输出及代码/数据哈希，`compare` 才计算 FSRS、共同 UID 分母和逐次耗时。原始来源文件哈希、截止快照哈希、有效事件序列哈希各自保留；截止后的撤销/题目不影响过去业务快照。配置不写入业务表，报告按配置及输入隔离，已发布目录不可覆盖；增量仅复用相同配置下未改变的有效前缀，否则对受影响题目从冷启动重放。
+
+无新增迁移、无业务数据库写入，也无四级 API/UI 或策略切换。失败尝试、未发布输出与命令分别归档，发布前再次检查基线/配置摘要。回退直接停止离线调用并继续固定服务，输入事实和既有备份保持原样。旧文中的“本单元未安装”描述保留为 1A 历史；1B 实际依赖、测试及回滚见 [实施记录](1b-work-log.md)，状态须由统筹另行验收。
+
 这是本机单用户模块化单体。Vue 只经 `/api` 访问 FastAPI；开发时 Vite 将 API 代理到 8765；正式构建由同一 FastAPI 提供静态文件。字体、图标、Markdown 库均打包本地，不需要 CDN。
 
 | 模块 | 实现与责任 |
 |---|---|
 | catalog | models、schemas、service、api：版本、原题、来源、两种组织目录、项目依据、组合查询、完整答案 |
 | learning | models、service、api：已看/掌握、每日查看、位置/筛选偏好、持久随机轮次与显式顺序 |
-| review | domain 纯函数、calendar 日期、service 事务内回放、api：成功/忘记事件、复习计划、每日历史 |
+| review | domain 固定间隔、calendar 日期、events 追加事实及幂等回填、replay 重建每日投影、service 事务动作、api：成功/忘记与撤销、复习计划、每日历史 |
 | importer | 顶层 importer 复用旧 parser、生成独立章节树、差异/异常报告、版本发布；backend/importer 保存运行与异常实体 |
 | backup | 校验、只读预览、摘要确认、幂等合并、导入结果与完整导出 |
 | sync | 登记文件扫描、身份匹配、差异预览、人工确认、事务发布、历史回滚与 RAG 事件；详见 note-sync.md |
 | ai | OpenAI-compatible Provider、版本化文档识别、持久审核草稿；ports 保留消息/来源引用与模型/向量接口 |
 | resume | 独立简历原文、严格分析 Schema、版本化 Prompt、本地混合 RAG、目录与可编辑原题副本；不向全局题库发布 |
 
-数据库迁移在 backend/migrations，初始迁移是完整冻结 schema，不调用动态 `create_all()`。外键和 WAL 开启。所有修改经 `db.writing()` 先获取 SQLite BEGIN IMMEDIATE 预留写锁，再读取、回放和提交，确保并发打卡与撤销一致。复合主键 `(question_id, day)` 是最终每日唯一约束。历史 progress、views、checkins 不设向当前题库的强制外键，以保留孤立历史 ID；查询单独标记并报告。
+数据库迁移在 backend/migrations，初始迁移是完整冻结 schema，不调用动态 `create_all()`。外键和 WAL 开启。所有修改经 `db.writing()` 先获取 SQLite BEGIN IMMEDIATE 预留写锁，再读取、回放和提交，确保并发打卡与撤销一致。复合主键 `(question_id, day)` 是每日兼容投影的最终唯一约束。历史 progress、views、checkins 和 learning_events 不设向当前题库的强制外键，以保留孤立历史 ID；查询单独标记并报告。
+
+1A 的 `learning_events` 是追加事实，SQLite 触发器禁止修改/删除；撤销追加同题同日目标引用，原事实保留。`scheduler_profiles` 冻结 `legacy-fixed-v1`，间隔仍为 `[1,2,4,7,15,30]`。`checkins` 与 `review_schedules` 是可重建投影，掌握状态和每日查看仍为独立事实。客户端可选传 `request_key`，同键不同动作返回 409；无效动作的幂等结果也保留，重试不会在稍后意外生效。事件、请求结果、投影和调度同事务提交。
+
+Alembic 在线入口先用 SQLite backup API 生成唯一备份并校验，再在显式事务中执行 DDL。0008 使用冻结 DDL；schema 提交后由应用分批回填，保留稳定游标并核对旧投影，完成前拒绝复习写入及 JSON 合并/导出。旧日期保留 day 精度，精确时间、时区和历史版本未知时为空。0007 的可变 ORM 建表风险保留为维护项，本单元未改历史迁移。JSON 默认导出无损 v2，继续接受 v1 并集导入；完整 ZIP 含全部数据库事实。操作与回退见 [学习事件说明](learning-events.md)。
 
 来源是 questions ↔ question_sources ↔ source_documents 的多对多映射。每条来源含来源文件、完整章节路径、行号范围、Markdown、原片段、SHA256、题库版本、核验状态。当前无法定位的快照来源不能作为已核验当前文件行号使用。旧发布快照保存在 `data/releases/<version>.json`；同步新版本使用数据库的 `catalog_snapshots` 和 `question_versions`。问题表指向当前版本，旧来源与版本记录继续保留。关系排序使用持久 position 字段与稳定 ID，独立目录层级按来源章节生成和规范化；父节点关联显式去重。
 
-## 后续接入顺序
+## 前端公共组件
 
-1. **LLM**：在 ai/application 增加用例，注入 ai/ports.TextGenerationPort；在适配器中读取本地 `.env`，实现 OpenAI 兼容或其他供应商。将不可变 Prompt 模板、版本、输入 schema 放在 ai/prompts。前端仅提交用户确认的调用意图；不改变来源原文。
-2. **RAG**：ai/rag 从指定题库版本构建段落块，去重键使用来源 content_hash 和版本，引用使用 SourceRef，向量化通过 EmbeddingPort。区分已核验原文与 snapshot_only。检索索引是派生数据，可以重建；题库与学习数据库仍是事实来源。
-3. **LangChain / LangGraph**：实现放在 ai/agent，编排依赖 application 用例与注入的 ports；不要将框架类型传入 catalog、learning、review。会话 ID、模型/Prompt 版本、工具调用及执行结果独立建迁移。
-4. **记忆**：ai/memory 区分会话消息、用户明确保存的长期记忆和带来源的检索上下文；提供读取/更正/删除用例。学习状态不充当模型自行推断的记忆。
-5. **MCP**：ai/mcp 只适配业务服务，不直接读写表。先暴露只读 search_questions → catalog.service.filtered、get_question → catalog.service.detail、get_review_plan → review.service.snapshot；学习计划由 learning.service.navigate 复用。修改类 checkin/mark_mastery 应经用户确认和相同事务用例，不绕过每日唯一约束。Server 与 Client 的协议、授权和传输独立。
+全部题库和简历笔记共用 `CatalogTree` / `CatalogBranch`。页面传入目录、题目标题、学习状态、选中项和禁用状态；目录组件不读取 Pinia 或调用 API。简历通过 `resume/catalog.ts` 将自己的目录与题目映射为展示树，保留私有题目 ID、同级排序、子目录题数和未分类入口；目录管理操作通过插槽保留在简历页面。两页共用 `catalog-layout` / `catalog-panel` 的宽度、间距、外观和滚动规则。
 
-本版已经复用 Provider 实现可选模型调用；业务模块通过依赖注入复用，不读取真实 API Key。未安装 LangChain、LangGraph、MCP、独立向量数据库或自动记忆；上列框架/记忆规划仅是后续可选边界。简历模块的迁移、原子发布、隔离与 Embedding 扩展见 [简历笔记说明](resume-notebooks.md)。
+`SegmentedControl` 统一分段按钮的选中状态、可访问名称和非提交按钮行为，用于学习模式、复习范围和 Markdown 编辑/预览。业务筛选、保存和导航仍由各页面处理。
+
+## 后续建设顺序
+
+1. **学习事件与自适应复习**：1A 仅增加事实日志，继续固定间隔；通过统筹验收后，再按 PLANS 的 1B/1C 门槛审核 FSRS 精确配置、离线回放与显式切换。稳定题目 ID、来源和历史事件继续复用。
+2. **知识关系与学习路径**：知识点命名和题目映射稳定后，使用 SQLite 节点/边与轻量图算法，关系须人工可核对；目录不自动等同知识依赖。
+3. **治理与版本化评测**：统一业务端口、任务级 Prompt/模型配置、真实 Token 预算、脱敏运行记录及黄金集；检索先建立 FTS5/BM25 基线，证明语义缺口后再考虑 Embedding、RRF 和受限重排。索引通过来源哈希和版本重建，引用区分已核验原文与 snapshot_only。
+4. **可选模拟面试与语音**：前三阶段稳定并再次确认后实施；确定性语速等指标由代码计算。
+
+现有 Provider、application 与 ports 边界继续保留，供应商 SDK 或算法库类型不得进入核心业务模型。LangChain、LangGraph、MCP、自动记忆、多 Agent 和独立数据库不属于默认路线，只有满足根 AGENTS 的条件准入并获明确批准才进入设计。本单元未安装 FSRS 或其他新依赖。简历模块的迁移、原子发布、隔离与 Embedding 扩展见 [简历笔记说明](resume-notebooks.md)。
+
+
+## D-011 修复后的边界澄清（2026-11-30 追加）
+
+当前提交状态为 **修复已提交，待统筹总复验**。上方首次提交及阶段历史保留；D-011 仍为首次验收暂不通过，未由实施方关闭。修复只在原1C范围内，详见 [修复实施记录](1c-fix-work-log.md)。
+
+- fixed `replay.rebuild` 把历史记录日与观察日分离；默认观察日在入口捕获一次，逐题持久 ReviewSchedule 使用同一截止点，重建不改变独立掌握状态。
+- 掌握合并的空状态判定同时用于预览和实际导入。仅查看/无手动修改证据的空行允许源合法非空状态填充；revision>0 的明确 clear、已有非空及本地 owner 受保护。无法证明的旧历史不推断所有权；JSON 源 owner 不授予本地 undo。
+- catalog 统一刷新 review.data、due/planned、评分历史和已加载单题状态；退休题的404缓存失效。JSON导入通过既有learning重载链保留筛选/布局；策略确认后协调learning.pool/current/position，避免旧池过滤新队列，不产生额外评分或循环请求。
+- **0009降级除空辅助状态等原条件外，必须只有legacy配置**。不可变非legacy profile已登记就拒绝降0008，避免旧reader无法回读自身JSON；正常回退为同版fixed。纯legacy库继续有JSON自读/导入与ZIP安全降级路径。仅本次0009门禁改变，无新增业务迁移，0001～0008原样。
+- event_backup_v3按旧请求或评分命令的精确归属校验request_key；switch的event_ids为空，不能占有学习事件。旧undo多原因和replace两事实契约保留。旧legacy撤销时间按合法旧v2协议读取；新rating撤销继续严格时间校验，ACC-1A-001比较例外不扩展。
+- 新旧ZIP恢复在staging发布前检查SQLite完整性与**全库外键**，恢复确认再在事务内复查；题目来源等非学习表同样覆盖。失败不发布/不确认、pending不解除；原路径、链接、容量和摘要门禁保留。
+
+C4/第三方库边界/事务事实不可变原则不变。所有演练均为独立公开临时副本，不连接正式库。旧非legacy错误降级副本应保留原文件、升级新的副本至0009并保持fixed验证，不删profile绕过门禁。

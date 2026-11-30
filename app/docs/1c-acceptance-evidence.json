@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "decision": "D-011",
+  "date": "2026-11-29",
+  "timezone": "Asia/Singapore",
+  "status": "not_accepted",
+  "unit": "1C A-D",
+  "run_id": "20261129T134749942376Z-46014e00",
+  "artifact_directory": "app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00",
+  "findings": [
+    {
+      "id": "ACC-1C-001",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/review/replay.py",
+      "line": 24,
+      "topic": "rebuild_observation_day_shadowed",
+      "evidence": {
+        "uid": "q-1f4fbc530061fc355c94",
+        "explicit_as_of": "2026-11-29",
+        "actual": {
+          "count": 0,
+          "next_date": null
+        },
+        "expected": {
+          "count": 2,
+          "next_date": "2026-11-28"
+        },
+        "reproduced": true
+      }
+    },
+    {
+      "id": "ACC-1C-002",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/backup/v3.py",
+      "line": 147,
+      "topic": "legacy_import_loses_fillable_mastery",
+      "evidence": {
+        "uid": "q-1f4fbc530061fc355c94",
+        "initial": "viewed_only_empty_status_no_manual_change",
+        "source_status": "mastered",
+        "preview_new_learning": 1,
+        "actual_status": "",
+        "expected_status": "mastered",
+        "reproduced": true
+      }
+    },
+    {
+      "id": "ACC-1C-003",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/frontend/src/pages/DataManagementPage.vue",
+      "line": 45,
+      "topic": "import_does_not_refresh_review_queue",
+      "evidence": {
+        "api_actionable": 1,
+        "visible_plan_rows": 0,
+        "rows_after_reload_or_reenter": 1,
+        "reproduced": true,
+        "folder": "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-probe-v2-import"
+      }
+    },
+    {
+      "id": "ACC-1C-004",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/frontend/src/stores/review.ts",
+      "line": 114,
+      "topic": "policy_switch_leaves_old_learning_pool",
+      "evidence": {
+        "api_actionable": 1,
+        "visible_plan_rows": 0,
+        "rows_after_reload_or_reenter": 1,
+        "reproduced": true,
+        "folder": "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-probe-v3-switch"
+      }
+    },
+    {
+      "id": "ACC-1C-005",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/migrations/versions/0009_review_policy_states.py",
+      "line": 58,
+      "topic": "downgrade_keeps_incompatible_profile",
+      "evidence": {
+        "export_version": 2,
+        "profiles": 2,
+        "normalize_error": "ValueError: 固定算法配置未知、重复或已被修改",
+        "reproduced": true
+      }
+    },
+    {
+      "id": "ACC-1C-006",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/review/event_backup_v3.py",
+      "line": 237,
+      "topic": "switch_key_can_own_orphan_learning_fact",
+      "evidence": {
+        "validation": {
+          "switch_event_ids": [],
+          "attached_event_id": "probe-switch-attached-legacy",
+          "normalize_error": null,
+          "reproduced": true
+        },
+        "actual_import": {
+          "import_succeeded": true,
+          "event_persisted": true,
+          "request_key": "d5311ccc-4ff8-4cb5-905b-d5e8adbd0216",
+          "reproduced": true
+        }
+      }
+    },
+    {
+      "id": "ACC-1C-007",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/review/event_backup_v3.py",
+      "line": 106,
+      "topic": "legacy_retraction_time_compatibility",
+      "evidence": {
+        "old_v2_valid": true,
+        "new_v3_error": "ValueError: 撤销不得早于目标",
+        "reproduced": true
+      }
+    },
+    {
+      "id": "ACC-1C-008",
+      "priority": "P2",
+      "state": "open",
+      "file": "app/backend/images/full_backup.py",
+      "line": 170,
+      "topic": "restore_does_not_check_all_foreign_keys",
+      "evidence": {
+        "integrity_before_edit": "ok",
+        "foreign_key_violations": [
+          [
+            "question_sources",
+            3,
+            "source_documents",
+            2
+          ]
+        ],
+        "restore_error": null,
+        "confirmation_succeeded": true,
+        "reproduced": true
+      }
+    }
+  ],
+  "independent_backend": {
+    "label": "backend",
+    "command": [
+      "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "--basetemp=D:\\桌面\\interview-trainer\\app\\artifacts\\1c-acceptance\\20261129T134749942376Z-46014e00\\backend-tmp",
+      "--junitxml=D:\\桌面\\interview-trainer\\app\\artifacts\\1c-acceptance\\20261129T134749942376Z-46014e00\\backend.xml"
+    ],
+    "cwd": "D:\\桌面\\interview-trainer\\app",
+    "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/backend-process.db",
+    "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/backend-images",
+    "started_at": "2026-11-29T13:48:02.185022+00:00",
+    "seconds": 207.25771499998518,
+    "exit_code": 0,
+    "tests": {
+      "passed": 470,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    "skipped_cases": [
+      {
+        "name": {
+          "classname": "tests.test_ai_import",
+          "name": "test_algorithm_table_acceptance_sample_and_shared_identity",
+          "time": "0.345"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "The legacy 174-row algorithm source is not part of the fictional public examples."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_catalog",
+          "name": "test_snapshot_ids_counts_sources_topics_and_gaps",
+          "time": "0.001"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_catalog",
+          "name": "test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+          "time": "0.001"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_catalog",
+          "name": "test_project_evidence_and_shared_identity",
+          "time": "0.001"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_catalog",
+          "name": "test_combined_filters_and_explicit_order",
+          "time": "0.001"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_catalog",
+          "name": "test_publish_is_deterministic_and_idempotent",
+          "time": "0.001"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      },
+      {
+        "name": {
+          "classname": "tests.test_sync",
+          "name": "test_full_registered_notes_copy_and_complete_spring_answer",
+          "time": "0.002"
+        },
+        "reason": {
+          "type": "pytest.skip",
+          "message": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+        }
+      }
+    ]
+  },
+  "independent_frontend": {
+    "label": "frontend-2",
+    "command": [
+      "C:/nvm4w/nodejs/node.exe",
+      "D:\\桌面\\interview-trainer\\app\\frontend\\node_modules\\vitest\\vitest.mjs",
+      "run",
+      "--reporter=default",
+      "--reporter=junit",
+      "--outputFile=D:\\桌面\\interview-trainer\\app\\artifacts\\1c-acceptance\\20261129T134749942376Z-46014e00\\frontend-2.xml"
+    ],
+    "cwd": "D:\\桌面\\interview-trainer\\app\\frontend",
+    "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/frontend-2-process.db",
+    "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/frontend-2-images",
+    "started_at": "2026-11-29T13:48:46.098160+00:00",
+    "seconds": 13.986038100003498,
+    "exit_code": 0,
+    "tests": {
+      "passed": 85,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "skipped_cases": []
+  },
+  "typecheck": {
+    "label": "typecheck-direct",
+    "command": [
+      "C:/nvm4w/nodejs/node.exe",
+      "D:\\桌面\\interview-trainer\\app\\frontend\\node_modules\\vue-tsc\\bin\\vue-tsc.js",
+      "--noEmit"
+    ],
+    "cwd": "D:\\桌面\\interview-trainer\\app\\frontend",
+    "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/typecheck-direct-process.db",
+    "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/typecheck-direct-images",
+    "started_at": "2026-11-29T13:51:05.642861+00:00",
+    "seconds": 14.915154499991331,
+    "exit_code": 0
+  },
+  "build": {
+    "label": "build-direct",
+    "command": [
+      "C:/nvm4w/nodejs/node.exe",
+      "D:\\桌面\\interview-trainer\\app\\frontend\\node_modules\\vite\\bin\\vite.js",
+      "build"
+    ],
+    "cwd": "D:\\桌面\\interview-trainer\\app\\frontend",
+    "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/build-direct-process.db",
+    "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/build-direct-images",
+    "started_at": "2026-11-29T13:51:20.562554+00:00",
+    "seconds": 11.60327199997846,
+    "exit_code": 0
+  },
+  "submitted_backend": {
+    "passed": 471,
+    "failed": 0,
+    "skipped": 6,
+    "junit": "app/artifacts/1c/20261129T081848645892Z-916510dd/backend-final.xml",
+    "independently_rerun_same_environment": false
+  },
+  "reference": {
+    "sample_size": 200,
+    "nature": "public-synthetic",
+    "cutoff": "2026-12-31T15:59:59Z",
+    "differences": {
+      "memory": 0,
+      "due": 0,
+      "success_days": 0
+    },
+    "raw": "app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/backend-tmp/test_online_and_offline_same_20/reference-200.json",
+    "raw_sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4"
+  },
+  "normal_drills": {
+    "migration": {
+      "label": "migration",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\桌面\\interview-trainer\\app\\scripts\\verify_review_integration.py",
+        "--output-dir",
+        "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-coordinator-migration"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/migration-process.db",
+      "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/migration-images",
+      "started_at": "2026-11-29T13:48:04.440249+00:00",
+      "seconds": 5.630942600022536,
+      "exit_code": 0
+    },
+    "legacy": {
+      "label": "legacy",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\桌面\\interview-trainer\\app\\scripts\\verify_learning_events.py",
+        "--output",
+        "D:\\桌面\\interview-trainer\\app\\artifacts\\1c-acceptance\\20261129T134749942376Z-46014e00\\legacy-report.json"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/legacy-process.db",
+      "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/legacy-images",
+      "started_at": "2026-11-29T13:48:10.073343+00:00",
+      "seconds": 6.142525899980683,
+      "exit_code": 0
+    },
+    "browser": {
+      "label": "browser",
+      "command": [
+        "C:/nvm4w/nodejs/node.exe",
+        "D:\\桌面\\interview-trainer\\app\\tests\\review-browser.cjs",
+        "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-coordinator-browser"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/browser-process.db",
+      "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/browser-images",
+      "started_at": "2026-11-29T13:51:05.794095+00:00",
+      "seconds": 18.862687299988465,
+      "exit_code": 0
+    },
+    "browser_restore": {
+      "label": "browser-restore-2",
+      "command": [
+        "C:/nvm4w/nodejs/node.exe",
+        "D:\\桌面\\interview-trainer\\app\\tests\\review-browser.cjs",
+        "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-coordinator-browser-restore-2",
+        "D:\\桌面\\interview-trainer\\app\\artifacts\\1c\\20261129T134749942376Z-46014e00-coordinator-migration\\source.zip"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "database_url": "sqlite:///D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/browser-restore-2-process.db",
+      "image_root": "D:/桌面/interview-trainer/app/artifacts/1c-acceptance/20261129T134749942376Z-46014e00/browser-restore-2-images",
+      "started_at": "2026-11-29T13:54:35.431881+00:00",
+      "seconds": 8.180621500010602,
+      "exit_code": 0
+    }
+  },
+  "submission_audit": {
+    "seal_sha256": "5a4a0aeb6a53b82230ca21993b9aad5de0a9f0d29fdb101e9223722cdfd218d7",
+    "sealed_files": 1317,
+    "mismatches": [],
+    "current_declared_files": 57,
+    "current_source_mismatches": [],
+    "preservation_report_keys": [
+      "status",
+      "source_before_count",
+      "changed_files",
+      "missing_files",
+      "protected_files",
+      "protected_changes",
+      "old_artifact_count",
+      "old_artifacts_changed",
+      "packages_unchanged",
+      "c4_sha256",
+      "policy"
+    ]
+  },
+  "preservation": {
+    "old_artifacts_checked": 9958,
+    "old_artifact_mismatches": [],
+    "workspace_files_checked": 300,
+    "workspace_changes_before_acceptance_docs": [],
+    "packages_unchanged": true,
+    "protected_files_report_count": 39
+  },
+  "frozen_c4_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+  "scope": {
+    "application_code_modified_by_coordinator": false,
+    "dependencies_installed": false,
+    "formal_database_access": false,
+    "existing_files_changed_by_coordinator": [
+      "PLANS.md"
+    ],
+    "new_public_documents": [
+      "app/docs/1c-acceptance.md",
+      "app/docs/1c-acceptance-evidence.json"
+    ],
+    "all_application_execution_on_explicit_public_temporary_databases": true
+  },
+  "independent_reviews": [
+    "events_policy_mastery",
+    "backup_protocol_migration",
+    "frontend_integration"
+  ],
+  "disposition": {
+    "pending_backup_output_get": "Not a blocking defect: output archive generation does not mutate business facts",
+    "prior_1a_1b_acceptance": "unchanged",
+    "phase_one": "implementation delivered; 1C fixes and reacceptance pending",
+    "phase_two_to_four": "not_started",
+    "formal_rollout": "not_authorized",
+    "new_user_choices_required": false
+  },
+  "document_verification": {
+    "kind": "acceptance_document_checks",
+    "at": "2026-11-29T14:00:38.875069+00:00",
+    "source_existing_files": 300,
+    "allowed_changes": [
+      "PLANS.md"
+    ],
+    "historical_decision_rows_unchanged": 10,
+    "new_decision_rows": 1,
+    "protected_files_verified": 39,
+    "local_links_checked": 13,
+    "findings_reproduced": 8,
+    "public_reference_differences": {
+      "memory": 0,
+      "due": 0,
+      "success_days": 0
+    }
+  },
+  "archive": {
+    "sealed_files": 1832,
+    "checksums_sha256": "1aeabc5e46b0507bcb33c24e4ce8b3b299222c270d8a8845fcefa419c7892469",
+    "external_files_indexed": 96
+  },
+  "document_hashes": {
+    "acceptance": "309c66c69f6c89f27b36ba900f086c1200f78777b3db81ce8d7d3ea8ca8aaab5",
+    "plans": "b5cca056cc980bdf5e7480bfceb26312a30c22453279b17274631a2d2c90e2ef"
+  },
+  "measurement": {
+    "real_memory_benefit": "not_measured",
+    "performance_benefit": "not_measured",
+    "synthetic_correctness": "200_uid_reference_equal_but_additional_defects_found"
+  }
+}

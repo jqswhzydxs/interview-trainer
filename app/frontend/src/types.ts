@@ -96,6 +96,11 @@ export interface TreeNode {
   kind: 'node' | 'topic' | 'category'
   status?: string
 }
+export interface CatalogQuestion {
+  id: string
+  title: string
+  progress?: { viewed: boolean; status: string }
+}
 export interface Filters {
   kind?: string
   project_name?: string
@@ -129,6 +134,7 @@ export interface Bootstrap {
   review: ReviewSnapshot
 }
 export interface ImportPreview {
+  target_digest?: string
   imageRestore?: { resources: number; contextsRestored: number; contextsSkipped: number }
   digest: string
   matched: string[]

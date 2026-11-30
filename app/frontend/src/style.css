@@ -252,7 +252,7 @@ svg {
   margin-right: 5px;
   font-variant-numeric: tabular-nums;
 }
-.study-layout {
+.catalog-layout {
   display: grid;
   grid-template-columns: 272px minmax(0, 1fr);
   gap: 28px;
@@ -262,7 +262,7 @@ svg {
   display: block;
   width: 100%;
 }
-.desktop-catalog {
+.catalog-panel {
   position: sticky;
   top: 20px;
   max-height: calc(100dvh - 40px);
@@ -1274,7 +1274,7 @@ svg {
   .app-shell {
     padding: 0 28px 48px;
   }
-  .study-layout {
+  .catalog-layout {
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 20px;
   }

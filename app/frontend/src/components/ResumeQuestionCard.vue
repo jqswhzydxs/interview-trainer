@@ -22,7 +22,12 @@ const editing = ref(false)
 watch(editing, (value) => emit('editing', value))
 </script>
 <template>
-  <article class="resume-question" :data-resume-question-id="question.id">
+  <article
+    :id="'resume-question-' + question.id"
+    class="resume-question"
+    :data-resume-question-id="question.id"
+    tabindex="-1"
+  >
     <h3>{{ question.title }}</h3>
     <ResumeQuestionEditor
       :image-scope="'resume-question:' + question.id"
@@ -36,7 +41,10 @@ watch(editing, (value) => emit('editing', value))
       @cancel="editing = false"
     />
     <template v-else>
-      <MarkdownContent :content="question.answer || '暂未填写答案。可以编辑补充。'" :image-scope="'resume-question:' + question.id" />
+      <MarkdownContent
+        :content="question.answer || '暂未填写答案。可以编辑补充。'"
+        :image-scope="'resume-question:' + question.id"
+      />
       <div class="resume-actions">
         <button :disabled="busy" @click="editing = true">编辑题目</button>
         <button :disabled="busy || first" aria-label="题目上移" @click="emit('shift', -1)">
@@ -63,7 +71,10 @@ watch(editing, (value) => emit('editing', value))
         此来源是历史快照，当前文件中未定位。
       </p>
       <strong>{{ question.source_title_snapshot }}</strong>
-      <MarkdownContent :content="question.source_answer_snapshot || '原知识库未提供文字答案'" :image-scope="'resume-question:' + question.id" />
+      <MarkdownContent
+        :content="question.source_answer_snapshot || '原知识库未提供文字答案'"
+        :image-scope="'resume-question:' + question.id"
+      />
       <div class="resume-actions">
         <button :disabled="busy || editing" @click="emit('restore')">恢复知识库原文</button>
         <button
@@ -88,15 +99,33 @@ watch(editing, (value) => emit('editing', value))
     </details>
     <details v-if="question.origin === 'uploaded'" class="resume-source">
       <summary>上传原文与来源</summary>
-      <p class="resume-source-location">{{ question.source_metadata_snapshot.file }} · 第 {{ question.source_metadata_snapshot.start_line }}–{{ question.source_metadata_snapshot.end_line }} 行</p>
+      <p class="resume-source-location">
+        {{ question.source_metadata_snapshot.file }} · 第
+        {{ question.source_metadata_snapshot.start_line }}–{{
+          question.source_metadata_snapshot.end_line
+        }}
+        行
+      </p>
       <strong>{{ question.source_title_snapshot }}</strong>
-      <MarkdownContent :content="question.source_answer_snapshot || '上传原文未识别到答案'" :image-scope="'resume-question:' + question.id" />
-      <details><summary>查看原文片段</summary><MarkdownContent :content="question.source_metadata_snapshot.excerpt || ''" :image-scope="'resume-question:' + question.id" /></details>
+      <MarkdownContent
+        :content="question.source_answer_snapshot || '上传原文未识别到答案'"
+        :image-scope="'resume-question:' + question.id"
+      />
+      <details>
+        <summary>查看原文片段</summary>
+        <MarkdownContent
+          :content="question.source_metadata_snapshot.excerpt || ''"
+          :image-scope="'resume-question:' + question.id"
+        />
+      </details>
       <button :disabled="busy || editing" @click="emit('restore')">恢复上传原文</button>
     </details>
     <details v-if="question.match_reason" class="resume-source">
       <summary>匹配理由与简历证据</summary>
-      <p class="muted">{{ question.match_method === 'deterministic' ? '确定性匹配' : '模型重排' }} · {{ Math.round(question.confidence * 100) }}%</p>
+      <p class="muted">
+        {{ question.match_method === 'deterministic' ? '确定性匹配' : '模型重排' }} ·
+        {{ Math.round(question.confidence * 100) }}%
+      </p>
       <p>{{ question.match_reason }}</p>
       <p class="muted">
         {{
@@ -111,5 +140,10 @@ watch(editing, (value) => emit('editing', value))
   </article>
 </template>
 <style scoped>
-.resume-upload-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow-y: auto; }
+.resume-upload-excerpt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow-y: auto;
+}
 </style>

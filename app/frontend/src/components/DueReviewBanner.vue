@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { CalendarDays, ArrowUpRight } from 'lucide-vue-next'
 import type { ReviewEntry } from '../types'
-defineProps<{ due: ReviewEntry[] }>()
+import type { QueueItem } from '../review/types'
+import { reasonLabel } from '../review/types'
+defineProps<{ due: (ReviewEntry | QueueItem)[] }>()
 defineEmits<{ start: []; open: [id: string] }>()
 </script>
 <template>
@@ -18,8 +20,8 @@ defineEmits<{ start: []; open: [id: string] }>()
       <ul>
         <li v-for="item in due" :key="item.id">
           <button :disabled="item.orphan" @click="$emit('open', item.id)">
-            {{ item.title }} · {{ item.nextDate
-            }}<span v-if="item.overdueDays"> · 逾期 {{ item.overdueDays }} 天</span>
+            {{ item.title }} · {{ 'due_day' in item ? item.due_day : item.nextDate
+            }}<span v-if="'overdue_days' in item ? item.overdue_days : item.overdueDays"> · 逾期 {{ 'overdue_days' in item ? item.overdue_days : item.overdueDays }} 天</span><small v-if="'reason_codes' in item">{{ item.reason_codes.map(reasonLabel).join(' · ') }}</small>
           </button>
         </li>
       </ul>

@@ -24,6 +24,7 @@ from backend.resume.api import router as resumes
 from backend.resume.service import ResumeService
 from backend.images.api import router as images
 from backend.images.service import ImageService
+from backend.review.online import ReviewError
 
 
 def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=None):
@@ -32,17 +33,21 @@ def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=No
         # A previous process may have died mid-scan or mid-recompute. Requeue
         # pending preview work or fail the orphaned runs instead of leaving them
         # stuck in an active state forever.
-        try:
-            app.state.sync.recover()
-        except Exception:
-            pass
-        app.state.resumes.recover()
+        from backend.review.restore import is_pending
+        restore_pending = is_pending(app.state.engine)
+        if not restore_pending:
+            try:
+                app.state.sync.recover()
+            except Exception:
+                pass
+            app.state.resumes.recover()
         # Build the import candidate index in the background: it costs a few
         # seconds on a 1250-question bank and only the review screen needs it.
         try:
-            threading.Thread(
-                target=app.state.imports.warm, name="import-warm", daemon=True
-            ).start()
+            if not restore_pending:
+                threading.Thread(
+                    target=app.state.imports.warm, name="import-warm", daemon=True
+                ).start()
         except Exception:
             pass
         yield
@@ -90,8 +95,23 @@ def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=No
     async def conflict(_, error):
         return JSONResponse({"detail": str(error)}, status_code=409)
 
+    @app.exception_handler(ReviewError)
+    async def review_error(_, error):
+        return JSONResponse(dict(detail=error.message, code=error.code, message=error.message,
+            details={}, retryable=error.status == 503), status_code=error.status)
+
     @app.middleware("http")
     async def local_only(request: Request, call_next):
+        path = request.url.path.rstrip('/')
+        # These legacy GETs persist lazy image references or refresh import drafts.
+        # HTTP method alone cannot establish that a restored database stays read-only.
+        writes_on_read = path == '/api/images/resolve' or (
+            path.startswith('/api/imports/') and path != '/api/imports/documents')
+        if (request.method not in ('GET', 'HEAD', 'OPTIONS') or writes_on_read) and path != '/api/review/restore/confirm':
+            from backend.review.restore import is_pending
+            if is_pending(app.state.engine):
+                return JSONResponse(dict(detail='恢复待确认，当前只读', code='RESTORE_PENDING',
+                    message='恢复待确认，当前只读', details={}, retryable=False), status_code=409)
         origin = request.headers.get("origin")
         allowed = {
             "http://127.0.0.1:5173",

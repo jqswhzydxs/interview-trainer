@@ -15,6 +15,11 @@ from backend.learning.models import LearningProgress
 from importer.legacy import DEMO
 
 
+@pytest.fixture
+def engine(public_engine):
+    return public_engine
+
+
 def test_python_replay_matches_existing_javascript_for_300_histories(tmp_path):
     rng = random.Random(72)
     cases = []
@@ -149,3 +154,20 @@ def test_calendar_and_default_timezone(monkeypatch):
     assert calendar.today() == "2027-01-01"
     assert add_days("2028-02-28", 1) == "2028-02-29"
     assert not valid_day("2026-02-30") and not valid_day("2026-2-3")
+
+
+def test_independent_same_day_actions_and_later_manual_mastery(engine, monkeypatch):
+    monkeypatch.setattr(service, "today", lambda: "2028-02-28")
+    with writing(engine) as session:
+        assert not service.act(session, "q-test", "forget")["changed"]
+        service.act(session, "q-test", "checkin")
+        session.get(LearningProgress, "q-test").status = "mastered"
+        service.act(session, "q-test", "forget")
+        result = service.act(session, "q-test", "undo-checkin")["review"]
+        assert result["count"] == 0 and result["forgottenToday"]
+        assert session.get(LearningProgress, "q-test").status == "weak"
+        service.act(session, "q-test", "checkin")
+        session.get(LearningProgress, "q-test").status = "mastered"
+        result = service.act(session, "q-test", "undo-forget")["review"]
+        assert result["count"] == 1 and result["nextDate"] == "2028-02-29"
+        assert session.get(LearningProgress, "q-test").status == "mastered"

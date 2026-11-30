@@ -16,11 +16,13 @@ import ReviewPlanPage from './pages/ReviewPlanPage.vue'
 import CheckinHistoryPage from './pages/CheckinHistoryPage.vue'
 import DataManagementPage from './pages/DataManagementPage.vue'
 import NoteSyncButton from './components/sync/NoteSyncButton.vue'
+import RestoreConfirmation from './components/RestoreConfirmation.vue'
 const ui = useUiStore(),
   catalog = useCatalogStore(),
   learning = useLearningStore(),
   review = useReviewStore()
 const resumePage = ref<InstanceType<typeof ResumeQuestionsPage> | null>(null)
+const dueEntries = computed(() => review.queues.due?.items || review.data.due)
 const title = computed(
   () =>
     ({
@@ -44,11 +46,13 @@ async function open(id: string) {
   await learning.open(id)
 }
 async function init() {
+  await review.loadCapabilities()
   await catalog.refresh()
+  await review.refresh()
   learning.restore(catalog.data.settings)
   const page = catalog.data.settings['ui:app']?.page
   if (['all', 'resume', 'review', 'history', 'data'].includes(page)) ui.page = page
-  await learning.enter(['all', 'resume', 'review'].includes(ui.page) ? (ui.page as View) : 'all')
+  if (!review.readOnly) await learning.enter(['all', 'resume', 'review'].includes(ui.page) ? (ui.page as View) : 'all')
   ui.ready = true
 }
 onMounted(() => ui.run(init))
@@ -61,11 +65,11 @@ onMounted(() => ui.run(init))
         ><span class="brand-icon"><BookOpen :size="23" /></span
         ><span>面试学习手记</span></a
       >
-      <NoteSyncButton v-if="ui.ready" />
+      <NoteSyncButton v-if="ui.ready && !review.readOnly" />
     </header>
     <AppNavigation
       :page="ui.page"
-      :due="review.data.due.length"
+      :due="dueEntries.length"
       @change="ui.run(() => change($event))"
     />
     <section class="page-heading">
@@ -84,9 +88,11 @@ onMounted(() => ui.run(init))
     <div v-show="(ui.busy && ui.ready) || ui.notice" class="live-notice" role="status">
       {{ ui.busy && ui.ready ? '正在保存与更新…' : ui.notice }}
     </div>
-    <template v-if="ui.ready"
+    <RestoreConfirmation v-if="review.restore?.status === 'pending'" :context="review.restore" :busy="ui.busy" :pending="!!review.pendingRestore" @confirm="ui.run(async () => { await review.confirmRestore(); await init() })" />
+    <p v-if="review.restore?.status === 'invalid'" role="alert">恢复上下文无效，保持只读。请保留备份并检查恢复记录。</p>
+    <template v-if="ui.ready && !review.readOnly"
       ><DueReviewBanner
-        :due="review.data.due"
+        :due="dueEntries"
         @start="ui.run(() => change('review'))"
         @open="ui.run(() => open($event))" />
       <div v-if="ui.page === 'all'" class="overview-strip">
@@ -110,6 +116,6 @@ onMounted(() => ui.run(init))
         v-else-if="ui.page === 'review'" /><CheckinHistoryPage
         v-else-if="ui.page === 'history'"
         @open="ui.run(() => open($event))" /><DataManagementPage v-else /></template
-    ><LoadingState v-else-if="!ui.error" />
+    ><LoadingState v-else-if="!ui.error && !review.readOnly" />
   </div>
 </template>

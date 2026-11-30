@@ -1,0 +1,4838 @@
+{
+  "format": "interview-study-backup",
+  "learning": {
+    "events": [
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-000-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L000",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-000-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L000",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-001-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L001",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-001-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L001",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-002-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L002",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-002-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L002",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-003-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L003",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-003-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L003",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-004-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L004",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-004-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L004",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-005-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L005",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-005-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L005",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-006-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L006",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-006-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L006",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-007-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L007",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-007-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L007",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-008-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L008",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-008-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L008",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-009-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L009",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-009-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L009",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-010-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L010",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-010-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L010",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-011-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L011",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-011-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L011",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-012-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L012",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-012-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L012",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-013-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L013",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-013-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L013",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-014-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L014",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-014-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L014",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-015-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L015",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-015-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L015",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-016-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L016",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-016-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L016",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-017-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L017",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-017-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L017",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-018-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L018",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-018-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L018",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-019-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L019",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-019-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L019",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-020-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L020",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-020-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L020",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-021-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L021",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-021-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L021",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-022-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L022",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-022-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L022",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-023-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L023",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-023-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L023",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-024-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L024",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-024-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L024",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-025-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L025",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-025-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L025",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-026-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L026",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-026-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L026",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-027-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L027",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-027-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L027",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-028-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L028",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-028-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-30",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L028",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-029-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-30",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L029",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-029-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-31",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L029",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-030-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-31",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L030",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-030-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L030",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-031-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L031",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-031-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L031",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-032-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L032",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-032-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L032",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-033-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L033",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-033-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L033",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-034-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L034",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-034-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L034",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-035-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L035",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-035-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L035",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-036-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L036",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-036-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L036",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-037-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L037",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-037-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L037",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-038-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L038",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-038-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L038",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-039-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L039",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-039-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L039",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-040-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L040",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-040-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L040",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-041-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L041",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-041-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L041",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-042-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L042",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-042-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L042",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-043-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L043",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-043-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L043",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-044-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L044",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-044-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L044",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-045-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L045",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-045-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L045",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-046-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L046",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-046-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L046",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-047-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L047",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-047-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L047",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-048-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L048",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-048-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L048",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-049-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L049",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-049-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L049",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-050-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L050",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-050-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L050",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-051-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L051",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-051-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L051",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-052-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L052",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-052-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L052",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-053-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L053",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-053-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L053",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-054-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L054",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-054-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L054",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-055-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L055",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-055-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L055",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-056-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L056",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-056-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L056",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-057-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L057",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-057-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L057",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-058-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L058",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-058-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L058",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-059-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L059",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-059-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-30",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L059",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-060-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L060",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-060-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L060",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-061-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L061",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-061-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L061",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-062-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L062",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-062-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L062",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-063-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L063",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-063-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L063",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-064-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L064",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-064-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L064",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-065-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L065",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-065-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L065",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-066-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L066",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-066-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L066",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-067-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L067",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-067-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L067",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-068-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L068",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-068-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L068",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-069-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L069",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-069-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L069",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-070-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-11",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L070",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-070-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L070",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-071-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-12",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L071",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-071-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L071",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-072-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-13",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L072",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-072-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L072",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-073-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-14",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L073",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-073-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L073",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-074-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-15",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L074",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-074-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L074",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-075-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-16",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L075",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-075-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L075",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-076-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-17",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L076",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-076-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L076",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-077-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-18",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L077",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-077-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L077",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-078-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-19",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L078",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-078-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L078",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-079-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-20",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L079",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-079-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L079",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-080-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-21",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L080",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-080-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L080",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-081-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-22",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L081",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-081-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L081",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-082-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-23",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L082",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-082-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L082",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-083-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-24",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L083",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-083-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L083",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-084-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-25",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L084",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-084-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L084",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-085-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-26",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L085",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-085-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L085",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-086-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-27",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L086",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-086-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L086",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-087-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-28",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L087",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-087-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L087",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-088-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-29",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L088",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-088-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-30",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L088",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-089-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-30",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L089",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-089-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-31",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L089",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-090-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-10-31",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L090",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-090-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L090",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-091-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-01",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L091",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-091-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L091",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-092-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-02",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L092",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-092-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L092",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-093-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-03",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L093",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-093-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L093",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-094-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-04",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L094",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-094-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L094",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-095-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-05",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L095",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-095-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L095",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-096-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-06",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L096",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-096-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L096",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-097-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-07",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L097",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-097-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L097",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-098-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-08",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L098",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-098-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L098",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-099-0",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-09",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L099",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      },
+      {
+        "bank_version_id": null,
+        "event_id": "public-legacy-099-1",
+        "event_type": "legacy_checkin",
+        "local_day": "2026-11-10",
+        "occurred_at": null,
+        "prior_status": "",
+        "profile_id": "legacy-fixed-v1",
+        "question_id": "q-L099",
+        "question_version_id": null,
+        "rating": null,
+        "recorded_at": "2027-01-01T00:00:00Z",
+        "request_key": null,
+        "retracts_event_id": null,
+        "source": "legacy-backfill",
+        "time_precision": "day",
+        "timezone": null
+      }
+    ],
+    "profiles": [
+      {
+        "config": {
+          "algorithm": "legacy-fixed",
+          "historical_order": "daily-flags-forget-before-checkin",
+          "historical_rating": null,
+          "interpreter_version": 1,
+          "intervals": [
+            1,
+            2,
+            4,
+            7,
+            15,
+            30
+          ]
+        },
+        "config_hash": "863c820df7e37a73fec0d12c68ce1e63acf3b2f8dc86874414562e87ad81f070",
+        "id": "legacy-fixed-v1"
+      }
+    ],
+    "requests": []
+  },
+  "state": {
+    "checkins": {
+      "records": {
+        "q-L000": {
+          "2026-10-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L001": {
+          "2026-10-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L002": {
+          "2026-10-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L003": {
+          "2026-10-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L004": {
+          "2026-10-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L005": {
+          "2026-10-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L006": {
+          "2026-10-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L007": {
+          "2026-10-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L008": {
+          "2026-10-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L009": {
+          "2026-10-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L010": {
+          "2026-10-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L011": {
+          "2026-10-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L012": {
+          "2026-10-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L013": {
+          "2026-10-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L014": {
+          "2026-10-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L015": {
+          "2026-10-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L016": {
+          "2026-10-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L017": {
+          "2026-10-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L018": {
+          "2026-10-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L019": {
+          "2026-10-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L020": {
+          "2026-10-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L021": {
+          "2026-10-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L022": {
+          "2026-10-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L023": {
+          "2026-10-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L024": {
+          "2026-10-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L025": {
+          "2026-10-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L026": {
+          "2026-10-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L027": {
+          "2026-10-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L028": {
+          "2026-10-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-30": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L029": {
+          "2026-10-30": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-31": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L030": {
+          "2026-10-31": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L031": {
+          "2026-11-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L032": {
+          "2026-11-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L033": {
+          "2026-11-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L034": {
+          "2026-11-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L035": {
+          "2026-11-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L036": {
+          "2026-11-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L037": {
+          "2026-11-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L038": {
+          "2026-11-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L039": {
+          "2026-11-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L040": {
+          "2026-11-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L041": {
+          "2026-11-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L042": {
+          "2026-11-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L043": {
+          "2026-11-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L044": {
+          "2026-11-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L045": {
+          "2026-11-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L046": {
+          "2026-11-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L047": {
+          "2026-11-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L048": {
+          "2026-11-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L049": {
+          "2026-11-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L050": {
+          "2026-11-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L051": {
+          "2026-11-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L052": {
+          "2026-11-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L053": {
+          "2026-11-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L054": {
+          "2026-11-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L055": {
+          "2026-11-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L056": {
+          "2026-11-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L057": {
+          "2026-11-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L058": {
+          "2026-11-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L059": {
+          "2026-11-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-30": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L060": {
+          "2026-10-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L061": {
+          "2026-10-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L062": {
+          "2026-10-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L063": {
+          "2026-10-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L064": {
+          "2026-10-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L065": {
+          "2026-10-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L066": {
+          "2026-10-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L067": {
+          "2026-10-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L068": {
+          "2026-10-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L069": {
+          "2026-10-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L070": {
+          "2026-10-11": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L071": {
+          "2026-10-12": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L072": {
+          "2026-10-13": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L073": {
+          "2026-10-14": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L074": {
+          "2026-10-15": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L075": {
+          "2026-10-16": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L076": {
+          "2026-10-17": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L077": {
+          "2026-10-18": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L078": {
+          "2026-10-19": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L079": {
+          "2026-10-20": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L080": {
+          "2026-10-21": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L081": {
+          "2026-10-22": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L082": {
+          "2026-10-23": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L083": {
+          "2026-10-24": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L084": {
+          "2026-10-25": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L085": {
+          "2026-10-26": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L086": {
+          "2026-10-27": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L087": {
+          "2026-10-28": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L088": {
+          "2026-10-29": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-30": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L089": {
+          "2026-10-30": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-10-31": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L090": {
+          "2026-10-31": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L091": {
+          "2026-11-01": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L092": {
+          "2026-11-02": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L093": {
+          "2026-11-03": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L094": {
+          "2026-11-04": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L095": {
+          "2026-11-05": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L096": {
+          "2026-11-06": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L097": {
+          "2026-11-07": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L098": {
+          "2026-11-08": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        },
+        "q-L099": {
+          "2026-11-09": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          },
+          "2026-11-10": {
+            "checked": true,
+            "forgotten": false,
+            "priorStatus": ""
+          }
+        }
+      },
+      "version": 1
+    },
+    "daily": {},
+    "progress": {}
+  },
+  "version": 2
+}

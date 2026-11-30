@@ -84,6 +84,23 @@ describe('independent learning states and navigation', () => {
     await wrapper.findAll('button')[1]!.trigger('click')
     expect(wrapper.emitted('change')?.[0]).toEqual(['random'])
   })
+  it('changing mode does not submit a surrounding editor form', () => {
+    const form = document.createElement('form')
+    const host = document.createElement('div')
+    form.append(host)
+    document.body.append(form)
+    const submit = vi.fn((event: Event) => event.preventDefault())
+    form.addEventListener('submit', submit)
+    const wrapper = mount(StudyModeSwitcher, { props: { mode: 'sequential' }, attachTo: host })
+    try {
+      wrapper.findAll('button')[1]!.element.click()
+      expect(wrapper.emitted('change')?.[0]).toEqual(['random'])
+      expect(submit).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+      form.remove()
+    }
+  })
   it('catalog emits chosen node and keeps unique parent count supplied by service', async () => {
     const wrapper = mount(CatalogTree, {
       props: {
@@ -93,6 +110,7 @@ describe('independent learning states and navigation', () => {
         selected: '',
         current: null,
         total: 2,
+        questions: [],
       },
       global: { plugins: [createPinia()] },
     })

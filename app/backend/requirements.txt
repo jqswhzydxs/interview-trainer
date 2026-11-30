@@ -10,3 +10,4 @@ httpx>=0.28,<1
 ruff>=0.11,<1
 Pillow>=12,<14
 markdown-it-py>=4,<5
+fsrs==6.3.3

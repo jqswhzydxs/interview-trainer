@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "decision": "D-010",
+  "review_date": "2026-11-29",
+  "timezone": "Asia/Singapore",
+  "status": "proposal_revision_required_implementation_not_authorized",
+  "kind": "static_document_and_source_review",
+  "run_id": "20261129T055647973685Z-febc287d",
+  "artifact_directory": "app/artifacts/1c-proposal-review/20261129T055647973685Z-febc287d",
+  "proposal": {
+    "path": "app/docs/1c-integration-proposal.md",
+    "sha256": "6bd726e8aea7612fc6538cee81c129b72d767d1275134770f1484604ab705c01",
+    "modified_by_coordinator": false
+  },
+  "frozen_c4_config_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+  "git_head": "f65b8bf32b1822f904cc766fb3ce808a2bebd411",
+  "review": {
+    "path": "app/docs/1c-integration-review.md",
+    "sha256": "2b9c067d448ddc771ebd798e4e5c012e4a2629014b1a7ae8e047da13178c74ae"
+  },
+  "plans_sha256": "058b5ef0780827d1e976509188f03c4e4c0aa3dbd0c4adebbfd275ceda6b6555",
+  "findings": [
+    {
+      "id": "PLAN-1C-001",
+      "priority": "P2",
+      "state": "open",
+      "topic": "single_question_read_contract"
+    },
+    {
+      "id": "PLAN-1C-002",
+      "priority": "P2",
+      "state": "open",
+      "topic": "switch_receipt_json_closure"
+    },
+    {
+      "id": "PLAN-1C-003",
+      "priority": "P2",
+      "state": "open",
+      "topic": "durable_restore_confirmation_gate"
+    }
+  ],
+  "existing_conflict": {
+    "id": "CONFLICT-1C-001",
+    "state": "awaiting_scope_decision",
+    "static_inference_only": true,
+    "is_1b_regression": false,
+    "topic": "legacy_undo_overwrites_later_manual_weak_without_mutation_ownership"
+  },
+  "pending_user_choices": [
+    "P1C-01",
+    "P1C-02",
+    "P1C-03",
+    "P1C-04",
+    "P1C-05",
+    "P1C-06",
+    "P1C-07"
+  ],
+  "choices_approved": false,
+  "independent_reviews": [
+    {
+      "scope": "events_transactions_api",
+      "mode": "static_read_only"
+    },
+    {
+      "scope": "backup_migration_protocol",
+      "mode": "static_read_only"
+    }
+  ],
+  "tests": {
+    "status": "not_run",
+    "passed": null,
+    "failed": null,
+    "skipped": null
+  },
+  "experiments": "not_run",
+  "migrations": "not_run",
+  "application_imports": false,
+  "database_access": false,
+  "dependencies_installed": false,
+  "submission_271_file_claim": "author_report_only_no_independent_pre_submission_manifest_available",
+  "workspace_protection": {
+    "before_file_count": 272,
+    "allowed_existing_change": [
+      "PLANS.md"
+    ],
+    "allowed_new_files": [
+      "app/docs/1c-integration-review.md",
+      "app/docs/1c-integration-review-evidence.json"
+    ],
+    "verified_result": {
+      "before_count": 272,
+      "unchanged_existing_files": 271,
+      "changed_existing_files": [
+        "PLANS.md"
+      ],
+      "new_public_files": [
+        "app/docs/1c-integration-review-evidence.json",
+        "app/docs/1c-integration-review.md"
+      ],
+      "proposal_unchanged": true,
+      "all_other_application_test_migration_dependency_and_existing_document_files_unchanged": true
+    }
+  },
+  "historical_acceptance": "1A_and_1B_D009_unchanged_not_rerun",
+  "business_benefit_metrics": "not_measured",
+  "archive": {
+    "sealed_file_count": 8,
+    "checksums_sha256": "4f4bd1c702da23761816458fb16e3e9ff4e1fbe54984dbbfd26275662265ae2c"
+  }
+}

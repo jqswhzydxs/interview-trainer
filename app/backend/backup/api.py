@@ -17,6 +17,7 @@ class Backup(BaseModel):
 
 class ConfirmedBackup(Backup):
     digest: str
+    target_digest: str | None = None
 
 
 @router.get("/export")
@@ -50,13 +51,16 @@ def full_export(request: Request):
 @router.post("/preview")
 def preview(body: Backup, db=Depends(engine)):
     with Session(db) as session:
+        session.connection().exec_driver_sql('BEGIN')
         return service.preview(session, body.payload)
 
 
 @router.post("/import")
 def merge(body: ConfirmedBackup, request: Request, db=Depends(engine)):
+    if body.payload.get('version') == 3 and body.target_digest is None:
+        raise ValueError('v3 合并需要目标快照摘要，请重新预览后确认')
     with writing(db) as session:
-        result = service.merge(session, body.payload, body.digest)
+        result = service.merge(session, body.payload, body.digest, expected_target=body.target_digest)
         result['imageRestore'] = restore_images(session, body.payload.get("images"))
     request.app.state.images.flush()
     return result

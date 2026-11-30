@@ -17,9 +17,8 @@ def bootstrap(db=Depends(engine)):
 
 @router.post("/questions")
 def questions(filters: Filters, db=Depends(engine)):
-    with Session(db) as session:
-        session.connection().exec_driver_sql("BEGIN")
-        return service.filtered(session, filters)
+    from backend.review.online import catalog_pool
+    return catalog_pool(db, filters)[0]
 
 
 @router.get("/questions/{identity}")
