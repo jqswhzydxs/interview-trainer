@@ -158,6 +158,8 @@ def snapshot(db=Depends(engine)):
 @router.post("/{identity}")
 def action(identity: str, body: ReviewAction, db=Depends(engine)):
     with writing(db) as session:
+        from backend.knowledge.path_security import reject_reserved
+        reject_reserved(session, body.request_key)
         if body.request_key and session.get(ReviewRequest, body.request_key):
             return service.act(session, identity, body.action, request_key=body.request_key)
         detail(session, identity)

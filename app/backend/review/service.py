@@ -35,6 +35,8 @@ def refresh_schedule(session, identity, day=None):
 
 
 def act(session, identity, action, request_key=None):
+    from backend.knowledge.path_security import reject_reserved
+    reject_reserved(session, request_key)
     from backend.review.events import require_ready, active_events, append
     from backend.review.models import ReviewRequest
     from backend.sync.service import SyncConflict

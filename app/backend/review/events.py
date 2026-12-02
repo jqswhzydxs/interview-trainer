@@ -21,6 +21,8 @@ def require_ready(session):
 
 
 def append(session, identity, kind, day, *, source="api", prior_status="", request_key=None, target=None, historical_key=None, profile_id=LEGACY_PROFILE_ID):
+    from backend.knowledge.path_security import reject_reserved
+    reject_reserved(session, request_key)
     historic = historical_key is not None
     event_id = str(uuid5(NAMESPACE_URL, historical_key)) if historic else str(uuid4())
     existing = session.scalar(select(LearningEvent).where(LearningEvent.event_id == event_id))

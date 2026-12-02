@@ -39,6 +39,13 @@ def migrate(engine, monkeypatch, revision):
     command.downgrade(Config(str(ROOT/'alembic.ini')),revision)
 
 
+@pytest.fixture
+def public_0009_engine(public_engine, monkeypatch):
+    """Keep the original 1C profile downgrade gate on its exact old head."""
+    migrate(public_engine, monkeypatch, '0009')
+    return public_engine
+
+
 @pytest.mark.parametrize('observed,identity,empty',[
     ('2026-11-29',None,False),(None,None,False),('2026-11-25',None,False),
     ('2026-11-29','q-late',False),('2026-11-29','q-empty',False),
@@ -107,11 +114,11 @@ def test_acc002_import_fills_only_mergeable_empty_mastery(public_engine,version,
         assert backup.preview(session,source)['newLearning']==0
 
 
-def test_acc005_registered_profile_refuses_incompatible_downgrade(public_engine,monkeypatch):
-    with writing(public_engine) as session:registry.initialize(session)
+def test_acc005_registered_profile_refuses_incompatible_downgrade(public_0009_engine,monkeypatch):
+    with writing(public_0009_engine) as session:registry.initialize(session)
     with pytest.raises(RuntimeError,match='配置|profile|兼容'):
-        migrate(public_engine,monkeypatch,'0008')
-    with Session(public_engine) as session:
+        migrate(public_0009_engine,monkeypatch,'0008')
+    with Session(public_0009_engine) as session:
         assert session.connection().exec_driver_sql('SELECT version_num FROM alembic_version').scalar()=='0009'
         exported=backup.export(session)
         backup.normalize(exported)

@@ -5,6 +5,9 @@ import { useUiStore } from './stores/ui'
 import { useCatalogStore } from './stores/catalog'
 import { useLearningStore } from './stores/learning'
 import { useReviewStore } from './stores/review'
+import { useKnowledgeStore } from './stores/knowledge'
+import { useLearningPathStore } from './stores/learning-path'
+import type { KnowledgeScope } from './knowledge/types'
 import type { Page, View } from './types'
 import AppNavigation from './components/AppNavigation.vue'
 import DueReviewBanner from './components/DueReviewBanner.vue'
@@ -15,12 +18,17 @@ import ResumeQuestionsPage from './pages/ResumeQuestionsPage.vue'
 import ReviewPlanPage from './pages/ReviewPlanPage.vue'
 import CheckinHistoryPage from './pages/CheckinHistoryPage.vue'
 import DataManagementPage from './pages/DataManagementPage.vue'
+import KnowledgePage from './pages/KnowledgePage.vue'
+import LearningPathPage from './pages/LearningPathPage.vue'
 import NoteSyncButton from './components/sync/NoteSyncButton.vue'
 import RestoreConfirmation from './components/RestoreConfirmation.vue'
 const ui = useUiStore(),
   catalog = useCatalogStore(),
   learning = useLearningStore(),
-  review = useReviewStore()
+  review = useReviewStore(),
+  knowledge = useKnowledgeStore(),
+  paths = useLearningPathStore()
+const privatePathQuestion = ref<{ resumeId: string; questionId: string } | null>(null)
 const resumePage = ref<InstanceType<typeof ResumeQuestionsPage> | null>(null)
 const dueEntries = computed(() => review.queues.due?.items || review.data.due)
 const title = computed(
@@ -31,12 +39,16 @@ const title = computed(
       review: '复习计划',
       history: '打卡历史',
       data: '数据管理',
+      knowledge: '知识关系',
+      path: '学习路径',
     })[ui.page],
 )
 async function change(page: Page) {
+  if (ui.page === 'path' && paths.pending) throw new Error('请先重试目标原请求或取消重试，确认其结果后再离开。')
   if (ui.page === 'resume' && page !== 'resume' && resumePage.value && !resumePage.value.canLeave())
     return false
   await ui.changePage(page)
+  if (page !== 'resume') privatePathQuestion.value = null
   if (['all', 'resume', 'review'].includes(page)) await learning.enter(page as View)
   return true
 }
@@ -45,13 +57,35 @@ async function open(id: string) {
   await learning.reset()
   await learning.open(id)
 }
+async function openKnowledge(resumeId: string) {
+  if (!knowledge.enabled) return
+  if (knowledge.pending) throw new Error('请先处理知识关系中结果尚未确认的操作。')
+  const previous = knowledge.scope
+  knowledge.scope = `resume:${resumeId}`
+  if (!(await change('knowledge'))) knowledge.scope = previous
+}
+async function pathKnowledge(scope: KnowledgeScope) {
+  if (knowledge.pending) throw new Error('请先处理知识关系中未确认的操作。')
+  knowledge.scope = scope
+  await change('knowledge')
+}
+async function openPathQuestion(question: { id: string; kind: 'question' | 'resume_question'; scope: KnowledgeScope }) {
+  if (question.kind === 'question') return open(question.id)
+  if (!question.scope.startsWith('resume:')) throw new Error('私有题范围无效。')
+  privatePathQuestion.value = { resumeId: question.scope.slice(7), questionId: question.id }
+  await change('resume')
+}
 async function init() {
   await review.loadCapabilities()
+  await knowledge.loadCapabilities()
+  await paths.loadCapabilities()
   await catalog.refresh()
   await review.refresh()
   learning.restore(catalog.data.settings)
   const page = catalog.data.settings['ui:app']?.page
-  if (['all', 'resume', 'review', 'history', 'data'].includes(page)) ui.page = page
+  if (['all', 'resume', 'review', 'history', 'data', ...(knowledge.enabled ? ['knowledge'] : []), ...(paths.enabled ? ['path'] : [])].includes(page)) ui.page = page
+  if (ui.page === 'knowledge' && !knowledge.enabled) ui.page = 'all'
+  if (ui.page === 'path' && !paths.enabled) ui.page = 'all'
   if (!review.readOnly) await learning.enter(['all', 'resume', 'review'].includes(ui.page) ? (ui.page as View) : 'all')
   ui.ready = true
 }
@@ -70,6 +104,8 @@ onMounted(() => ui.run(init))
     <AppNavigation
       :page="ui.page"
       :due="dueEntries.length"
+      :knowledge-enabled="knowledge.enabled"
+      :path-enabled="paths.enabled"
       @change="ui.run(() => change($event))"
     />
     <section class="page-heading">
@@ -112,10 +148,14 @@ onMounted(() => ui.run(init))
       <AllQuestionsPage v-if="ui.page === 'all'" /><ResumeQuestionsPage
         v-else-if="ui.page === 'resume'"
         ref="resumePage"
+        :knowledge-enabled="knowledge.enabled"
+        :initial-resume-id="privatePathQuestion?.resumeId"
+        :initial-question-id="privatePathQuestion?.questionId"
+        @knowledge="ui.run(() => openKnowledge($event))"
         @open="ui.run(() => open($event))" /><ReviewPlanPage
         v-else-if="ui.page === 'review'" /><CheckinHistoryPage
         v-else-if="ui.page === 'history'"
-        @open="ui.run(() => open($event))" /><DataManagementPage v-else /></template
+        @open="ui.run(() => open($event))" /><KnowledgePage v-else-if="ui.page === 'knowledge' && knowledge.enabled" /><LearningPathPage v-else-if="ui.page === 'path' && paths.enabled" @knowledge="ui.run(() => pathKnowledge($event))" @open="ui.run(() => openPathQuestion($event))" /><DataManagementPage v-else /></template
     ><LoadingState v-else-if="!ui.error && !review.readOnly" />
   </div>
 </template>

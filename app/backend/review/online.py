@@ -166,6 +166,8 @@ def rebuild_states(session, identity=None, *, discard_cache=False, at=None):
 
 
 def command_retry(session, key, payload, receipt=None):
+    from backend.knowledge.path_security import reject_reserved
+    reject_reserved(session, key)
     from backend.review.models import ReviewCommand
     old = session.get(ReviewCommand, key)
     if session.get(ReviewRequest, key): raise ReviewError('IDEMPOTENCY_CONFLICT')
@@ -178,6 +180,8 @@ def command_retry(session, key, payload, receipt=None):
 
 
 def rate(session, identity, action, body, target=None):
+    from backend.knowledge.path_security import reject_reserved
+    reject_reserved(session, body['request_key'])
     from backend.review.registry import initialize, profiles
     from backend.review.models import ReviewCommand
     initialize(session)

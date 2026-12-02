@@ -80,7 +80,7 @@ async function exportData() {
             @change="ui.run(() => choose($event))"
         /></label>
       </div>
-      <p class="muted">完整 ZIP 包含所有数据与图片。学习 JSON 在图片合计不超过 20 MB 时附带图片，超过时仅导出学习记录，并在文件中注明。兼容旧版无图 JSON。迁移整套题库、简历、目录和草稿请使用完整备份；在新目录离线恢复后启动应用。</p>
+      <p class="muted">完整 ZIP 包含所有数据与图片，也包含私有知识关系、来源摘录、审核及版本历史，请妥善保存。学习 JSON 不含知识关系；在图片合计不超过 20 MB 时附带图片，超过时仅导出学习记录，并在文件中注明。兼容旧版无图 JSON。迁移整套题库、简历、目录、草稿和知识关系请使用完整备份；在新目录离线恢复后启动应用。删除应用内的私有数据不会清除已导出的 ZIP 和既有自动 SQLite 快照。</p>
       <details class="migration-guide">
         <summary>从旧 HTML 页面迁移进度</summary>
         <ol>

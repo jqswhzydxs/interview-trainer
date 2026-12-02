@@ -17,7 +17,8 @@ import {
 } from '../resume/types'
 import { readResume } from '../resume/upload'
 
-const emit = defineEmits<{ open: [id: string] }>()
+const props = defineProps<{ knowledgeEnabled?: boolean; initialResumeId?: string; initialQuestionId?: string }>()
+const emit = defineEmits<{ open: [id: string]; knowledge: [resumeId: string] }>()
 const resumes = ref<ResumeSummary[]>([]),
   current = ref<ResumeDetail | null>(null)
 const loading = ref(true),
@@ -222,8 +223,12 @@ async function load() {
     try {
       selected = localStorage.getItem('resume-notebook:selected') || ''
     } catch {}
-    const target = resumes.value.find((r) => r.id === selected) || resumes.value[0]
+    const target = props.initialResumeId
+      ? resumes.value.find(r => r.id === props.initialResumeId)
+      : resumes.value.find((r) => r.id === selected) || resumes.value[0]
+    if (props.initialResumeId && !target) throw new Error('目标简历不存在或不可访问。')
     if (target) await chooseResume(target.id)
+    if (props.initialQuestionId && current.value?.id === props.initialResumeId) await openQuestion(props.initialQuestionId)
   } catch (e) {
     error.value = '加载失败：' + (e as Error).message
   } finally {
@@ -296,7 +301,7 @@ async function analyze() {
   })
 }
 async function deleteResume() {
-  if (!window.confirm('删除这份笔记及其中的全部题目和上传文件？此操作无法恢复。')) return
+  if (!window.confirm('删除这份笔记及其中的全部题目、上传文件和私有知识关系（含来源摘录、审核及版本历史）？此操作无法恢复。已导出的 ZIP 和既有自动 SQLite 快照不会随之删除，请自行清理。')) return
   if (!canLeave()) return
   const id = current.value!.id
   const ok = await perform('删除', async () => {
@@ -436,7 +441,7 @@ async function saveQuestion(
   })
 }
 async function removeQuestion(q: ResumeQuestion) {
-  if (!window.confirm('删除这道简历题目？全局题库会保留。')) return
+  if (!window.confirm('删除这道简历题目？全局题库会保留。此题的私有知识关系和历史来源摘录保留，但将标记当前不可用；如需清除这些私有历史，请删除整份笔记。已导出的 ZIP 和既有自动 SQLite 快照需自行清理。')) return
   await perform('删除', async () => {
     apply(
       await api<ResumeDetail>(
@@ -525,6 +530,7 @@ onBeforeUnmount(() => {
           仅支持 UTF-8 / UTF-8 BOM 的 .md 文件，最大 2 MB。分析会将简历发送到已配置的模型服务。
         </p>
       </div>
+      <p v-if="current && !loading && props.initialQuestionId && current.id === props.initialResumeId" class="muted" role="note">从学习路径打开：此私有题仅供阅读；关联公共原题的学习状态不代表本私有题已掌握，阅读不会新增私有评分。</p>
       <div v-if="current && !loading" :key="current.id" class="resume-layout catalog-layout">
         <div class="resume-mobile-tabs" role="tablist" aria-label="简历笔记视图" @keydown="tabKey">
           <button
@@ -570,6 +576,7 @@ onBeforeUnmount(() => {
             </select>
           </div>
           <div class="resume-actions resume-document-actions">
+            <button v-if="knowledgeEnabled" :disabled="busy || hasQuestionDraft" @click="emit('knowledge', current.id)">私有知识关系</button>
             <button :disabled="busy" @click="beginRename">
               {{ current.source_kind === 'questions' ? '重命名笔记' : '重命名简历' }}
             </button>

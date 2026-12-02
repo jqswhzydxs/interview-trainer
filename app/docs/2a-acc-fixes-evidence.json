@@ -1,0 +1,888 @@
+{
+  "schema_version": 1,
+  "status": "ACC-2A-001～006修复已提交，待统筹总复验",
+  "authority": "D-016; original complete 2A only",
+  "created_at": "2026-12-01T09:11:41.456489+00:00",
+  "run_id": "20261201T0844583558390Z-acc2a-fix",
+  "artifact_directory": "app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix",
+  "code_sha256": "73da014ccc8512e697f98b7ada9d3564792339768d9dfcf28d58e34c5e0491f5",
+  "code_hash_definition": "canonical SHA256 of code-final.json files map; working tree snapshot, not Git commit",
+  "findings": [
+    {
+      "id": "ACC-2A-001",
+      "cause": "historical sources queried without actual current version",
+      "fix": "current Question/Source/Document version and live located authority; preserve exact history",
+      "tests": [
+        "test_answer_only_version_update_invalidates_old_knowledge",
+        "test_new_capture_selects_current_version_source",
+        "test_real_sync_answer_publish_invalidates_old_relation",
+        "test_real_sync_history_exact_relocation_and_catalog_rollback",
+        "test_current_capture_prefers_located_authority_over_snapshot_only"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    },
+    {
+      "id": "ACC-2A-002",
+      "cause": "expanded self-hash treated as source authority",
+      "fix": "verify server identity/version/ownership/excerpt/locator and exact legitimate history",
+      "tests": [
+        "test_forged_location_is_not_current_authority",
+        "test_expanded_catalog_each_authority_field (12 cases)"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    },
+    {
+      "id": "ACC-2A-003",
+      "cause": "intrinsic relation semantics absent from revision digest",
+      "fix": "bind original immutable creation receipt payload/result and first revision, preserving old hashes",
+      "tests": [
+        "test_unreviewed_relation_type_change_is_rejected (3 entrypoints)",
+        "test_direction_change_is_rejected_atomically (3 entrypoints)",
+        "test_missing_identity_anchor_is_explicitly_rejected"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    },
+    {
+      "id": "ACC-2A-004",
+      "cause": "knowledge command did not reserve confirmed restore key",
+      "fix": "unified command entry checks confirmed marker; existing conflict/retry contracts retained",
+      "tests": [
+        "test_restore_confirm_key_remains_idempotent_after_knowledge_command",
+        "existing knowledge/learning/cross-scope collision regressions"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    },
+    {
+      "id": "ACC-2A-005",
+      "cause": "display looked up latest candidates/public release",
+      "fix": "derived bound endpoint DTO and actual pinned release context; display exact names/domain/aliases/revision",
+      "tests": [
+        "test_bound_endpoint_dto_preserves_private_public_base_and_unreviewed_candidate",
+        "frontend bound endpoint regression",
+        "chrome-fixes-final/proof/01-private-bound-v1.png",
+        "chrome-fixes-final/proof/02-review-bound-v2.png",
+        "chrome-fixes-final/proof/05-history-after-stop.png"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    },
+    {
+      "id": "ACC-2A-006",
+      "cause": "final preview only counts; withdrawal omitted",
+      "fix": "actual per-ID before/after/action/rollback/source/endpoint diff plus direct and canonical-chain impacts bound to digest/CAS",
+      "tests": [
+        "test_final_diff_content_and_cas (5 cases)",
+        "test_final_impacts_include_indirect_canonical_endpoints",
+        "frontend final difference regression",
+        "chrome-fixes-final/proof/03-withdrawal-diff.png",
+        "chrome-fixes-final/proof/04-same-id-revision.png",
+        "chrome-fixes-final/proof/06-rollback-remove.png"
+      ],
+      "implementation_status": "修复已提交",
+      "coordinator_status": "待统筹总复验；未自行关闭"
+    }
+  ],
+  "files": {
+    "modified": [
+      "app/backend/knowledge/provenance.py",
+      "app/backend/knowledge/service.py",
+      "app/frontend/src/knowledge/types.ts",
+      "app/frontend/src/pages/KnowledgePage.vue",
+      "app/frontend/src/pages/knowledge.test.ts"
+    ],
+    "added": [
+      "app/frontend/src/components/knowledge/BoundEndpoints.vue",
+      "app/tests/test_2a_acceptance_fixes.py",
+      "app/tests/knowledge-fixes-browser.cjs",
+      "app/docs/2a-acc-fixes.md",
+      "app/docs/2a-acc-fixes-evidence.json"
+    ],
+    "append_only": [
+      "PLANS.md",
+      "app/docs/architecture.md",
+      "app/docs/behavior.md",
+      "app/docs/2a-work-log.md"
+    ]
+  },
+  "before": {
+    "counterexamples": {
+      "passed": 0,
+      "failed": 8,
+      "errors": 0,
+      "skipped": 0
+    },
+    "incorrect_browser_displays": 3,
+    "raw_ui": "rounds/before-ui/proof/observed.json",
+    "baseline_source_count": 741,
+    "historical_coordinator_only": {
+      "backend": [
+        629,
+        0,
+        7
+      ],
+      "frontend": [
+        102,
+        0,
+        0
+      ],
+      "chrome": [
+        50,
+        0,
+        0
+      ]
+    },
+    "note": "historical totals are not a new pretest; same frozen eight contracts and UI seed remeasured before edits"
+  },
+  "after": {
+    "backend": {
+      "passed": 662,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    "regressions": {
+      "passed": 33,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "original_counterexamples": {
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "frontend": {
+      "passed": 104,
+      "failed": 0,
+      "skipped": 0
+    },
+    "type_build_exit_code": 0,
+    "chrome_normal": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chrome_fixes": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "incorrect_browser_displays": 0,
+    "no_summing_across_rounds": true
+  },
+  "validation": {
+    "reference_200": {
+      "path": "rounds/backend-final-v2/tmp/test_online_and_offline_same_20/reference-200.json",
+      "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+      "sample_size": 200,
+      "cutoff": "2026-12-31T15:59:59Z",
+      "memory_due_C3_differences": 0
+    },
+    "learning": {
+      "path": "rounds/learning-drill-final/report.json",
+      "unchanged_old_tables": 43
+    },
+    "integration": "rounds/integration-head-final/drill/report.json",
+    "old_0010": "rounds/old-0010-compat-final/proof/report.json",
+    "old_0010_archives": 2,
+    "old_0010_knowledge_fact_hashes_unchanged": true,
+    "restore_pending_and_failure_atomicity": true
+  },
+  "compatibility": {
+    "decision_before_edit": "compatibility-before.md",
+    "decision_sha256": "35ddd976dd9c86fd26bf03136d64ed9979ebef0c4698cfd1f4f1d8e9aa66dcda",
+    "schema": "0010 unchanged; no migration",
+    "zip": "v2/reader-v4/knowledge-relations-v1 unchanged",
+    "valid_existing_0010": "original immutable creation receipts already prove type/endpoints/direction; tested with sealed old copies",
+    "unprovable_existing_facts": "explicit RELATION_IDENTITY_UNPROVEN or MISMATCH; preserve original; no backfill, rehash, invented review or archive rewrite",
+    "historical_sources": "historical self-consistency separate from new input authority and current eligibility"
+  },
+  "protected": {
+    "frozen_files_sha256": {
+      "AGENTS.md": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e",
+      "app/docs/2a-knowledge-proposal.md": "0e0eb24da20ec1e4759944ddb2a7763db918e661fb21a6fb3ed55a37d5ceee3c",
+      "app/docs/2a-review-samples.json": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+      "app/docs/2a-lifecycle-scenarios-v1.json": "7ef9629acb589e50ad30825c4e0c9c29f8097b5d8cc549d9b08ad3dd7b18e4cf",
+      "app/docs/2a-human-review-pending.json": "0370f87d6d215104a34ab7cc4a14a5d6fea5403d3c3854a6f5ab40d680636a48",
+      "app/docs/2a-human-review-results-v1.json": "33bf8fa2400205adcba97ddd0fbe787d31d5ece8ef26a58b4467bb0b6c6e6183",
+      "app/docs/2a-acceptance.md": "8f1ab1848616fe29dce8be255812de56693c40f8ee1e358cd77006c8b6e5c080",
+      "app/docs/2a-acceptance-evidence.json": "9e80a0c5e315f2c6d633b179218290df3acedfd9c97345fdfff87c63988af0b5",
+      "app/backend/review/fsrs_profile_v1.json": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e"
+    },
+    "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+    "old_artifact_files": 34523,
+    "preservation_audit": "preservation-audit.json",
+    "dependencies_unchanged": true,
+    "frozen_migrations_unchanged": true,
+    "human_declarations_preserved": true,
+    "automatic_publication": false
+  },
+  "evidence": {
+    "raw_rounds": "rounds/",
+    "commands_index": "runs-index.json",
+    "actual_commands": [
+      {
+        "label": "backend-all",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 234.4879529000027,
+        "raw": "rounds/backend-all",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "backend-all-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all-final/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all-final/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 210.5444554000278,
+        "raw": "rounds/backend-all-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-all-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "backend-final-v2",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-ra",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-final-v2/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-final-v2/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 223.46901530004106,
+        "raw": "rounds/backend-final-v2",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-final-v2/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/backend-final-v2/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "before-counterexamples",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/test_counterexamples.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-counterexamples/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-counterexamples/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 1,
+        "seconds": 7.981847200018819,
+        "raw": "rounds/before-counterexamples",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-counterexamples/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-counterexamples/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "before-ui",
+        "command": [
+          "node",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/ui_counterexamples.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-ui/proof"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 11.133095299999695,
+        "raw": "rounds/before-ui",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-ui/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/before-ui/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "chrome-fixes",
+        "command": [
+          "node",
+          "tests/knowledge-fixes-browser.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes/proof",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/seed_ui_counterexamples.py"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 1,
+        "seconds": 42.03599490004126,
+        "raw": "rounds/chrome-fixes",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "chrome-fixes-final",
+        "command": [
+          "node",
+          "tests/knowledge-fixes-browser.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-final/proof",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/seed_ui_counterexamples.py"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 16.148381499981042,
+        "raw": "rounds/chrome-fixes-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "chrome-fixes-v2",
+        "command": [
+          "node",
+          "tests/knowledge-fixes-browser.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-v2/proof",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/seed_ui_counterexamples.py"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 15.383429499983322,
+        "raw": "rounds/chrome-fixes-v2",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-v2/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-fixes-v2/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "chrome-normal",
+        "command": [
+          "node",
+          "tests/knowledge-browser.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal/proof"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 25.69351569999708,
+        "raw": "rounds/chrome-normal",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "chrome-normal-final",
+        "command": [
+          "node",
+          "tests/knowledge-browser.cjs",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal-final/proof"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 26.34864340000786,
+        "raw": "rounds/chrome-normal-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/chrome-normal-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "counterexamples-after-first",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/test_counterexamples.py",
+          "tests/test_knowledge.py",
+          "tests/test_knowledge_source_contract.py",
+          "tests/test_knowledge_lifecycle.py",
+          "tests/test_knowledge_backup.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/counterexamples-after-first/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/counterexamples-after-first/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 44.20643319998635,
+        "raw": "rounds/counterexamples-after-first",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/counterexamples-after-first/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/counterexamples-after-first/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "extended-fixes",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "tests/test_2a_acceptance_fixes.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 1,
+        "seconds": 13.3688184999628,
+        "raw": "rounds/extended-fixes",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "extended-fixes-v2",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "tests/test_2a_acceptance_fixes.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes-v2/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes-v2/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 11.394911899988074,
+        "raw": "rounds/extended-fixes-v2",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes-v2/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/extended-fixes-v2/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "fixes-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "tests/test_2a_acceptance_fixes.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/fixes-final/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/fixes-final/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 12.496928800013848,
+        "raw": "rounds/fixes-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/fixes-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/fixes-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "frontend-all",
+        "command": [
+          "npm.cmd",
+          "--prefix",
+          "frontend",
+          "test",
+          "--",
+          "--run"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 8.957620300003327,
+        "raw": "rounds/frontend-all",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-all/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-all/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "frontend-build-final",
+        "command": [
+          "npm.cmd",
+          "--prefix",
+          "frontend",
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 16.15286339999875,
+        "raw": "rounds/frontend-build-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-build-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-build-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "frontend-build-first",
+        "command": [
+          "npm.cmd",
+          "--prefix",
+          "frontend",
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 16.855941299989354,
+        "raw": "rounds/frontend-build-first",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-build-first/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-build-first/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "frontend-tests-first",
+        "command": [
+          "npm.cmd",
+          "--prefix",
+          "frontend",
+          "test",
+          "--",
+          "--run"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 1,
+        "seconds": 10.184482200013008,
+        "raw": "rounds/frontend-tests-first",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-tests-first/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/frontend-tests-first/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "indirect-impact-red",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "tests/test_2a_acceptance_fixes.py::test_final_impacts_include_indirect_canonical_endpoints",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/indirect-impact-red/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/indirect-impact-red/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 1,
+        "seconds": 4.875184700009413,
+        "raw": "rounds/indirect-impact-red",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/indirect-impact-red/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/indirect-impact-red/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "integration-head",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/verify_review_integration.py",
+          "--target-revision",
+          "0010",
+          "--output-dir",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head/drill"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 5.315431299968623,
+        "raw": "rounds/integration-head",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "integration-head-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/verify_review_integration.py",
+          "--target-revision",
+          "0010",
+          "--output-dir",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head-final/drill"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 5.630044499994256,
+        "raw": "rounds/integration-head-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/integration-head-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "learning-drill",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/verify_learning_events.py",
+          "--work-dir",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill/work",
+          "--output",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill/report.json"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 5.504883199988399,
+        "raw": "rounds/learning-drill",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "learning-drill-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/verify_learning_events.py",
+          "--work-dir",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill-final/work",
+          "--output",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill-final/report.json"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 5.49089900002582,
+        "raw": "rounds/learning-drill-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/learning-drill-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "old-0010-compat",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/verify_old_0010.py",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat/proof"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 3.482570099993609,
+        "raw": "rounds/old-0010-compat",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "old-0010-compat-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/verify_old_0010.py",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat-final/proof"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 3.8961905000032857,
+        "raw": "rounds/old-0010-compat-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/old-0010-compat-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      },
+      {
+        "label": "original-counterexamples-final",
+        "command": [
+          "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/test_counterexamples.py",
+          "-q",
+          "--basetemp",
+          "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/original-counterexamples-final/tmp",
+          "--junitxml=D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/original-counterexamples-final/junit.xml"
+        ],
+        "cwd": "D:\\桌面\\interview-trainer\\app",
+        "exit_code": 0,
+        "seconds": 7.446433599980082,
+        "raw": "rounds/original-counterexamples-final",
+        "environment": {
+          "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/original-counterexamples-final/process.db",
+          "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T0844583558390Z-acc2a-fix/rounds/original-counterexamples-final/images",
+          "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+          "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+          "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+          "RUN_PRIVATE_BASELINE_TESTS": "0"
+        }
+      }
+    ],
+    "source_before": "source-before.json",
+    "source_after": "source-final.json",
+    "environment_before": "environment-before.json",
+    "environment_after": "environment-final.json",
+    "manifest": "manifest.json",
+    "independent_seal": "checksums.sha256",
+    "verification_report": "20261201T0844583558390Z-acc2a-fix-seal-verification.json (adjacent outside sealed run)",
+    "manifest_body_covered": true
+  },
+  "measurements": {
+    "nature": "public and explicit synthetic engineering correctness; test_simulation reviews",
+    "model": null,
+    "prompt": null,
+    "external_model_calls": 0,
+    "performance": "未测量",
+    "warmup": "不适用；未做性能实验",
+    "repeated_measurements": "all attempts and elapsed values retained; not a benchmark",
+    "real_memory": "未测量",
+    "workload": "未测量",
+    "cost_benefit": "未测量"
+  },
+  "limitations": {
+    "skipped": 7,
+    "reasons": "six private 1250-question baseline tests and one unavailable old 174-row algorithm table; exact names/reasons in test-results.json",
+    "coordinator_acceptance": false,
+    "overall_semantic_accuracy": "未测量",
+    "business_gain_from_test_count": false,
+    "private_data_publication": false
+  },
+  "resume_statement": "为可追溯知识关系补齐题库版本取证、不可变收据语义闭包、精确修订展示和发布回滚差异，并通过公开合成回归及真实浏览器验证兼容与恢复边界。",
+  "cannot_claim": [
+    "统筹验收通过",
+    "整体关系准确率",
+    "真实记忆/学习收益",
+    "性能/成本提升"
+  ],
+  "boundaries": {
+    "formal_database_access": false,
+    "dependency_install_or_upgrade": false,
+    "git_stage_commit_reset_clean": false,
+    "schema_change": false,
+    "phase_2b_started": false
+  }
+}

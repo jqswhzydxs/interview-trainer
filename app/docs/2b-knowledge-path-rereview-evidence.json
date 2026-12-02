@@ -1,0 +1,486 @@
+{
+  "format": "2b-coordinator-r2-rereview-v1",
+  "decision": "D-019",
+  "date_singapore": "2026-12-02",
+  "run_id": "20261202T042358217253Z-aa1d59fb",
+  "verdict": "technical_design_review_passed_pending_user_decisions",
+  "technical_review_passed": true,
+  "proposal_frozen": false,
+  "rules_frozen": false,
+  "implementation_authorized": false,
+  "closed_design_findings": [
+    {
+      "id": "PLAN-2B-001",
+      "status": "closed_design_contract",
+      "basis": "Complete-closure Kahn before omitting ready; strict unmet-ancestor and unavailable-edge blockers retained",
+      "scenarios": [
+        "G201",
+        "G202",
+        "G203",
+        "G204",
+        "G205"
+      ]
+    },
+    {
+      "id": "PLAN-2B-002",
+      "status": "closed_design_contract",
+      "basis": "Server-fixed T0/D0/S0, signed cursor, current Tc validity/eligibility fingerprints; normal paging and invalidation separated",
+      "scenarios": [
+        "PG201",
+        "PG202",
+        "PG203",
+        "PG204",
+        "PG205",
+        "PG206",
+        "PG207",
+        "PG208",
+        "PG209",
+        "PG210",
+        "PG211",
+        "PG212",
+        "PG213",
+        "PG214"
+      ]
+    },
+    {
+      "id": "PLAN-2B-003",
+      "status": "closed_design_contract",
+      "basis": "Durable live/retired key guard, atomic content deletion/key retirement, collection-create replay rejection and restore incarnation boundary",
+      "scenarios": [
+        "DEL201",
+        "DEL202",
+        "DEL203",
+        "DEL204",
+        "DEL205",
+        "DEL206",
+        "DEL207",
+        "DEL208",
+        "DEL209",
+        "DEL210",
+        "DEL211",
+        "DEL212",
+        "DEL213"
+      ],
+      "retention_is_pending_user_choice": true
+    }
+  ],
+  "note": {
+    "id": "NOTE-2B-001",
+    "status": "documentation_completed_product_choice_pending",
+    "basis": "Fixed-only diagnostic progression and private read-only gaps explicitly separated from qualified-rating capability",
+    "scenarios": [
+      "UX201",
+      "UX202",
+      "UX203",
+      "UX204"
+    ]
+  },
+  "pending_decisions": [
+    {
+      "id": "P2B-01",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-02",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-03",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-04",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-05",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-06",
+      "status": "pending_user_confirmation"
+    },
+    {
+      "id": "P2B-07",
+      "status": "pending_user_confirmation"
+    }
+  ],
+  "material_choices": {
+    "goal_schema": "recommended four tables; three-table union remains an alternative; choose one frozen structure",
+    "pagination": "local signer configuration; max 30 minutes bounded by local midnight and goal expiry",
+    "retention": "minimal key digest/schema/state retained indefinitely for database lifetime, including after owner deletion; pseudonymous trace, not total erasure"
+  },
+  "missing_inputs": [
+    "target role and level",
+    "reviewable JD or explicit self-authored requirements with source/date",
+    "must/nice priorities",
+    "public/private scope and existing owner if private",
+    "human explanation-chain review arrangements"
+  ],
+  "retained": [
+    "D-012",
+    "D-015",
+    "D-017",
+    "C1-C5",
+    "frozen C4",
+    "D-018 original record and seal",
+    "scenario v1 bytes",
+    "r1/r2 submitted evidence"
+  ],
+  "reviewed_proposal": {
+    "version": "2b-proposal-r2",
+    "path": "app/docs/2b-learning-path-proposal.md",
+    "sha256": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b"
+  },
+  "reviewed_scenarios": {
+    "version": "2b-path-scenarios-v2",
+    "path": "app/docs/2b-path-scenarios-v2.json",
+    "sha256": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523",
+    "inherited": 58,
+    "new": 36,
+    "total": 94,
+    "all_unexecuted": true,
+    "all_pending_human_review": true,
+    "human_labels_added": 0
+  },
+  "independent_static_verification": {
+    "run_id": "20261202T042358217253Z-aa1d59fb",
+    "date_singapore": "2026-12-02",
+    "status": "matched",
+    "failures": [],
+    "nature": "file/JSON/lineage metadata only; no business execution",
+    "seals": [
+      {
+        "path": "app/artifacts/2b-revision/20261201T1508580448305Z-2b-r2-368208b7",
+        "manifest_files": 20,
+        "checksum_entries": 21,
+        "manifest_sha256": "fa4a473fcae01158fe1aeabec3de99ba5cc20616458d28b19258980076adc49d",
+        "checksums_sha256": "d0e073e1b626b893883caaa8ec11c37f951d81ce402883e4da2cc5e47a8dc181"
+      },
+      {
+        "path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0",
+        "manifest_files": 37,
+        "checksum_entries": 38,
+        "manifest_sha256": "b4559a0d5a01e1b6de8eb9df811a3b12c7a83ef967168c0d8b23e8fa57d07cef",
+        "checksums_sha256": "3f71cbe482dcc28b53369cf3a2bf5ee164e73ba57752371991fccbceb859fc49"
+      },
+      {
+        "path": "app/artifacts/2b-review/20261201T150029534939Z-8bcb344d",
+        "manifest_files": 12,
+        "checksum_entries": 13,
+        "manifest_sha256": "a7591d0fd435bd9e4066615d83bcb586aed65b56c92af57c90980020c61c1a5b",
+        "checksums_sha256": "1be5841eb1e82c483694aab480e18f5bd25b59f5ba9eee94468aa932d346ed2e"
+      }
+    ],
+    "source_before_count": 312,
+    "source_after_count": 313,
+    "changed_preexisting_files": [
+      "PLANS.md",
+      "app/docs/2b-learning-path-proposal.md"
+    ],
+    "D017_code_files_unchanged": 673,
+    "v1_original_sha256": "5032234114c6c54087fe20ab4edd70e5e1e3e5534a8f8ce7aa2f2aea50740bef",
+    "proposal_r2_sha256": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b",
+    "scenarios_v2_sha256": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523",
+    "inherited_case_ids": [
+      "P01",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L07",
+      "L08",
+      "L09",
+      "L10",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "N09",
+      "E11",
+      "E12",
+      "E13",
+      "G13",
+      "G14",
+      "L11",
+      "L12",
+      "C09"
+    ],
+    "new_case_ids": [
+      "G201",
+      "G202",
+      "G203",
+      "G204",
+      "G205",
+      "PG201",
+      "PG202",
+      "PG203",
+      "PG204",
+      "PG205",
+      "PG206",
+      "PG207",
+      "PG208",
+      "PG209",
+      "PG210",
+      "PG211",
+      "PG212",
+      "PG213",
+      "PG214",
+      "DEL201",
+      "DEL202",
+      "DEL203",
+      "DEL204",
+      "DEL205",
+      "DEL206",
+      "DEL207",
+      "DEL208",
+      "DEL209",
+      "DEL210",
+      "DEL211",
+      "DEL212",
+      "DEL213",
+      "UX201",
+      "UX202",
+      "UX203",
+      "UX204"
+    ],
+    "total_scenarios": 94,
+    "input_source_references": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e",
+        "matched": true
+      },
+      {
+        "path": "PLANS.md",
+        "sha256": "168d28f514a301eaa41ecf23f8b71b9b11e4b5c014e133550bd594db87f1397c",
+        "matched": true
+      },
+      {
+        "path": "app/docs/architecture.md",
+        "sha256": "75badc53b85cf937cdcf54b800311a18d54821665228705bc11b09245b013468",
+        "matched": true
+      },
+      {
+        "path": "app/docs/behavior.md",
+        "sha256": "f674e6a9cefe573a46964765de2d6c90e1bb621297c7c9074933cde1cbf921b4",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-knowledge-proposal.md",
+        "sha256": "0e0eb24da20ec1e4759944ddb2a7763db918e661fb21a6fb3ed55a37d5ceee3c",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-reacceptance.md",
+        "sha256": "6edb829e9350e3f3c538207f03dfbb4d1b3cba1dd3fc10c980babed4882a45e9",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-reacceptance-evidence.json",
+        "sha256": "af99f9322346cecf09da817c00fb3d3d68e56583698e95b1f07ffc23fcc6eba4",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-human-review-pending.json",
+        "sha256": "0370f87d6d215104a34ab7cc4a14a5d6fea5403d3c3854a6f5ab40d680636a48",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-human-review-results-v1.json",
+        "sha256": "33bf8fa2400205adcba97ddd0fbe787d31d5ece8ef26a58b4467bb0b6c6e6183",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2a-review-samples.json",
+        "sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+        "matched": true
+      },
+      {
+        "path": "examples/bank.json",
+        "sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+        "matched": true
+      },
+      {
+        "path": "examples/notes/示例题库.md",
+        "sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+        "matched": true
+      },
+      {
+        "path": "examples/notes/示例简历.md",
+        "sha256": "3f4279dd122601a837eea4a78bcebbf783c7d1fc0d797ba4e717955fef436cf7",
+        "matched": true
+      },
+      {
+        "path": "app/tests/fixtures/public-1a-v2.json",
+        "sha256": "b85f3f3d7d6e50510a78311e52f37abd82feec8b41ac8e75b75c4ceea4504667",
+        "matched": true
+      },
+      {
+        "path": "app/tests/fixtures/fsrs-public-paired-v1.json",
+        "sha256": "4b16b4df2031c825ff7007fafdf69752d885ad9fbdcaff9437d543de233fe56d",
+        "matched": true
+      },
+      {
+        "path": "app/tests/test_review_public_reference.py",
+        "sha256": "fa8cd5d471029134670ae5e1bd9543278f3d9eda50adb05f15bca0add7320dda",
+        "matched": true
+      },
+      {
+        "path": "app/backend/review/fsrs_profile_v1.json",
+        "sha256": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+        "matched": true
+      },
+      {
+        "path": "app/backend/knowledge/rules.py",
+        "sha256": "7c050dc9b33bc8d4016f760bcceae987873822b012426f9b4a04d25e8be391ae",
+        "matched": true
+      },
+      {
+        "path": "app/backend/knowledge/service.py",
+        "sha256": "852520627d758bbf2e49ed554cd89e0f7035ff59e67fa24e9d344f71a7fb22c9",
+        "matched": true
+      },
+      {
+        "path": "app/backend/knowledge/provenance.py",
+        "sha256": "3404b78ab8fba5bb97517cfc05f89342ad6b0892c42cfd1f40ea31797302f508",
+        "matched": true
+      },
+      {
+        "path": "app/backend/review/online.py",
+        "sha256": "1372dd31746a5396f4d8fbe858ba81a25e0fcbcecd5eb6adc6c5364aa2d72704",
+        "matched": true
+      },
+      {
+        "path": "app/backend/resume/service.py",
+        "sha256": "e57ca0fb0819a9c4327c6e12e695204978140bb02418ae0bc4e7f5a8afe8945c",
+        "matched": true
+      },
+      {
+        "path": "app/backend/images/full_backup.py",
+        "sha256": "65882bbd525258eddd5d50f077e829ca7f6482be36e70259566ab5d4d325e548",
+        "matched": true
+      },
+      {
+        "path": "app/backend/migrations/versions/0010_knowledge_relations.py",
+        "sha256": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d",
+        "matched": true
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e",
+        "matched": true
+      },
+      {
+        "path": "PLANS.md",
+        "sha256": "a16e8a15d7b6a25e784d09849b73a6bf568e5cb1d9ac67f36fc56d07de4659de",
+        "matched": true
+      },
+      {
+        "path": "app/docs/architecture.md",
+        "sha256": "75badc53b85cf937cdcf54b800311a18d54821665228705bc11b09245b013468",
+        "matched": true
+      },
+      {
+        "path": "app/docs/behavior.md",
+        "sha256": "f674e6a9cefe573a46964765de2d6c90e1bb621297c7c9074933cde1cbf921b4",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2b-knowledge-path-review.md",
+        "sha256": "ded028608cc054b7fdd5d8286345a0fcd0ef69b131120711c6946f5a4464ed64",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2b-knowledge-path-review-evidence.json",
+        "sha256": "12eccec1dd48cfd565fd919739e0392dab1d0d6ad5adcd1a751008bf4ecbe213",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2b-learning-path-proposal.md",
+        "sha256": "6a5cbe9686cd15f08c9500e53ca832f7b8087956b852f527f542fb0106f899a8",
+        "matched": true
+      },
+      {
+        "path": "app/docs/2b-path-scenarios-v1.json",
+        "sha256": "5032234114c6c54087fe20ab4edd70e5e1e3e5534a8f8ce7aa2f2aea50740bef",
+        "matched": true
+      }
+    ],
+    "human_labels_added": 0,
+    "application_imports": false,
+    "tests": false,
+    "algorithms": false,
+    "experiments": false,
+    "databases": false,
+    "command": [
+      "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-rereview\\20261202T042358217253Z-aa1d59fb\\verify_inputs.py"
+    ]
+  },
+  "execution": {
+    "application": false,
+    "tests": false,
+    "algorithms": false,
+    "experiments": false,
+    "migrations": false,
+    "database_connections": false,
+    "dependency_install": false,
+    "external_model_API": false,
+    "git_stage_or_commit": false
+  },
+  "measurements": {
+    "functional": "not measured",
+    "human_path_quality": "not measured",
+    "learning_benefit": "not measured",
+    "performance": "not measured"
+  },
+  "coordinator_changes": [
+    "new rereview document/evidence",
+    "append-only PLANS decision",
+    "new independent static archive"
+  ],
+  "stages": {
+    "stage1_and_2A": "acceptance retained",
+    "stage2B": "technical design passed; user choices and implementation gate pending",
+    "later_stages": "not opened"
+  },
+  "seal_report": "app/artifacts/2b-rereview/20261202T042358217253Z-aa1d59fb-seal-verification.json"
+}

@@ -157,6 +157,14 @@ afterEach(() => {
 })
 
 describe('resume notebook', () => {
+  it('opens knowledge management with the selected private owner only when enabled', async () => {
+    const w = setup(); await flushPromises()
+    expect(w.findAll('button').some(button => button.text() === '私有知识关系')).toBe(false)
+    await w.setProps({ knowledgeEnabled: true })
+    await click(w, '私有知识关系')
+    expect(w.emitted('knowledge')).toEqual([['a']])
+    expect(vi.mocked(api).mock.calls.some(([path]) => path.startsWith('/knowledge'))).toBe(false)
+  })
   it('uses a collapsible directory tree with descendant counts and local question links', async () => {
     const doc = docs[0]!
     doc.directories.push(

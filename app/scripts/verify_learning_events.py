@@ -1,6 +1,6 @@
 """Reproducible 1A drill in a fresh temporary directory; emits public evidence."""
 import argparse
-from contextlib import closing
+from contextlib import closing, nullcontext
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -40,6 +40,11 @@ def audit(path, tables=None, *, exclude_restore_context=False):
         if tables is None:
             tables = [r[0] for r in connection.execute("SELECT name FROM sqlite_master WHERE type='table'") if r[0] not in ("sqlite_sequence", "alembic_version")]
         return {t: dict(rows=len(rows), sha256=hashlib.sha256(json.dumps(sorted(rows, key=repr), ensure_ascii=False, default=lambda v: v.hex()).encode()).hexdigest()) for t in sorted(tables) for rows in [connection.execute('SELECT * FROM "' + t + '"' + (" WHERE key!='review:restore-v1'" if t == 'app_settings' and exclude_restore_context else '')).fetchall()]}
+
+
+def audit_schema_head(path):
+    with closing(sqlite3.connect(path)) as connection:
+        return connection.execute('SELECT version_num FROM alembic_version').fetchone()[0]
 
 
 def migrate(path, revision="head", downgrade=False):
@@ -223,7 +228,8 @@ def verify_historical_identity(folder):
                 assert connection.exec_driver_sql("PRAGMA foreign_key_check").all() == []
         return dict(
             issue="ACC-1A-001", submission_status="待统筹复验",
-            comparison_contract="legacy-local-recorded-at-v1", schema="0008",
+            comparison_contract="legacy-local-recorded-at-v1",
+            schema_heads=sorted({audit_schema_head(engine.url.database) for engine in engines}),
             synthetic_recording_times=[first_time, second_time], historical_event_ids=historical_ids,
             duplicate_history_new_events=0, duplicate_history_summary_before=before,
             duplicate_history_summary_after=after, target_recorded_at_preserved=True,
@@ -241,15 +247,25 @@ def verify_historical_identity(folder):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--work-dir", type=Path,
+                        help="Retain all public drill databases/backups in this NEW explicit directory")
     parser.add_argument("--test-results", type=Path, action="append", default=[],
                         help="Attach actual pytest JUnit results (repeatable)")
     args = parser.parse_args()
+    if args.work_dir:
+        args.work_dir = args.work_dir.resolve()
+        if args.work_dir.exists():
+            parser.error('--work-dir must be a new directory; prior evidence is never overwritten')
+        args.work_dir.mkdir(parents=True)
     prior_url, prior_clock = os.environ.get("DATABASE_URL"), service.today
     service.today = lambda: "2026-11-28"
     try:
-        with tempfile.TemporaryDirectory(prefix="interview-1a-drill-") as folder:
+        workspace = nullcontext(str(args.work_dir)) if args.work_dir else tempfile.TemporaryDirectory(prefix="interview-1a-drill-")
+        with workspace as folder:
             report = run(Path(folder).resolve())
             report["acc_1a_001"] = verify_historical_identity(Path(folder).resolve() / "identity")
+            report['work_dir'] = str(Path(folder).resolve())
+            report['work_dir_retained'] = args.work_dir is not None
         report["environment"] = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
             packages={p: importlib.metadata.version(p) for p in ("SQLAlchemy", "alembic", "pytest", "fastapi", "pydantic")}, fsrs_installed=importlib.util.find_spec("fsrs") is not None)
         report["run_id"] = str(uuid4())

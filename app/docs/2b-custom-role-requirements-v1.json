@@ -1,0 +1,375 @@
+{
+  "format": "2b-custom-role-requirements-draft",
+  "version": 1,
+  "dataset_id": "custom-ai-application-entry-v1",
+  "date_singapore": "2026-12-02",
+  "documentation_run_id": "20261202T043804473366Z-c9918684",
+  "status": "draft_pending_user_content_review",
+  "selection_authority": {
+    "raw_user_reply": "1A、2A、3A、4A",
+    "target_and_preparation_method_confirmed": true,
+    "concrete_requirements_content_confirmed": false,
+    "implementation_authorized": false
+  },
+  "role": {
+    "title": "AI应用开发",
+    "level": "应届/初级",
+    "scope": "public",
+    "owner_resume_id": null
+  },
+  "provenance": {
+    "author_kind": "ai_draft_for_user_defined_learning_goal",
+    "source_nature_on_content_acceptance": "self_authored",
+    "external_employer": null,
+    "external_JD_URL": null,
+    "public_reuse_of_nonprivate_content": true,
+    "recruitment_validity": "unknown",
+    "recruitment_status_asserted": false,
+    "snapshot_learning_use_confirmed": false,
+    "note": "用户已选定由Agent拟定公开自定义要求；本版具体内容尚待用户审核，不是实际招聘JD。"
+  },
+  "priorities": {
+    "must_weight": 2,
+    "nice_weight": 1,
+    "counts_are_requirement_metadata_not_runtime_metrics": true
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "Python基础与代码组织",
+      "text": "能用Python的函数、集合、异常和模块组织完成小型业务逻辑，并解释输入、输出和边界行为。",
+      "observable_review_criteria": [
+        "能阅读并修改一个业务函数，说明异常和空输入如何处理。",
+        "能区分业务逻辑与文件、网络、数据库等外部操作。"
+      ],
+      "candidate_knowledge_terms": [
+        "Python函数与集合",
+        "异常处理",
+        "模块与依赖边界"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/0"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R02",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "HTTP与FastAPI接口",
+      "text": "能说明HTTP请求响应、参数校验和状态码，并使用FastAPI将业务用例组织为清晰的API。",
+      "observable_review_criteria": [
+        "能解释一次请求从参数校验到业务处理再到响应的过程。",
+        "能区分查询、写操作、输入错误和业务冲突，并给出接口示例。"
+      ],
+      "candidate_knowledge_terms": [
+        "HTTP请求响应",
+        "FastAPI参数校验",
+        "API分层与错误语义"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/1"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R03",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "关系数据与事务一致性",
+      "text": "能用SQLite和SQLAlchemy表达关系数据，理解稳定主键、外键、事务，以及失败时保持一致性的办法。",
+      "observable_review_criteria": [
+        "能说明一组相互依赖写入为何需要同一事务。",
+        "能解释约束、迁移前备份和失败回滚分别保护什么。"
+      ],
+      "candidate_knowledge_terms": [
+        "关系数据建模",
+        "SQLAlchemy事务",
+        "SQLite约束与迁移"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/2"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R04",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "模型API接入与结构化输出",
+      "text": "能通过业务端口接入模型API，将模型输出作为待验证输入，使用明确Schema校验并处理超时、格式错误和失败返回。",
+      "observable_review_criteria": [
+        "能画出业务用例、模型适配器和结果验证之间的边界。",
+        "能说明无效输出如何被拒绝或降级，而不是直接作为事实写入。"
+      ],
+      "candidate_knowledge_terms": [
+        "模型业务端口",
+        "结构化输出与Schema",
+        "超时及失败处理"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/3"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R05",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "Prompt与证据约束",
+      "text": "能区分任务指令、用户输入和来源材料，记录Prompt版本，并说明引用、证据不足和不确定性如何呈现。",
+      "observable_review_criteria": [
+        "能指出一个输出结论对应的输入证据，无法支持时明确缺口。",
+        "能说明Prompt修改应如何保留版本与固定样本进行核对。"
+      ],
+      "candidate_knowledge_terms": [
+        "Prompt版本",
+        "来源引用",
+        "证据不足与降级"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/4"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R06",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "可信数据与版本治理",
+      "text": "能解释稳定身份、来源位置、内容摘要、版本快照、幂等导入及人工确认在可信数据流程中的作用。",
+      "observable_review_criteria": [
+        "能说明题目改名或来源更新后如何继续关联历史。",
+        "能区分事实与可重建派生数据，并解释发布及历史回退。"
+      ],
+      "candidate_knowledge_terms": [
+        "稳定身份与来源血缘",
+        "版本快照",
+        "幂等及人工发布"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/5"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R07",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "测试、复现与恢复验证",
+      "text": "能用Pytest验证正常、边界和失败行为，并保留复现输入、执行结果及必要的备份恢复证据。",
+      "observable_review_criteria": [
+        "能解释一条失败用例的输入、期望与实际结果。",
+        "能区分passed、failed、skipped及未测量，不用测试数量代替业务提升。"
+      ],
+      "candidate_knowledge_terms": [
+        "Pytest与边界测试",
+        "失败复现",
+        "备份恢复验证"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/6"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R08",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "must",
+      "weight": 2,
+      "title": "隐私边界与业务解释",
+      "text": "能说明公共与私有数据的作用域、敏感日志边界及删除和历史备份的区别，并清楚解释一次端到端AI业务流程的限制。",
+      "observable_review_criteria": [
+        "能解释私有内容、凭据和原始模型输出为什么不能进入普通日志。",
+        "能说明人工审核、版本和失败处理在哪些环节参与，且不夸大已有能力。"
+      ],
+      "candidate_knowledge_terms": [
+        "作用域与隐私",
+        "删除及备份留存",
+        "业务流程解释"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/7"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R09",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "nice",
+      "weight": 1,
+      "title": "可解释的复习与学习路径",
+      "text": "能解释学习事件、版本化复习调度、先修图和薄弱证据如何支持可解释推荐，并区分规则结论与真实学习效果。",
+      "observable_review_criteria": [
+        "能说明多前置、未知证据和失效来源为何影响路径。",
+        "能解释FSRS安排与补强路径的分工，且不把评分规则称为真实掌握概率。"
+      ],
+      "candidate_knowledge_terms": [
+        "学习事件与FSRS",
+        "先修DAG及拓扑",
+        "推荐原因与缺口"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/8"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R10",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "nice",
+      "weight": 1,
+      "title": "轻量检索与引用评测",
+      "text": "能说明关键词检索基线、稳定证据引用及固定样本评价，并在有可验证缺口时再考虑语义召回。",
+      "observable_review_criteria": [
+        "能解释FTS5/BM25基线适合验证什么，以及无答案样本为何必要。",
+        "能说明增加Embedding或重排前如何比较收益及保留回退。"
+      ],
+      "candidate_knowledge_terms": [
+        "关键词检索基线",
+        "引用与无答案识别",
+        "检索评测"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/9"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    },
+    {
+      "id": "R11",
+      "identity_kind": "document_local_requirement_not_database_entity",
+      "priority": "nice",
+      "weight": 1,
+      "title": "模型运行记录与版本化比较",
+      "text": "能说明任务配置、运行标识、Token、耗时、失败类型及固定样本如何支持模型或Prompt版本比较。",
+      "observable_review_criteria": [
+        "能区分真实API用量、估算和Mock，说明比较需要同一口径。",
+        "能说明运行记录如何保留复现信息，同时避免保存敏感正文。"
+      ],
+      "candidate_knowledge_terms": [
+        "任务级运行记录",
+        "Token与耗时口径",
+        "模型Prompt对照"
+      ],
+      "source_reference": {
+        "path": "app/docs/2b-custom-role-requirements-v1.json",
+        "json_pointer": "/requirements/10"
+      },
+      "semantic_review": {
+        "status": "pending_user_content_review",
+        "decision": null,
+        "reviewer": null
+      },
+      "knowledge_mapping_status": "not_created_not_approved"
+    }
+  ],
+  "human_path_review": {
+    "timing": "during_implementation_batch_review_before_acceptance",
+    "initial_chain_count": 6,
+    "all_content_labels_pending": true,
+    "labels": [],
+    "themes": [
+      "正常公共题与目标相关原因",
+      "多个先修及共享祖先",
+      "未知/评分与标记冲突",
+      "无题或缺映射的诚实缺口",
+      "来源或版本失效",
+      "仅合成私有样本的隔离与只读限制"
+    ]
+  },
+  "mapping_boundary": {
+    "terms_are_candidates_only": true,
+    "knowledge_entities_created": false,
+    "covers_created": false,
+    "prerequisites_created": false,
+    "knowledge_reviews_created": false,
+    "business_goal_created": false,
+    "rule": "每项知识映射和先修仍需精确来源、稳定身份、人工审核及发布；条目顺序不表示先修关系。"
+  },
+  "implementation_boundary": "目标内容可包含后续学习能力；2B仅建设路径机制，不因此实施第三阶段检索或模型运行治理。",
+  "execution": {
+    "application": false,
+    "tests": false,
+    "algorithms": false,
+    "experiments": false,
+    "migrations": false,
+    "database_connections": false
+  },
+  "measurements": {
+    "functional": "未测量",
+    "human_path_quality": "未测量",
+    "learning_benefit": "未测量",
+    "performance": "未测量"
+  },
+  "not_business_backup": true,
+  "not_importable_to_formal_database": true
+}

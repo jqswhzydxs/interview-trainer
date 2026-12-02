@@ -25,6 +25,10 @@ from backend.resume.service import ResumeService
 from backend.images.api import router as images
 from backend.images.service import ImageService
 from backend.review.online import ReviewError
+from backend.knowledge.api import router as knowledge
+from backend.knowledge.rules import KnowledgeError
+from backend.knowledge.path_errors import PathError
+from backend.knowledge.path_api import router as learning_paths
 
 
 def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=None):
@@ -100,6 +104,14 @@ def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=No
         return JSONResponse(dict(detail=error.message, code=error.code, message=error.message,
             details={}, retryable=error.status == 503), status_code=error.status)
 
+    @app.exception_handler(KnowledgeError)
+    async def knowledge_error(_, error):
+        return JSONResponse(dict(detail=error.code, code=error.code), status_code=error.status)
+
+    @app.exception_handler(PathError)
+    async def path_error(_, error):
+        return JSONResponse(dict(detail=error.code, code=error.code), status_code=error.status)
+
     @app.middleware("http")
     async def local_only(request: Request, call_next):
         path = request.url.path.rstrip('/')
@@ -127,6 +139,8 @@ def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=No
                 {"detail": "不允许从其他网站修改本机学习数据"}, status_code=403
             )
         response = await call_next(request)
+        if path.startswith('/api/learning-path'):
+            response.headers['Cache-Control'] = 'no-store'
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Content-Security-Policy"] = (
@@ -152,7 +166,7 @@ def create_app(db=None, sync_settings=None, ai_provider=None, resume_provider=No
                 status_code=503,
             )
 
-    for router in (catalog, learning, review, backup, sync, version_router, ai_imports, resumes, images):
+    for router in (catalog, learning, review, backup, sync, version_router, ai_imports, resumes, images, knowledge, learning_paths):
         app.include_router(router)
     dist = ROOT / "frontend/dist"
     if dist.exists():

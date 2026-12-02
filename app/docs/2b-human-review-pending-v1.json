@@ -1,0 +1,718 @@
+{
+  "format": "2b-human-path-review-pending-v1",
+  "version": 1,
+  "run_id": "20261202T0450194201761Z-2b-9aeb22c2",
+  "prepared_at_utc": "2026-12-02T05:15:33.511062+00:00",
+  "raw_output_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/human-review-v1/review-packet.json",
+  "raw_output_sha256": "9fa36cfff5e3aa3424dd0fc230b636016507cf7ed0d6eb9e4d1358b985dda3e0",
+  "status": "pending_human_review",
+  "actual_human_labels": [],
+  "reviewed_dimensions": [
+    "目标相关解释",
+    "给定先修前提下的完整原因与顺序",
+    "未知/冲突措辞",
+    "缺口诚实性",
+    "可执行/阅读/评分限制",
+    "范围隔离"
+  ],
+  "production_publication_authorized": false,
+  "limits": "H02只审明确合成前提下的路径逻辑；没有真实先修来源，不变成真实岗位边。其他精确修订均为隔离test_simulation，不代签local_human_confirmation。",
+  "cases": [
+    {
+      "id": "H01",
+      "title": "公共题及岗位相关原因",
+      "nature": "R03文本已获D-022接受；本次精确实体/关系/发布为隔离模拟，语义待审",
+      "explanation": "R03要求解释事务；候选covers指向整组提交/回滚，再由公开合成题提供练习入口。当前无评分，结论unknown；fixed可诊断/打卡，不能新增四级评分或保证自动ready。",
+      "source_refs": [
+        "app/docs/2b-custom-role-requirements-v1.json#/requirements/2",
+        "examples/notes/示例题库.md:3-5"
+      ],
+      "graph_release": {
+        "id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "hash": "b80d5a57eae635bfe3bf2b831f9144aa7eb10e4a9dbbad23d49ce995e22c62b6",
+        "parent_id": null,
+        "public_base_release_id": null,
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "public_base": null,
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "ea1fa1f09044bbf46a1d6777ee4c7c46f064cbfce8fc1d7e9862df87b49f6627",
+      "output_sha256": "8b838f66ee3e76a368d86cc9fadbb04146a76b6d7cc1d3ef3d1c46d743c29d9b",
+      "raw_case_pointer": "/cases/0",
+      "entity_revision_refs": [
+        {
+          "id": "jr-8dbc0063-78e4-4d90-b321-6c49f4d9a359",
+          "revision_id": "er-56cb64f1-d412-4bfd-ae10-50245f0057b5",
+          "revision_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+          "review": {
+            "id": "rv-94fbaa9f-8dde-419b-92ab-9139feeba793",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.654011+00:00"
+          }
+        },
+        {
+          "id": "kp-de49720a-0fc6-4ce3-893d-8cbf62903749",
+          "revision_id": "er-37847742-94d4-4ff7-aefd-566782ae38ba",
+          "revision_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+          "review": {
+            "id": "rv-3165ded1-03ff-405d-9fbf-7295df8de9fd",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.648605+00:00"
+          }
+        },
+        {
+          "id": "q-e7885293803382a522d0",
+          "revision_id": "er-30ef19cb-99c3-4103-b32b-97a23cb177a8",
+          "revision_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+          "review": {
+            "id": "rv-563b3b9d-d31e-44b4-a241-313c4e2e98ab",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.641738+00:00"
+          }
+        }
+      ],
+      "relation_revision_refs": [
+        {
+          "id": "kr-adf54f51-4885-403d-a7d6-579c009da3a9",
+          "revision_id": "rr-505957db-62e3-4f1d-8bac-46e921dffa55",
+          "revision_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+          "review": {
+            "id": "rv-f00a9588-19dc-47d7-964e-485bd5186274",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.693763+00:00"
+          }
+        },
+        {
+          "id": "kr-d47ee79e-03cf-4695-8619-d76108b50624",
+          "revision_id": "rr-16a7dcf1-ed4a-42ab-ba9f-cbae5cfa2929",
+          "revision_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+          "review": {
+            "id": "rv-d2111eac-0747-4be2-8d8d-88677a792703",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.716206+00:00"
+          }
+        }
+      ],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    },
+    {
+      "id": "H02",
+      "title": "多个前置、共享祖先及ready桥接",
+      "nature": "纯合成图与上游离散状态；不是用户学习、真实知识先修或数据库发布",
+      "explanation": "仅在明确给定的合成图前提下：A→B→D和A→C→E，B/C ready、A unknown、D/E weak。完整序列A,B,D,C,E；待学A,D,E；D/E均被A阻断。原因DAG保留原边，不补造A→D/E事实。此样本只审解释逻辑；公开三题未提供真实先修来源，因此不会把这些合成先修发布为真实岗位关系。",
+      "source_refs": [
+        "app/docs/2b-path-scenarios-v2.json#/candidate_graph_fixtures/G203"
+      ],
+      "graph_release": {
+        "id": "explicit-synthetic-G203-pure-fixture-not-DB-release"
+      },
+      "public_base": null,
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "77a7714307e8e3415d16379c52feb35442d7e87cb518f788d44c05944bfb6530",
+      "output_sha256": "60fed6a83703a0b0ee654c5926e8edbeec22ff4a5901156f216ba05793fbd409",
+      "raw_case_pointer": "/cases/1",
+      "entity_revision_refs": [
+        {
+          "id": "A",
+          "revision_id": "A@r1",
+          "revision_hash": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+          "review": {
+            "id": "test-review:A",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "B",
+          "revision_id": "B@r1",
+          "revision_hash": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+          "review": {
+            "id": "test-review:B",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "C",
+          "revision_id": "C@r1",
+          "revision_hash": "c2e8c0cc2e73b9bd1ba9ef1979e73169b471e25b0e9909efe98fde462c0bf55f",
+          "review": {
+            "id": "test-review:C",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "D",
+          "revision_id": "D@r1",
+          "revision_hash": "8f097023401b3d58704c1f3abea8ec2eba57c387f09d10125cd66076afd13b1e",
+          "review": {
+            "id": "test-review:D",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "E",
+          "revision_id": "E@r1",
+          "revision_hash": "43e6e2bebb3774311cf0c867d2fae5da733792224e8bac1d455eff172ff6af27",
+          "review": {
+            "id": "test-review:E",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "R:D",
+          "revision_id": "R:D@r1",
+          "revision_hash": "32532a1b85f4948c703ef8d9aa76df885cc48ccc77988a6b728e279a204e2d6d",
+          "review": {
+            "id": "test-review:R:D",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "R:E",
+          "revision_id": "R:E@r1",
+          "revision_hash": "0c75febc8d8bf9ec81582b6bd4d6a1883b9fbbd01816232dbb65347d6a1fc297",
+          "review": {
+            "id": "test-review:R:E",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "qA",
+          "revision_id": "qA@r1",
+          "revision_hash": "bce558b4c10d72dc18ca20b9d4e2ca8df02c673c20d1b069ad22b5b95b8fa6cd",
+          "review": {
+            "id": "test-review:qA",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "qB",
+          "revision_id": "qB@r1",
+          "revision_hash": "824fb08cd5fe6e1cb3a9d4e0460584c52aafd652ac7778754e2f53ffe63e89f3",
+          "review": {
+            "id": "test-review:qB",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "qC",
+          "revision_id": "qC@r1",
+          "revision_hash": "d9ab710635026bed6862d13e27aedcc7666b4d177e01483f31d93a0ce7ba2066",
+          "review": {
+            "id": "test-review:qC",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "qD",
+          "revision_id": "qD@r1",
+          "revision_hash": "531de0f54b49169a86aec7cc9260d11baacc46e70628f483bd5697a6bfc67024",
+          "review": {
+            "id": "test-review:qD",
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "qE",
+          "revision_id": "qE@r1",
+          "revision_hash": "567bb3472498a0dcce3700f3adb209f7fe248e7ce42cd74e8c5024a6b293bfba",
+          "review": {
+            "id": "test-review:qE",
+            "actor_kind": "test_simulation"
+          }
+        }
+      ],
+      "relation_revision_refs": [
+        {
+          "id": "cover:qA",
+          "revision_id": "cover:qA@r1",
+          "revision_hash": "cc9fd9263e4291c895660eaf33cb693aa8c6fba22b9b78191b44eb55f5ea9d9b",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "cover:qB",
+          "revision_id": "cover:qB@r1",
+          "revision_hash": "380b85001316a50dac1bf923af6f64cba0513303ae584cd3275cefbb9ae4c335",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "cover:qC",
+          "revision_id": "cover:qC@r1",
+          "revision_hash": "35b77dda92734bd9d11e6a3ae73ff9511567b39509cad166d3e02b533be11a1f",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "cover:qD",
+          "revision_id": "cover:qD@r1",
+          "revision_hash": "36a46c2eebcf3fbfe2afa9d2fc4f88ff29cd3f5a0c4174bc72df727273a553d3",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "cover:qE",
+          "revision_id": "cover:qE@r1",
+          "revision_hash": "40afdf3958c3dbad8503b278558aa98ec1202a5f44f3445c86014754e2df08f4",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "pAB",
+          "revision_id": "pAB@r1",
+          "revision_hash": "a94d7ee400c55bf2bf3d67d380eb9467a55b8caa4c29c7128a0d6f38e4b6847a",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "pAC",
+          "revision_id": "pAC@r1",
+          "revision_hash": "dd8354a74f30fcdaf4b003d6663ae299ea0b491f8575e0bf8779c821aa9b2bb1",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "pBD",
+          "revision_id": "pBD@r1",
+          "revision_hash": "fce8e1da5a48fd8c726c21d749041b10c11a31ae5b35c07978c7556c589085ac",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "pCE",
+          "revision_id": "pCE@r1",
+          "revision_hash": "3ea4fc73cf34518dd2b9a3586a13755089d541a21221ead4fc1e635a79fa248a",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "role:R:D",
+          "revision_id": "role:R:D@r1",
+          "revision_hash": "91aa7a773f0a8bc0229f836569604d39b0b3cbd908c6e867e4b5d1d1f0dcb854",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        },
+        {
+          "id": "role:R:E",
+          "revision_id": "role:R:E@r1",
+          "revision_hash": "42ab93c478272381d61dd47de59f2723e7a7315bf163373234fd6eb95f9644d6",
+          "review": {
+            "actor_kind": "test_simulation"
+          }
+        }
+      ],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    },
+    {
+      "id": "H03",
+      "title": "显式掌握与近期评分冲突",
+      "nature": "实际隔离图叠加明确合成反馈/标记；未写入学习事实",
+      "explanation": "合成mastered与三日Again/Good/Good并存，分子210/分母7=30，判conflict并保留双方。不是对用户能力的真实判断，不改标记或评分；诊断动作也不承诺fixed能补新评分。",
+      "source_refs": [
+        "app/docs/2b-learning-path-proposal.md#5.2",
+        "examples/notes/示例题库.md:3-5"
+      ],
+      "graph_release": {
+        "id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "hash": "b80d5a57eae635bfe3bf2b831f9144aa7eb10e4a9dbbad23d49ce995e22c62b6",
+        "parent_id": null,
+        "public_base_release_id": null,
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "public_base": null,
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "1d3a5e1d6f75d0f15606bde948386835170ab296036e44e856b701bb190f2ce4",
+      "output_sha256": "b5b3d81a4d9f7d796b277ef9ead7db45b7a36ace2d3b07501430d6d44fa9e7ec",
+      "raw_case_pointer": "/cases/2",
+      "entity_revision_refs": [
+        {
+          "id": "jr-8dbc0063-78e4-4d90-b321-6c49f4d9a359",
+          "revision_id": "er-56cb64f1-d412-4bfd-ae10-50245f0057b5",
+          "revision_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+          "review": {
+            "id": "rv-94fbaa9f-8dde-419b-92ab-9139feeba793",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.654011+00:00"
+          }
+        },
+        {
+          "id": "kp-de49720a-0fc6-4ce3-893d-8cbf62903749",
+          "revision_id": "er-37847742-94d4-4ff7-aefd-566782ae38ba",
+          "revision_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+          "review": {
+            "id": "rv-3165ded1-03ff-405d-9fbf-7295df8de9fd",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.648605+00:00"
+          }
+        },
+        {
+          "id": "q-e7885293803382a522d0",
+          "revision_id": "er-30ef19cb-99c3-4103-b32b-97a23cb177a8",
+          "revision_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+          "review": {
+            "id": "rv-563b3b9d-d31e-44b4-a241-313c4e2e98ab",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.641738+00:00"
+          }
+        }
+      ],
+      "relation_revision_refs": [
+        {
+          "id": "kr-adf54f51-4885-403d-a7d6-579c009da3a9",
+          "revision_id": "rr-505957db-62e3-4f1d-8bac-46e921dffa55",
+          "revision_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+          "review": {
+            "id": "rv-f00a9588-19dc-47d7-964e-485bd5186274",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.693763+00:00"
+          }
+        },
+        {
+          "id": "kr-d47ee79e-03cf-4695-8619-d76108b50624",
+          "revision_id": "rr-16a7dcf1-ed4a-42ab-ba9f-cbae5cfa2929",
+          "revision_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+          "review": {
+            "id": "rv-d2111eac-0747-4be2-8d8d-88677a792703",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.716206+00:00"
+          }
+        }
+      ],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    },
+    {
+      "id": "H04",
+      "title": "无映射缺口",
+      "nature": "已接受R02文本的隔离版本；缺映射是真实工程输入缺口",
+      "explanation": "R02已确认文本在本图没有已审核covers；返回partial和UNMAPPED_REQUIREMENT，不从HTTP名称或目录补边，不把空路径称为已掌握。下一步是补来源并审核映射。",
+      "source_refs": [
+        "app/docs/2b-custom-role-requirements-v1.json#/requirements/1"
+      ],
+      "graph_release": {
+        "id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "hash": "b80d5a57eae635bfe3bf2b831f9144aa7eb10e4a9dbbad23d49ce995e22c62b6",
+        "parent_id": null,
+        "public_base_release_id": null,
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "public_base": null,
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "387ae8f54b5eb554e9b0ad83ffff315842400bbf52e48418dbb1755950ad0a32",
+      "output_sha256": "df1c6457979695b15e122c1520e00cd516fd7f8b3aa0239f28d09f65d8d95ce4",
+      "raw_case_pointer": "/cases/3",
+      "entity_revision_refs": [],
+      "relation_revision_refs": [],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    },
+    {
+      "id": "H05",
+      "title": "来源退役保留覆盖缺口",
+      "nature": "隔离合成目录的实际退役操作及来源读取；不操作正式数据",
+      "explanation": "仅在隔离副本停用公共题。原审核/发布保留，但练习及正向证据不可用；知识为unknown/COVERAGE_INCOMPLETE，步骤study_gap，不因排除题目便判ready。",
+      "source_refs": [
+        "examples/notes/示例题库.md:3-5",
+        "app/docs/2b-learning-path-proposal.md#7"
+      ],
+      "graph_release": {
+        "id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "hash": "b80d5a57eae635bfe3bf2b831f9144aa7eb10e4a9dbbad23d49ce995e22c62b6",
+        "parent_id": null,
+        "public_base_release_id": null,
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "public_base": null,
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "cf965c1849c67611d72ccbb5eed08c742595850cf9665895e21241025226f238",
+      "output_sha256": "7dbf0835686e246fed0f32f66f93d4c77eddb23528c7cfa92d69834d2b06c711",
+      "raw_case_pointer": "/cases/4",
+      "entity_revision_refs": [
+        {
+          "id": "jr-8dbc0063-78e4-4d90-b321-6c49f4d9a359",
+          "revision_id": "er-56cb64f1-d412-4bfd-ae10-50245f0057b5",
+          "revision_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+          "review": {
+            "id": "rv-94fbaa9f-8dde-419b-92ab-9139feeba793",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "67a1d333253e9fecd01dd7f8b84ad3b9e24f07e598f43c099e7a4f22b1244227",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.654011+00:00"
+          }
+        },
+        {
+          "id": "kp-de49720a-0fc6-4ce3-893d-8cbf62903749",
+          "revision_id": "er-37847742-94d4-4ff7-aefd-566782ae38ba",
+          "revision_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+          "review": {
+            "id": "rv-3165ded1-03ff-405d-9fbf-7295df8de9fd",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "847ddfdef19726de8af2457f694750a787fbf0e92788910d9a74f4dfc02bbe69",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.648605+00:00"
+          }
+        },
+        {
+          "id": "q-e7885293803382a522d0",
+          "revision_id": "er-30ef19cb-99c3-4103-b32b-97a23cb177a8",
+          "revision_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+          "review": {
+            "id": "rv-563b3b9d-d31e-44b4-a241-313c4e2e98ab",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ca7b9dae62c81716d98e3a135aedd8143f9c97cd1cc2bf7349d8bda403cd410a",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.641738+00:00"
+          }
+        }
+      ],
+      "relation_revision_refs": [
+        {
+          "id": "kr-adf54f51-4885-403d-a7d6-579c009da3a9",
+          "revision_id": "rr-505957db-62e3-4f1d-8bac-46e921dffa55",
+          "revision_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+          "review": {
+            "id": "rv-f00a9588-19dc-47d7-964e-485bd5186274",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "f112e71bb2ac8a32ebb9444db21381bb92b391c8f2333eb6c1f55227943a4a56",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.693763+00:00"
+          }
+        },
+        {
+          "id": "kr-d47ee79e-03cf-4695-8619-d76108b50624",
+          "revision_id": "rr-16a7dcf1-ed4a-42ab-ba9f-cbae5cfa2929",
+          "revision_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+          "review": {
+            "id": "rv-d2111eac-0747-4be2-8d8d-88677a792703",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ea6329937c27e2309752a4e273dc23fd88d30b7937290aff9ee25701fb7fe74f",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:42.716206+00:00"
+          }
+        }
+      ],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    },
+    {
+      "id": "H06",
+      "title": "合成私有范围及只读限制",
+      "nature": "全部私有文本及owner均为公开工程合成；不改变用户已选公共业务目标",
+      "explanation": "仅使用fixture-resume-a的虚构题目和私有图，并固定公共基础版本。私有题无独立评分：unknown、read_only_gap，可打开但不可当作先修可执行，也不能评分。阅读/公共原题反馈不授予私有掌握；另一个合成owner的私有题不出现。",
+      "source_refs": [
+        "app/tests/test_knowledge_lifecycle.py#question_row",
+        "app/docs/2b-learning-path-proposal.md#5.4"
+      ],
+      "graph_release": {
+        "id": "kl-e7ad79bf-6feb-466d-8138-1530d6355745",
+        "hash": "ddc993bc294cf63e74741d9b4c369bdd6bc24ca555c01ba08cd7391a816ce784",
+        "parent_id": null,
+        "public_base_release_id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "public_base": {
+        "id": "kl-ca26d254-c6d6-4644-abbc-cec734260d4c",
+        "hash": "b80d5a57eae635bfe3bf2b831f9144aa7eb10e4a9dbbad23d49ce995e22c62b6",
+        "parent_id": null,
+        "public_base_release_id": null,
+        "rule_version": "knowledge-relations-v1",
+        "normalization_version": "resume-question-content-v1"
+      },
+      "evidence_rule": "path-evidence-v1-proposed",
+      "path_rule": "learning-path-v2-proposed",
+      "input_sha256": "6f6ac59a915bd773e1ff64b1f02dbd294c14d72224ecba9d8f4f83b8a59d346c",
+      "output_sha256": "68a6a00d167749547c1a8adf080caf6934cbc7308369820bf5e1103fa410073b",
+      "raw_case_pointer": "/cases/5",
+      "entity_revision_refs": [
+        {
+          "id": "jr-01002d1f-b806-454a-a469-ca93dcf06c7c",
+          "revision_id": "er-a4ca6104-dfd4-498a-8f07-23b0e87f1ec5",
+          "revision_hash": "ed6e9b0dcff9bc4b69637a61237bdc0668475fde5deea8ff5afaac47e695f513",
+          "review": {
+            "id": "rv-961c0d03-efd0-4dd0-a85e-65d701876723",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "ed6e9b0dcff9bc4b69637a61237bdc0668475fde5deea8ff5afaac47e695f513",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:43.048985+00:00"
+          }
+        },
+        {
+          "id": "kp-e9b79c1e-85ab-47e7-952c-d19ae7a123c4",
+          "revision_id": "er-c364e428-6347-44d4-8c0c-6b6c9576421f",
+          "revision_hash": "725f3efcb1a5f00ba7d6242c81911b920bb578a91ee39fa518f669c9590f3e52",
+          "review": {
+            "id": "rv-c7ecdaf8-4eca-42e6-be32-dacc4321f24a",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "725f3efcb1a5f00ba7d6242c81911b920bb578a91ee39fa518f669c9590f3e52",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:43.043127+00:00"
+          }
+        },
+        {
+          "id": "rq-7e19eede-1527-4964-931a-328d6e123065",
+          "revision_id": "er-65c8945d-d24d-4dc4-8fb9-914b27353346",
+          "revision_hash": "359ac8fada1951d580aaf6574fa6388a1712b1d74ba53c1cba842dff5b55a5b9",
+          "review": {
+            "id": "rv-1385d1ae-99a8-431d-856b-fc4e06bcb94d",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "359ac8fada1951d580aaf6574fa6388a1712b1d74ba53c1cba842dff5b55a5b9",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:43.036448+00:00"
+          }
+        }
+      ],
+      "relation_revision_refs": [
+        {
+          "id": "kr-6d75e693-48ee-4727-9653-8a15fcbaaed5",
+          "revision_id": "rr-9b8f97e2-46ac-4930-9bf2-717e42a94b75",
+          "revision_hash": "65be98a9320a95ac7c3583c65ce4d6ccf526ddacf44a41434c981f4826fd98a6",
+          "review": {
+            "id": "rv-bf1d2317-8ade-4cb0-9681-854c1b80ca43",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "65be98a9320a95ac7c3583c65ce4d6ccf526ddacf44a41434c981f4826fd98a6",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:43.088960+00:00"
+          }
+        },
+        {
+          "id": "kr-9a36ff72-3a5c-4466-a6cd-4a6f751c1c96",
+          "revision_id": "rr-a8c4d812-6b5a-4d94-bdbc-b092b937077a",
+          "revision_hash": "cadfc0153d3dad4c399f783b49997f2630b50da9e31f2f44a105ab97f52b5649",
+          "review": {
+            "id": "rv-1e8f9920-fc88-445f-8860-89dc5ec1836e",
+            "decision": "accept",
+            "reviewer_label": "公开测试模拟审核员",
+            "actor_kind": "test_simulation",
+            "expected_hash": "cadfc0153d3dad4c399f783b49997f2630b50da9e31f2f44a105ab97f52b5649",
+            "reason": "工程夹具模拟，非真实用户语义标签",
+            "created_at": "2026-12-02T05:14:43.126304+00:00"
+          }
+        }
+      ],
+      "human_review": {
+        "status": "pending_human_review",
+        "reviewer": null,
+        "raw_reply": null,
+        "reviewed_at": null,
+        "decision": null,
+        "dimensions": {},
+        "golden_label": false
+      }
+    }
+  ]
+}

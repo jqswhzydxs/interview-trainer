@@ -1,5 +1,5 @@
 export type View = 'all' | 'resume' | 'review'
-export type Page = View | 'history' | 'data'
+export type Page = View | 'history' | 'data' | 'knowledge' | 'path'
 export interface Progress {
   viewed: boolean
   status: '' | 'weak' | 'mastered'

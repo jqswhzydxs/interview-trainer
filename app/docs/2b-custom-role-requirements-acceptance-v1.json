@@ -1,0 +1,247 @@
+{
+  "format": "2b-custom-role-user-content-acceptance-v1",
+  "version": 1,
+  "decision": "D-022",
+  "date_singapore": "2026-12-02",
+  "recorded_at_utc": "2026-12-02T04:45:31.371329+00:00",
+  "documentation_run_id": "20261202T044423829442Z-daba9d6a",
+  "raw_user_reply": "确认 R01～R11，并授权完整 2B，仅使用隔离环境；给我实施 prompt。",
+  "confirmation_source": "explicit user message in this coordinator conversation; no claim of external authenticated identity",
+  "role": {
+    "title": "AI应用开发",
+    "level": "应届/初级",
+    "scope": "public",
+    "owner_resume_id": null
+  },
+  "requirement_dataset_id": "custom-ai-application-entry-v1",
+  "frozen_inputs": {
+    "app/docs/2b-learning-path-proposal.md": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b",
+    "app/docs/2b-path-scenarios-v2.json": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523",
+    "app/docs/2b-custom-role-requirements-v1.md": "b4e24e4226efaf7d29dd1bb4c5230279a2cc339a6273bbbac978e757bc11c0b7",
+    "app/docs/2b-custom-role-requirements-v1.json": "bcdb5e9b24ed047b0564f1b5f129357b4f95264d2d92163394650cd803fe1bbe"
+  },
+  "requirement_decisions": [
+    {
+      "id": "R01",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R01",
+        "priority": "must",
+        "weight": 2,
+        "title": "Python基础与代码组织",
+        "text": "能用Python的函数、集合、异常和模块组织完成小型业务逻辑，并解释输入、输出和边界行为。",
+        "observable_review_criteria": [
+          "能阅读并修改一个业务函数，说明异常和空输入如何处理。",
+          "能区分业务逻辑与文件、网络、数据库等外部操作。"
+        ]
+      },
+      "content_sha256": "0d549c2339100dc70b216b4b0fa1c2830e6b78667f14f6cbb2aa6f4c02a47170"
+    },
+    {
+      "id": "R02",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R02",
+        "priority": "must",
+        "weight": 2,
+        "title": "HTTP与FastAPI接口",
+        "text": "能说明HTTP请求响应、参数校验和状态码，并使用FastAPI将业务用例组织为清晰的API。",
+        "observable_review_criteria": [
+          "能解释一次请求从参数校验到业务处理再到响应的过程。",
+          "能区分查询、写操作、输入错误和业务冲突，并给出接口示例。"
+        ]
+      },
+      "content_sha256": "4d9afa82219e14d520f23e476fb64093911eb3f4f9e72c05db30cea42fc0c795"
+    },
+    {
+      "id": "R03",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R03",
+        "priority": "must",
+        "weight": 2,
+        "title": "关系数据与事务一致性",
+        "text": "能用SQLite和SQLAlchemy表达关系数据，理解稳定主键、外键、事务，以及失败时保持一致性的办法。",
+        "observable_review_criteria": [
+          "能说明一组相互依赖写入为何需要同一事务。",
+          "能解释约束、迁移前备份和失败回滚分别保护什么。"
+        ]
+      },
+      "content_sha256": "21fc4a957b2dfd10b565b868915844d16911ae30ca0169a9b5bbe470cb218d3b"
+    },
+    {
+      "id": "R04",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R04",
+        "priority": "must",
+        "weight": 2,
+        "title": "模型API接入与结构化输出",
+        "text": "能通过业务端口接入模型API，将模型输出作为待验证输入，使用明确Schema校验并处理超时、格式错误和失败返回。",
+        "observable_review_criteria": [
+          "能画出业务用例、模型适配器和结果验证之间的边界。",
+          "能说明无效输出如何被拒绝或降级，而不是直接作为事实写入。"
+        ]
+      },
+      "content_sha256": "8e6af28172b727391030144e5be1f632065f1efe70b8dc6d22a3ad5e33d56bf4"
+    },
+    {
+      "id": "R05",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R05",
+        "priority": "must",
+        "weight": 2,
+        "title": "Prompt与证据约束",
+        "text": "能区分任务指令、用户输入和来源材料，记录Prompt版本，并说明引用、证据不足和不确定性如何呈现。",
+        "observable_review_criteria": [
+          "能指出一个输出结论对应的输入证据，无法支持时明确缺口。",
+          "能说明Prompt修改应如何保留版本与固定样本进行核对。"
+        ]
+      },
+      "content_sha256": "42583a0bbe9fc195e932c2218d9ee20899af6ce017a71c879d4ff5aecfe8aa16"
+    },
+    {
+      "id": "R06",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R06",
+        "priority": "must",
+        "weight": 2,
+        "title": "可信数据与版本治理",
+        "text": "能解释稳定身份、来源位置、内容摘要、版本快照、幂等导入及人工确认在可信数据流程中的作用。",
+        "observable_review_criteria": [
+          "能说明题目改名或来源更新后如何继续关联历史。",
+          "能区分事实与可重建派生数据，并解释发布及历史回退。"
+        ]
+      },
+      "content_sha256": "08784dcd8b65e994b3fb6fd6a22257755962fa20841d6dfe5f308992c2975562"
+    },
+    {
+      "id": "R07",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R07",
+        "priority": "must",
+        "weight": 2,
+        "title": "测试、复现与恢复验证",
+        "text": "能用Pytest验证正常、边界和失败行为，并保留复现输入、执行结果及必要的备份恢复证据。",
+        "observable_review_criteria": [
+          "能解释一条失败用例的输入、期望与实际结果。",
+          "能区分passed、failed、skipped及未测量，不用测试数量代替业务提升。"
+        ]
+      },
+      "content_sha256": "63bef59219764558cefbd81f0bbd2321af1c0ba21975d2ab13f4bb1a66bf1f6e"
+    },
+    {
+      "id": "R08",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R08",
+        "priority": "must",
+        "weight": 2,
+        "title": "隐私边界与业务解释",
+        "text": "能说明公共与私有数据的作用域、敏感日志边界及删除和历史备份的区别，并清楚解释一次端到端AI业务流程的限制。",
+        "observable_review_criteria": [
+          "能解释私有内容、凭据和原始模型输出为什么不能进入普通日志。",
+          "能说明人工审核、版本和失败处理在哪些环节参与，且不夸大已有能力。"
+        ]
+      },
+      "content_sha256": "fd504210a15a10d868b3034eabfaa03956d01dfbd425f65ab26c3649a5906063"
+    },
+    {
+      "id": "R09",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R09",
+        "priority": "nice",
+        "weight": 1,
+        "title": "可解释的复习与学习路径",
+        "text": "能解释学习事件、版本化复习调度、先修图和薄弱证据如何支持可解释推荐，并区分规则结论与真实学习效果。",
+        "observable_review_criteria": [
+          "能说明多前置、未知证据和失效来源为何影响路径。",
+          "能解释FSRS安排与补强路径的分工，且不把评分规则称为真实掌握概率。"
+        ]
+      },
+      "content_sha256": "ea6cd984303d89b36b5d8329a5d558fa98cad672cb020c6ff4ff04372db137a3"
+    },
+    {
+      "id": "R10",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R10",
+        "priority": "nice",
+        "weight": 1,
+        "title": "轻量检索与引用评测",
+        "text": "能说明关键词检索基线、稳定证据引用及固定样本评价，并在有可验证缺口时再考虑语义召回。",
+        "observable_review_criteria": [
+          "能解释FTS5/BM25基线适合验证什么，以及无答案样本为何必要。",
+          "能说明增加Embedding或重排前如何比较收益及保留回退。"
+        ]
+      },
+      "content_sha256": "9e01ea7d51476e1ea673a9a5c958a4d35d0eb07854562b573d982134f13e462e"
+    },
+    {
+      "id": "R11",
+      "decision": "accept",
+      "approved_content": {
+        "id": "R11",
+        "priority": "nice",
+        "weight": 1,
+        "title": "模型运行记录与版本化比较",
+        "text": "能说明任务配置、运行标识、Token、耗时、失败类型及固定样本如何支持模型或Prompt版本比较。",
+        "observable_review_criteria": [
+          "能区分真实API用量、估算和Mock，说明比较需要同一口径。",
+          "能说明运行记录如何保留复现信息，同时避免保存敏感正文。"
+        ]
+      },
+      "content_sha256": "495b1ebb8921aaa9ec3636da24bc57def92ecbc9150555ad362d438617317471"
+    }
+  ],
+  "requirements_content_confirmed": true,
+  "requirement_source_use": {
+    "source_nature": "self_authored",
+    "custom_snapshot_learning_use_confirmed": true,
+    "recruitment_status_asserted": false,
+    "external_employer": null,
+    "external_JD_URL": null
+  },
+  "approval_boundaries": {
+    "candidate_knowledge_terms_are_not_approved_graph_facts": true,
+    "knowledge_entity_revisions_approved": [],
+    "covers_or_prerequisites_approved": [],
+    "path_explanation_labels": [],
+    "design_scenarios_human_accepted": false,
+    "production_database_writes_authorized": false
+  },
+  "implementation_authorization": {
+    "stage": "complete 2B",
+    "checkpoints": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6"
+    ],
+    "only_isolated_environment": true,
+    "application_and_related_tests_migrations_docs_authorized": true,
+    "isolated_backup_restore_rollback_and_browser_checks_authorized": true,
+    "formal_database": false,
+    "dependency_install": false,
+    "git_stage_or_commit": false,
+    "later_stages": false
+  },
+  "human_review": {
+    "timing": "during implementation, before final acceptance",
+    "initial_chains": 6,
+    "source_backed": true,
+    "independent_engineering_may_continue_while_pending": true,
+    "actual_path_labels_pending": true
+  },
+  "coordinator_execution": {
+    "implementation_started_by_coordinator": false,
+    "application_tests_executed": false,
+    "database_connections": false
+  }
+}

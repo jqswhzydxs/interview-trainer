@@ -1,0 +1,1040 @@
+{
+  "format": "2a-coordinator-reacceptance",
+  "version": 1,
+  "decision": "D-017",
+  "date_singapore": "2026-12-01",
+  "status": "accepted",
+  "closed_acc": [
+    "ACC-2A-001",
+    "ACC-2A-002",
+    "ACC-2A-003",
+    "ACC-2A-004",
+    "ACC-2A-005",
+    "ACC-2A-006"
+  ],
+  "run_id": "20261201T141159188087Z-coord-reaccept-5b734d",
+  "original_decision_retained": "D-016: acceptance withheld at first review",
+  "submitted_fix_run": "20261201T0844583558390Z-acc2a-fix",
+  "code_sha256": "73da014ccc8512e697f98b7ada9d3564792339768d9dfcf28d58e34c5e0491f5",
+  "C4_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+  "backend": {
+    "passed": 662,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "skip_details": [
+      {
+        "name": "tests.test_ai_import.test_algorithm_table_acceptance_sample_and_shared_identity",
+        "reason": "The legacy 174-row algorithm source is not part of the fictional public examples."
+      },
+      {
+        "name": "tests.test_catalog.test_snapshot_ids_counts_sources_topics_and_gaps",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_project_evidence_and_shared_identity",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_combined_filters_and_explicit_order",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_publish_is_deterministic_and_idempotent",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_sync.test_full_registered_notes_copy_and_complete_spring_answer",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      }
+    ],
+    "failed_names": [],
+    "error_names": []
+  },
+  "frontend": {
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_counterexamples": {
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "skip_details": [],
+    "failed_names": [],
+    "error_names": []
+  },
+  "chrome_normal": {
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0,
+    "page_errors": []
+  },
+  "chrome_fixes": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "page_errors": []
+  },
+  "types_and_build_exit_code": 0,
+  "reference_200": {
+    "path": "rounds/backend-all/tmp/test_online_and_offline_same_20/reference-200.json",
+    "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+    "unchanged": true,
+    "sample_size": 200,
+    "cutoff": "2026-12-31T15:59:59Z",
+    "different_uids": 0
+  },
+  "learning_old_tables": 43,
+  "integration": {
+    "status": "passed",
+    "schema_before": "0008",
+    "schema_after": "0010",
+    "checks": [
+      "0008-to-0010 preserves every old table row/hash",
+      "empty additive tables downgrade and re-upgrade",
+      "JSON v3 command/config/event closure preserved; no source activation",
+      "explicit C3 reconstruction preserves exact per-question state",
+      "ZIP v2 restores new directory; pending survives restarts; explicit confirmation rebuilds",
+      "new facts schema downgrade refused; compatible fixed rollback retains all events"
+    ]
+  },
+  "old_0010_zip_compatibility": {
+    "status": "passed",
+    "archives": 2,
+    "cases": [
+      {
+        "label": "inactive",
+        "original": "D:\\桌面\\interview-trainer\\app\\artifacts\\2a-implementation\\20261130T075531140058Z-70767964\\rounds\\backend-final\\tmp\\test_inactive_endpoint_history0\\history.zip",
+        "original_sha256": "f255ca2a75c8d9a33fa37ef24025be4d912174a534bc0c13fdf447884034e40a",
+        "copy_sha256": "f255ca2a75c8d9a33fa37ef24025be4d912174a534bc0c13fdf447884034e40a",
+        "knowledge_table_count": 9,
+        "knowledge_facts_unchanged": true,
+        "confirm": {
+          "schema_version": 1,
+          "restore_id": "773b351b-ec9b-454d-ad20-7f8c2ab08b87",
+          "archive_sha256": "f255ca2a75c8d9a33fa37ef24025be4d912174a534bc0c13fdf447884034e40a",
+          "status": "confirmed",
+          "source_policy": {
+            "profile_id": "legacy-fixed-v1",
+            "profile_hash": "863c820df7e37a73fec0d12c68ce1e63acf3b2f8dc86874414562e87ad81f070",
+            "policy_revision": 0
+          },
+          "confirmed_request_key": "compat-inactive",
+          "replayed": false
+        },
+        "rollback": {
+          "ok": true,
+          "release_id": "kl-d6d7190b-6198-495a-b28f-1b14f223eeab",
+          "head_revision": 3,
+          "mode": "rollback",
+          "graph": {
+            "scope": "public",
+            "active_release_id": "kl-d6d7190b-6198-495a-b28f-1b14f223eeab",
+            "head_revision": 3,
+            "public_base_release_id": null,
+            "historical": false,
+            "entities": [
+              {
+                "id": "kp-8f2b5a35-f725-4b5e-91ce-f3ae42e09aa8",
+                "scope": "public",
+                "revision": {
+                  "id": "er-7f3f3ded-dc5f-4463-8d84-188bf6d0a1ed",
+                  "ordinal": 1,
+                  "hash": "318fb7cf32b44b57eae7a5dab2dfbf389858fc3ad7e6f0473c553a23b6ec954d",
+                  "payload": {
+                    "name": "公开合成后续",
+                    "domain": "public-test",
+                    "aliases": [],
+                    "active": true,
+                    "merge_to": null,
+                    "sources": [
+                      {
+                        "kind": "manual",
+                        "scope": "public",
+                        "normalization_version": "resume-question-content-v1",
+                        "reference": "public-test-fixture-v1",
+                        "text": "公开合成知识依据",
+                        "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                      }
+                    ],
+                    "prepared_by_kind": "test",
+                    "names_version": "knowledge-names-v1",
+                    "unicode_version": "16.0.0"
+                  }
+                },
+                "review": {
+                  "id": "rv-27ad30fb-697b-4e64-962f-69263a4e5386",
+                  "decision": "accept",
+                  "reviewer_label": "公开测试模拟审核员",
+                  "actor_kind": "test_simulation",
+                  "expected_hash": "318fb7cf32b44b57eae7a5dab2dfbf389858fc3ad7e6f0473c553a23b6ec954d",
+                  "reason": "工程夹具模拟，非真实用户语义标签",
+                  "created_at": "2026-12-01T00:12:00.673055+00:00"
+                },
+                "kind": "knowledge",
+                "external_id": null,
+                "usable": true,
+                "reasons": [],
+                "canonical_id": "kp-8f2b5a35-f725-4b5e-91ce-f3ae42e09aa8"
+              },
+              {
+                "id": "kp-cb83e3d6-edff-4dd2-9c68-e50a08472ae5",
+                "scope": "public",
+                "revision": {
+                  "id": "er-0669d3c5-70b1-4712-915c-2fd7d8a37e40",
+                  "ordinal": 1,
+                  "hash": "f28976591e9fffcd607f704eb6cb76967986676291898ed9aaacde91ac0c54b2",
+                  "payload": {
+                    "name": "公开合成先修",
+                    "domain": "public-test",
+                    "aliases": [],
+                    "active": true,
+                    "merge_to": null,
+                    "sources": [
+                      {
+                        "kind": "manual",
+                        "scope": "public",
+                        "normalization_version": "resume-question-content-v1",
+                        "reference": "public-test-fixture-v1",
+                        "text": "公开合成知识依据",
+                        "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                      }
+                    ],
+                    "prepared_by_kind": "test",
+                    "names_version": "knowledge-names-v1",
+                    "unicode_version": "16.0.0"
+                  }
+                },
+                "review": {
+                  "id": "rv-3e262ca0-89bb-4860-bb1b-2d86a923cc6f",
+                  "decision": "accept",
+                  "reviewer_label": "公开测试模拟审核员",
+                  "actor_kind": "test_simulation",
+                  "expected_hash": "f28976591e9fffcd607f704eb6cb76967986676291898ed9aaacde91ac0c54b2",
+                  "reason": "工程夹具模拟，非真实用户语义标签",
+                  "created_at": "2026-12-01T00:12:00.666301+00:00"
+                },
+                "kind": "knowledge",
+                "external_id": null,
+                "usable": true,
+                "reasons": [],
+                "canonical_id": "kp-cb83e3d6-edff-4dd2-9c68-e50a08472ae5"
+              }
+            ],
+            "relations": [
+              {
+                "id": "kr-78225e71-b896-4582-a159-3de93cad8bbd",
+                "scope": "public",
+                "revision": {
+                  "id": "rr-e6e60484-89e3-46e9-8df4-69959000162f",
+                  "ordinal": 1,
+                  "hash": "c5d9a3e6ad1fea1990f3a6a26de32a8669eba3b4b40601e8f770469925d3bfa5",
+                  "payload": {
+                    "action": "assert",
+                    "sources": [
+                      {
+                        "kind": "manual",
+                        "scope": "public",
+                        "normalization_version": "resume-question-content-v1",
+                        "reference": "public-test-fixture-v1",
+                        "text": "公开合成知识依据",
+                        "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                      }
+                    ],
+                    "reason": "合成结构验证",
+                    "endpoint_revisions": {
+                      "from": "er-0669d3c5-70b1-4712-915c-2fd7d8a37e40",
+                      "to": "er-7f3f3ded-dc5f-4463-8d84-188bf6d0a1ed"
+                    },
+                    "prepared_by_kind": "test"
+                  }
+                },
+                "review": {
+                  "id": "rv-9e8797e5-0ac3-4c25-8bc1-174d0a76364a",
+                  "decision": "accept",
+                  "reviewer_label": "公开测试模拟审核员",
+                  "actor_kind": "test_simulation",
+                  "expected_hash": "c5d9a3e6ad1fea1990f3a6a26de32a8669eba3b4b40601e8f770469925d3bfa5",
+                  "reason": "工程夹具模拟，非真实用户语义标签",
+                  "created_at": "2026-12-01T00:12:00.696947+00:00"
+                },
+                "type": "prerequisite",
+                "from_id": "kp-cb83e3d6-edff-4dd2-9c68-e50a08472ae5",
+                "to_id": "kp-8f2b5a35-f725-4b5e-91ce-f3ae42e09aa8",
+                "bound_endpoints": {
+                  "from": {
+                    "id": "kp-cb83e3d6-edff-4dd2-9c68-e50a08472ae5",
+                    "scope": "public",
+                    "revision": {
+                      "id": "er-0669d3c5-70b1-4712-915c-2fd7d8a37e40",
+                      "ordinal": 1,
+                      "hash": "f28976591e9fffcd607f704eb6cb76967986676291898ed9aaacde91ac0c54b2",
+                      "payload": {
+                        "name": "公开合成先修",
+                        "domain": "public-test",
+                        "aliases": [],
+                        "active": true,
+                        "merge_to": null,
+                        "sources": [
+                          {
+                            "kind": "manual",
+                            "scope": "public",
+                            "normalization_version": "resume-question-content-v1",
+                            "reference": "public-test-fixture-v1",
+                            "text": "公开合成知识依据",
+                            "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                          }
+                        ],
+                        "prepared_by_kind": "test",
+                        "names_version": "knowledge-names-v1",
+                        "unicode_version": "16.0.0"
+                      }
+                    },
+                    "review": {
+                      "id": "rv-3e262ca0-89bb-4860-bb1b-2d86a923cc6f",
+                      "decision": "accept",
+                      "reviewer_label": "公开测试模拟审核员",
+                      "actor_kind": "test_simulation",
+                      "expected_hash": "f28976591e9fffcd607f704eb6cb76967986676291898ed9aaacde91ac0c54b2",
+                      "reason": "工程夹具模拟，非真实用户语义标签",
+                      "created_at": "2026-12-01T00:12:00.666301+00:00"
+                    },
+                    "kind": "knowledge",
+                    "external_id": null,
+                    "release_ids": [
+                      "kl-d6d7190b-6198-495a-b28f-1b14f223eeab",
+                      "kl-df847ab8-d723-4e21-9b6b-1b96f0e74799"
+                    ]
+                  },
+                  "to": {
+                    "id": "kp-8f2b5a35-f725-4b5e-91ce-f3ae42e09aa8",
+                    "scope": "public",
+                    "revision": {
+                      "id": "er-7f3f3ded-dc5f-4463-8d84-188bf6d0a1ed",
+                      "ordinal": 1,
+                      "hash": "318fb7cf32b44b57eae7a5dab2dfbf389858fc3ad7e6f0473c553a23b6ec954d",
+                      "payload": {
+                        "name": "公开合成后续",
+                        "domain": "public-test",
+                        "aliases": [],
+                        "active": true,
+                        "merge_to": null,
+                        "sources": [
+                          {
+                            "kind": "manual",
+                            "scope": "public",
+                            "normalization_version": "resume-question-content-v1",
+                            "reference": "public-test-fixture-v1",
+                            "text": "公开合成知识依据",
+                            "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                          }
+                        ],
+                        "prepared_by_kind": "test",
+                        "names_version": "knowledge-names-v1",
+                        "unicode_version": "16.0.0"
+                      }
+                    },
+                    "review": {
+                      "id": "rv-27ad30fb-697b-4e64-962f-69263a4e5386",
+                      "decision": "accept",
+                      "reviewer_label": "公开测试模拟审核员",
+                      "actor_kind": "test_simulation",
+                      "expected_hash": "318fb7cf32b44b57eae7a5dab2dfbf389858fc3ad7e6f0473c553a23b6ec954d",
+                      "reason": "工程夹具模拟，非真实用户语义标签",
+                      "created_at": "2026-12-01T00:12:00.673055+00:00"
+                    },
+                    "kind": "knowledge",
+                    "external_id": null,
+                    "release_ids": [
+                      "kl-d6d7190b-6198-495a-b28f-1b14f223eeab"
+                    ]
+                  }
+                },
+                "public_base_release_id": null,
+                "usable": true,
+                "reasons": [],
+                "canonical_from": "kp-cb83e3d6-edff-4dd2-9c68-e50a08472ae5",
+                "canonical_to": "kp-8f2b5a35-f725-4b5e-91ce-f3ae42e09aa8"
+              }
+            ],
+            "unavailable": []
+          }
+        },
+        "roundtrip_sha256": "b437a54e891a99908c5369d010fcf579befc1b2ce368a8cc00ca89a9c5168951"
+      },
+      {
+        "label": "private-deleted",
+        "original": "D:\\桌面\\interview-trainer\\app\\artifacts\\2a-implementation\\20261130T075531140058Z-70767964\\rounds\\backend-final\\tmp\\test_deleted_private_question_0\\history.zip",
+        "original_sha256": "38c1f60b8044f7d2dd5512aa0e35398b5e156bc4d4652b02501d726867422f78",
+        "copy_sha256": "38c1f60b8044f7d2dd5512aa0e35398b5e156bc4d4652b02501d726867422f78",
+        "knowledge_table_count": 9,
+        "knowledge_facts_unchanged": true,
+        "confirm": {
+          "schema_version": 1,
+          "restore_id": "6c5ef3b2-f7ec-4a76-9276-e8402a6aab2c",
+          "archive_sha256": "38c1f60b8044f7d2dd5512aa0e35398b5e156bc4d4652b02501d726867422f78",
+          "status": "confirmed",
+          "source_policy": {
+            "profile_id": "legacy-fixed-v1",
+            "profile_hash": "863c820df7e37a73fec0d12c68ce1e63acf3b2f8dc86874414562e87ad81f070",
+            "policy_revision": 0
+          },
+          "confirmed_request_key": "compat-private-deleted",
+          "replayed": false
+        },
+        "rollback": {
+          "ok": true,
+          "release_id": "kl-a6ce3ba1-afa0-4d91-bb5b-a304b50e30da",
+          "head_revision": 2,
+          "mode": "rollback",
+          "graph": {
+            "scope": "public",
+            "active_release_id": "kl-a6ce3ba1-afa0-4d91-bb5b-a304b50e30da",
+            "head_revision": 2,
+            "public_base_release_id": null,
+            "historical": false,
+            "entities": [
+              {
+                "id": "kp-567b1f06-7016-41f8-b717-65e2dd4204c1",
+                "scope": "public",
+                "revision": {
+                  "id": "er-f4d04893-162b-41d7-a591-f0fb57f672d1",
+                  "ordinal": 1,
+                  "hash": "d9c5dee2a17dd6aa8cbd1f6a536158be5a99562b26b0648b521ba965f95fd91c",
+                  "payload": {
+                    "name": "公开合成知识",
+                    "domain": "public-test",
+                    "aliases": [],
+                    "active": true,
+                    "merge_to": null,
+                    "sources": [
+                      {
+                        "kind": "manual",
+                        "scope": "public",
+                        "normalization_version": "resume-question-content-v1",
+                        "reference": "public-test-fixture-v1",
+                        "text": "公开合成知识依据",
+                        "snapshot_hash": "cd3b58be4a2c29cb166ae75f5c0337da997162a355d3960ca2d5714f1481d169"
+                      }
+                    ],
+                    "prepared_by_kind": "test",
+                    "names_version": "knowledge-names-v1",
+                    "unicode_version": "16.0.0"
+                  }
+                },
+                "review": {
+                  "id": "rv-0e146a5e-b22f-4954-bbd6-fd34a81ddc1f",
+                  "decision": "accept",
+                  "reviewer_label": "公开测试模拟审核员",
+                  "actor_kind": "test_simulation",
+                  "expected_hash": "d9c5dee2a17dd6aa8cbd1f6a536158be5a99562b26b0648b521ba965f95fd91c",
+                  "reason": "工程夹具模拟，非真实用户语义标签",
+                  "created_at": "2026-12-01T00:12:01.558518+00:00"
+                },
+                "kind": "knowledge",
+                "external_id": null,
+                "usable": true,
+                "reasons": [],
+                "canonical_id": "kp-567b1f06-7016-41f8-b717-65e2dd4204c1"
+              }
+            ],
+            "relations": [],
+            "unavailable": []
+          }
+        },
+        "roundtrip_sha256": "eb96e24c564897e12c33ba18c9673cc99dd8ca226680504581a555802a431000"
+      }
+    ]
+  },
+  "submission_integrity": {
+    "run_id": "20261201T141159188087Z-coord-reaccept-5b734d",
+    "status": "matched",
+    "failures": [],
+    "submitted_manifest_files": 10383,
+    "independent_checksum_files": 10384,
+    "manifest_sha256": "95fd268e775ecbd87aebb4d1e300f7f676cb0ffc141378acf9d5c5764835c204",
+    "checksums_sha256": "632cb4e75bd9497c1bcc41ba56f9661b10a0a8bd8f7377d7447dece79041c894",
+    "old_archive_files_checked": 34523,
+    "source_final_files_checked": 746,
+    "code_files_checked": 673,
+    "code_sha256": "73da014ccc8512e697f98b7ada9d3564792339768d9dfcf28d58e34c5e0491f5",
+    "protected_preexisting_sources": 732,
+    "frozen_input_files_checked": [
+      "AGENTS.md",
+      "app/backend/migrations/env.py",
+      "app/backend/migrations/versions/0001_initial_modular_study_schema.py",
+      "app/backend/migrations/versions/0002_note_sync_identities_snapshots_staging_.py",
+      "app/backend/migrations/versions/0003_ai_document_import.py",
+      "app/backend/migrations/versions/0004_sync_async_preview_revisions.py",
+      "app/backend/migrations/versions/0005_resume_notebooks.py",
+      "app/backend/migrations/versions/0006_resume_question_imports.py",
+      "app/backend/migrations/versions/0007_managed_images.py",
+      "app/backend/migrations/versions/0008_learning_events.py",
+      "app/backend/migrations/versions/0009_review_policy_states.py",
+      "app/backend/migrations/versions/0010_knowledge_relations.py",
+      "app/backend/requirements.txt",
+      "app/docs/2a-human-review-results-v1.json",
+      "app/docs/2a-knowledge-proposal.md",
+      "app/docs/2a-lifecycle-scenarios-v1.json",
+      "app/docs/2a-review-samples.json",
+      "app/frontend/package-lock.json",
+      "app/frontend/package.json",
+      "app/backend/migrations/script.py.mako"
+    ],
+    "changed_files": [
+      "PLANS.md",
+      "app/backend/knowledge/provenance.py",
+      "app/backend/knowledge/service.py",
+      "app/docs/2a-work-log.md",
+      "app/docs/architecture.md",
+      "app/docs/behavior.md",
+      "app/frontend/src/knowledge/types.ts",
+      "app/frontend/src/pages/KnowledgePage.vue",
+      "app/frontend/src/pages/knowledge.test.ts"
+    ],
+    "added_files": [
+      "app/docs/2a-acc-fixes-evidence.json",
+      "app/docs/2a-acc-fixes.md",
+      "app/frontend/src/components/knowledge/BoundEndpoints.vue",
+      "app/tests/knowledge-fixes-browser.cjs",
+      "app/tests/test_2a_acceptance_fixes.py"
+    ],
+    "deleted_files": [],
+    "append_only_document_prefixes": {
+      "PLANS.md": true,
+      "app/docs/architecture.md": true,
+      "app/docs/behavior.md": true,
+      "app/docs/2a-work-log.md": true
+    },
+    "environment_keys": {
+      "before_keys": [
+        "python",
+        "platform",
+        "packages",
+        "run_id",
+        "source_files",
+        "old_files",
+        "model",
+        "prompt",
+        "performance_experiment",
+        "C4"
+      ],
+      "final_keys": [
+        "python",
+        "platform",
+        "sqlite",
+        "packages",
+        "node",
+        "chrome",
+        "algorithm",
+        "names",
+        "normalization",
+        "C4",
+        "model",
+        "prompt",
+        "external_model_calls",
+        "performance_experiment"
+      ]
+    },
+    "original_counterexample_bytes_preserved": true,
+    "original_browser_seed_bytes_preserved": true,
+    "unique_files_hashed": 45656,
+    "seconds": 288.11433470004704
+  },
+  "static_review": {
+    "role": "independent coordinator reacceptance",
+    "scope": "D-016 ACC-2A-001 through ACC-2A-006; no implementation changes",
+    "findings": [],
+    "checks": [
+      {
+        "id": "ACC-2A-001",
+        "files": [
+          "app/backend/knowledge/provenance.py"
+        ],
+        "functions": [
+          "_catalog",
+          "observe"
+        ],
+        "conclusion": "Capture and current-eligibility reads are limited to the active question version. Historical snapshots remain immutable and precise relocation/rollback is recomputed against authority.",
+        "runtime_evidence": [
+          "original-counterexamples",
+          "backend-all:tests/test_2a_acceptance_fixes.py"
+        ]
+      },
+      {
+        "id": "ACC-2A-002",
+        "files": [
+          "app/backend/knowledge/provenance.py"
+        ],
+        "functions": [
+          "capture",
+          "_catalog_authentic",
+          "_known_snapshot",
+          "validate_source"
+        ],
+        "conclusion": "A recomputed client self-hash no longer grants authority to catalog metadata. Fresh private expanded sources must equal a server capture; exact preexisting historical snapshots remain distinguishable from current eligibility.",
+        "runtime_evidence": [
+          "original-counterexamples",
+          "backend-all:12 expanded catalog authority field cases"
+        ]
+      },
+      {
+        "id": "ACC-2A-003",
+        "files": [
+          "app/backend/knowledge/service.py"
+        ],
+        "functions": [
+          "_relation_identity",
+          "review",
+          "revise_relation",
+          "_project",
+          "validate_snapshot"
+        ],
+        "conclusion": "The single immutable original create_relation receipt binds scope, normalized type/direction, identity, and the first revision. Export, restore and confirm validate the closure without rewriting 0010 hashes. Unsupported missing/contradictory receipts reject explicitly.",
+        "runtime_evidence": [
+          "original-counterexamples:export/restore/confirm",
+          "backend-all:direction mutation and missing-anchor cases",
+          "old-0010:two sealed historical archives"
+        ]
+      },
+      {
+        "id": "ACC-2A-004",
+        "files": [
+          "app/backend/knowledge/service.py"
+        ],
+        "functions": [
+          "_command"
+        ],
+        "conclusion": "The confirmed restore key is reserved before knowledge receipt handling, preserving restore-confirm retries and existing cross-scope and learning key conflict rules.",
+        "runtime_evidence": [
+          "original-counterexamples",
+          "backend-all:test_restore_confirm_key_remains_idempotent_after_knowledge_command"
+        ]
+      },
+      {
+        "id": "ACC-2A-005",
+        "files": [
+          "app/backend/knowledge/service.py",
+          "app/frontend/src/knowledge/types.ts",
+          "app/frontend/src/pages/KnowledgePage.vue",
+          "app/frontend/src/components/knowledge/BoundEndpoints.vue"
+        ],
+        "functions": [
+          "_dto",
+          "_members",
+          "relationTitle",
+          "BoundEndpoints"
+        ],
+        "conclusion": "DTOs and visible labels refer to exact bound revisions. Published/private history carries the pinned public base; unavailable endpoint details fall back to IDs, never unreviewed current names.",
+        "runtime_evidence": [
+          "frontend-all",
+          "chrome-fixes:private V1, review V2, historical V1 after public stop"
+        ],
+        "visual_inspection": [
+          "rounds/chrome-fixes/proof/01-private-bound-v1.png",
+          "rounds/chrome-fixes/proof/03-withdrawal-diff.png"
+        ]
+      },
+      {
+        "id": "ACC-2A-006",
+        "files": [
+          "app/backend/knowledge/service.py",
+          "app/frontend/src/pages/KnowledgePage.vue"
+        ],
+        "functions": [
+          "_changes",
+          "_affected_relations",
+          "preview",
+          "confirm"
+        ],
+        "conclusion": "Final diffs identify objects and exact old/new revisions, sources and bound endpoints for add/revise/stop/merge/withdraw/remove and rollback. Direct and canonical-chain impacts are included and the complete preview is recomputed in the write transaction.",
+        "runtime_evidence": [
+          "backend-all:test_final_diff_content_and_cas",
+          "backend-all:test_final_impacts_include_indirect_canonical_endpoints",
+          "chrome-fixes:withdraw/revise/stop/rollback-remove"
+        ]
+      }
+    ],
+    "boundaries": {
+      "new_schema_or_protocol": false,
+      "implementation_edits_by_coordinator": false,
+      "human_labels_generated_by_tests": false,
+      "semantic_accuracy_or_learning_benefit_measured": false,
+      "deployment_or_stage_2B_authorized": false
+    }
+  },
+  "environment": {
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "packages": {
+      "alembic": "1.20.1",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "click": "8.5.1",
+      "colorama": "0.4.6",
+      "fastapi": "0.165.0",
+      "fsrs": "6.3.3",
+      "greenlet": "3.5.6",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "Mako": "1.4.3",
+      "markdown-it-py": "4.3.0",
+      "MarkupSafe": "3.0.4",
+      "mdurl": "0.1.2",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "pip": "26.2.1",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "Pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "python-dotenv": "1.2.4",
+      "ruff": "0.17.6",
+      "SQLAlchemy": "2.0.58",
+      "starlette": "1.10.0",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uvicorn": "0.54.0"
+    },
+    "packages_unchanged": true,
+    "git_head": "1b3b4000af7561a31f10ca29e3be4da13f5d667c",
+    "git_dirty": true
+  },
+  "commands": {
+    "backend-all": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/backend-all",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "--basetemp=artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/backend-all/tmp",
+        "--junitxml=artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/backend-all/junit.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:12:02.890040+00:00",
+      "seconds": 268.91736369999126,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/backend-all/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/backend-all/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "chrome-fixes": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/chrome-fixes",
+      "command": [
+        "node",
+        "tests/knowledge-fixes-browser.cjs",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-fixes/proof",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/seed_ui_counterexamples.py"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:17:02.757219+00:00",
+      "seconds": 16.365894299990032,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-fixes/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-fixes/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "chrome-normal": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/chrome-normal",
+      "command": [
+        "node",
+        "tests/knowledge-browser.cjs",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-normal/proof"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:17:01.686829+00:00",
+      "seconds": 31.245586699980777,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-normal/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/chrome-normal/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "frontend-all": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/frontend-all",
+      "command": [
+        "C:\\Windows\\System32\\cmd.exe",
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "frontend",
+        "test"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:12:12.908828+00:00",
+      "seconds": 14.242713699990418,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/frontend-all/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/frontend-all/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "frontend-build": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/frontend-build",
+      "command": [
+        "C:\\Windows\\System32\\cmd.exe",
+        "/d",
+        "/c",
+        "npm",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:14:58.010117+00:00",
+      "seconds": 16.95345269999234,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/frontend-build/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/frontend-build/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "integration": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/integration",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/verify_review_integration.py",
+        "--target-revision",
+        "0010",
+        "--output-dir",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/integration/drill"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:17:03.915090+00:00",
+      "seconds": 5.603943199967034,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/integration/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/integration/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "learning": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/learning",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/verify_learning_events.py",
+        "--work-dir",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/learning/work",
+        "--output",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/learning/report.json"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:17:05.182850+00:00",
+      "seconds": 5.937419600028079,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/learning/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/learning/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "old-0010": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/old-0010",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/verify_old_0010.py",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/old-0010/proof"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:17:06.399599+00:00",
+      "seconds": 3.931019900017418,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/old-0010/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/old-0010/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    },
+    "original-counterexamples": {
+      "run_id": "20261201T141159188087Z-coord-reaccept-5b734d/original-counterexamples",
+      "command": [
+        "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/test_counterexamples.py",
+        "-q",
+        "--basetemp=artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/original-counterexamples/tmp",
+        "--junitxml=artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/original-counterexamples/junit.xml"
+      ],
+      "cwd": "D:\\桌面\\interview-trainer\\app",
+      "started_at": "2026-12-01T14:14:56.779955+00:00",
+      "seconds": 7.838378100015689,
+      "exit_code": 0,
+      "environment": {
+        "DATABASE_URL": "sqlite:///D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/original-counterexamples/process.db",
+        "IMAGE_ROOT": "D:/桌面/interview-trainer/app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d/rounds/original-counterexamples/images",
+        "NOTES_ROOT": "D:/桌面/interview-trainer/examples/notes",
+        "NOTES_SYNC_CONFIG": "D:/桌面/interview-trainer/app/importer/notes.json",
+        "BANK_SNAPSHOT": "D:/桌面/interview-trainer/examples/bank.json",
+        "RUN_PRIVATE_BASELINE_TESTS": "0"
+      },
+      "external_model_calls_disabled": true,
+      "model": null,
+      "prompt": null,
+      "random": "none; identity IDs archived",
+      "performance_experiment": false,
+      "C4": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0"
+    }
+  },
+  "human_semantic_scope": {
+    "existing_actual_user_declarations": 3,
+    "source": "app/docs/2a-human-review-results-v1.json",
+    "unmodified": true,
+    "tests_are_simulation": true,
+    "labels_not_auto_published": true,
+    "original_15_candidates_not_batch_accepted": true,
+    "overall_accuracy_measured": false
+  },
+  "stages": {
+    "stage1": "D-012 acceptance retained",
+    "stage2A": "accepted: K1 through K6",
+    "stage2B": "design/sample preparation eligible; implementation not authorized",
+    "later_stages": "not opened"
+  },
+  "next_stage_dependencies": [
+    "explicit target role",
+    "reviewable job requirements",
+    "versioned mastery and path rules",
+    "human-audited fixed explanation/path samples",
+    "separate implementation authorization"
+  ],
+  "compatibility_limit": "Missing, duplicate or contradictory immutable relation creation receipts reject explicitly; preserve the original archive and do not synthesize facts or hashes.",
+  "coordinator_changes": {
+    "application": false,
+    "repository_tests": false,
+    "migrations": false,
+    "dependencies": false,
+    "dependency_install": false,
+    "formal_database": false,
+    "git_stage_or_commit": false,
+    "new_isolated_artifacts": true,
+    "frontend_build_outputs": true
+  },
+  "metrics_boundaries": {
+    "real_memory_benefit": "not measured",
+    "workload_benefit": "not measured",
+    "performance_benefit": "not measured",
+    "cost_benefit": "not measured",
+    "relation_accuracy": "not measured"
+  },
+  "collection_attempts": [
+    {
+      "script": "collect_results-attempt1.py",
+      "exit_code": 1,
+      "cause": "Metadata collector incorrectly searched for string 50 instead of counting the actual 50 browser checks; application/test results unchanged"
+    },
+    {
+      "script": "collect_results.py",
+      "exit_code": 0
+    }
+  ],
+  "raw_evidence_root": "app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d",
+  "seal": {
+    "manifest": "manifest.json",
+    "independent_checksums": "checksums.sha256",
+    "external_verification": "app/artifacts/2a-implementation/20261201T141159188087Z-coord-reaccept-5b734d-seal-verification.json",
+    "rule": "manifest excludes only two root seal files; independent checksum list additionally covers the manifest body; external report records actual verification"
+  }
+}

@@ -27,7 +27,7 @@ def module(name):
     return importlib.import_module(qualified)
 
 
-def migrate(path, monkeypatch, revision="head", *, downgrade=False):
+def migrate(path, monkeypatch, revision="0009", *, downgrade=False):
     assert path.is_absolute() and path != ROOT / "data/study.db"
     monkeypatch.setenv("DATABASE_URL", "sqlite:///" + path.as_posix())
     action = command.downgrade if downgrade else command.upgrade
@@ -38,7 +38,9 @@ def migrate(path, monkeypatch, revision="head", *, downgrade=False):
 def db(tmp_path, monkeypatch):
     path = tmp_path / "foundation.db"
     migrate(path, monkeypatch, "0008")
-    migrate(path, monkeypatch)
+    # This foundation suite proves the frozen 1C gate at 0009. The 0010
+    # preservation/refusal contract has separate knowledge migration drills.
+    migrate(path, monkeypatch, "0009")
     engine = make_engine("sqlite:///" + path.as_posix())
     yield engine, path
     engine.dispose()

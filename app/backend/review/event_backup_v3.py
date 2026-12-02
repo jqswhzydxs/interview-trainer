@@ -293,6 +293,10 @@ def export(session):
 
 
 def combined(session, learning):
+    from backend.knowledge.path_security import reject_reserved
+    for section in ('events', 'requests', 'commands'):
+        for row in learning[section]:
+            reject_reserved(session, row.get('request_key'))
     current = export(session)
     for section, identity in (('events', 'event_id'), ('requests', 'request_key'), ('commands', 'request_key'), ('profiles', 'id'), ('mastery_guards', 'event_id')):
         existing = {r[identity]: r for r in current[section]}

@@ -54,11 +54,24 @@ def confirm(session, body):
     exact(body, 'request_key restore_id archive_sha256', '恢复确认')
     if not key(body['request_key']):
         raise ValueError('恢复确认请求键无效')
+    from backend.knowledge.path_security import reject_reserved
+    reject_reserved(session, body['request_key'])
     connection = session.connection()
     if connection.exec_driver_sql('PRAGMA integrity_check').fetchall() != [('ok',)]:
         raise ValueError('恢复数据库完整性校验失败，保持只读')
+    from backend.knowledge.structure import validate_structure
+    head = validate_structure(connection)
     if connection.exec_driver_sql('PRAGMA foreign_key_check').fetchone() is not None:
         raise ValueError('恢复数据库外键校验失败，保持只读')
+    if head in ('0010', '0011'):
+        from backend.knowledge.service import validate_snapshot
+        validate_snapshot(session)
+        if connection.exec_driver_sql('SELECT 1 FROM knowledge_operation_receipts WHERE request_key=? LIMIT 1',
+                                      (body['request_key'],)).fetchone() is not None:
+            raise ValueError('恢复确认键与既有知识操作收据冲突')
+    if head == '0011':
+        from backend.knowledge.goals import validate_snapshot as validate_goals
+        validate_goals(session)
     value = status(session)
     if value is None or value['status'] == 'invalid':
         raise ValueError('恢复上下文缺失或无效，保持只读')

@@ -14,3 +14,5 @@ from backend.resume.models import (  # noqa: F401 - metadata registration
     ResumeQuestionImport,
 )
 from backend.resume.models import ResumeTopic as ResumeAnalysisTopic
+from backend.knowledge import models as knowledge_models  # separate metadata; explicit 0010 DDL
+from backend.knowledge import path_models  # separate metadata; explicit 0011 DDL

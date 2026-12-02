@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "unit": "complete 2A K1-K6",
+  "status": "完整2A已实施，待统筹验收",
+  "date_singapore": "2026-12-01",
+  "run_id": "20261130T075531140058Z-70767964",
+  "artifact_directory": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964",
+  "authority": {
+    "decision": "D-015",
+    "proposal_sha256": "0e0eb24da20ec1e4759944ddb2a7763db918e661fb21a6fb3ed55a37d5ceee3c",
+    "frozen_C4_sha256": "2d73a6e1f5c61109c5b44c6ac43d0bb770682240498fdbfa29b7e626fac8a8e0",
+    "new_coordinator_acceptance_decision": false
+  },
+  "scope": {
+    "formal_database_access": false,
+    "install_or_upgrade": false,
+    "git_stage_or_commit": false,
+    "phase_2b_started": false,
+    "frozen_migrations_0001_to_0009_unchanged": true,
+    "learning_json_v3_scope_changed": false,
+    "online_scheduler_changed": false
+  },
+  "changed_files": [
+    "PLANS.md",
+    "app/backend/images/full_backup.py",
+    "app/backend/knowledge/__init__.py",
+    "app/backend/knowledge/api.py",
+    "app/backend/knowledge/models.py",
+    "app/backend/knowledge/provenance.py",
+    "app/backend/knowledge/rules.py",
+    "app/backend/knowledge/service.py",
+    "app/backend/knowledge/structure.py",
+    "app/backend/knowledge/structure_signatures.json",
+    "app/backend/main.py",
+    "app/backend/migrations/env.py",
+    "app/backend/migrations/versions/0010_knowledge_relations.py",
+    "app/backend/models.py",
+    "app/backend/resume/service.py",
+    "app/backend/review/restore.py",
+    "app/docs/2a-evidence.json",
+    "app/docs/2a-human-review-pending.json",
+    "app/docs/2a-human-review-results-v1.json",
+    "app/docs/2a-work-log.md",
+    "app/docs/architecture.md",
+    "app/docs/behavior.md",
+    "app/frontend/src/App.vue",
+    "app/frontend/src/components/AppNavigation.vue",
+    "app/frontend/src/components/knowledge/KnowledgeSources.vue",
+    "app/frontend/src/knowledge/types.ts",
+    "app/frontend/src/pages/DataManagementPage.vue",
+    "app/frontend/src/pages/KnowledgePage.vue",
+    "app/frontend/src/pages/ResumeQuestionsPage.vue",
+    "app/frontend/src/pages/knowledge.test.ts",
+    "app/frontend/src/pages/resume.test.ts",
+    "app/frontend/src/stores/knowledge.ts",
+    "app/frontend/src/types.ts",
+    "app/scripts/generate_structure_signatures.py",
+    "app/scripts/record_2a.py",
+    "app/scripts/verify_learning_events.py",
+    "app/scripts/verify_review_integration.py",
+    "app/tests/knowledge-browser.cjs",
+    "app/tests/test_1c_acceptance_fixes.py",
+    "app/tests/test_knowledge.py",
+    "app/tests/test_knowledge_backup.py",
+    "app/tests/test_knowledge_boundaries.py",
+    "app/tests/test_knowledge_lifecycle.py",
+    "app/tests/test_knowledge_migrations.py",
+    "app/tests/test_knowledge_source_contract.py",
+    "app/tests/test_review_foundation.py"
+  ],
+  "code": {
+    "sha256": "4a68d4337d1dc1adb885f97f19149d85349534fba370535301a934f3b2f89bec",
+    "definition": "SHA256 canonical sorted UTF8 compact JSON mapping of backend/frontend-src/tests/scripts paths to file SHA256, excluding test fixtures and docs/artifacts",
+    "mapping": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/test-comparison.json",
+    "final_test_before_after_and_current_identical": true
+  },
+  "data": {
+    "input_manifest": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/input-manifest.json",
+    "input_manifest_sha256": "0f2d8b8c5a0125a5b548918ca7bf1d83cf762c40bc9c5d6274f68e8efd7caa61",
+    "original_15_sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+    "lifecycle_16_sha256": "7ef9629acb589e50ad30825c4e0c9c29f8097b5d8cc549d9b08ad3dd7b18e4cf",
+    "test_mapping": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/lifecycle-test-map-v1.json",
+    "nature": "Public fictional samples and separately declared synthetic data; no real private resumes",
+    "actual_id_map": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/fixed-sample-materialization/fixtures/id-map.json",
+    "initial_snapshots": "Each sample initial.db is captured before real candidate creation in the new materialization run; not a fabricated pre-implementation baseline."
+  },
+  "algorithms": {
+    "names": "knowledge-names-v1",
+    "relations": "knowledge-relations-v1",
+    "private_content": "resume-question-content-v1",
+    "schema_head": "0010",
+    "minimum_reader": "interview-study-reader-v4",
+    "model": null,
+    "prompt": null
+  },
+  "tests": {
+    "baseline_backend": {
+      "passed": 505,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    "final_backend": {
+      "passed": 629,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    "baseline_frontend": {
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0
+    },
+    "final_frontend": {
+      "passed": 102,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/ui-all-02/stdout.txt"
+    },
+    "typecheck_and_build": {
+      "exit_code": 0,
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/ui-build-02/command.json"
+    },
+    "reference_200": {
+      "path": "rounds/backend-final/tmp/test_online_and_offline_same_20/reference-200.json",
+      "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+      "sample_size": 200,
+      "cutoff": "2026-12-31T15:59:59Z",
+      "differences": 0,
+      "evidence": "full backend assertion passed; expected/actual memory, due_day and fixed C3 counts retained in referenced raw file"
+    },
+    "core_source_lifecycle_backup": {
+      "passed": 120,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "migration": {
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "related_compatibility": {
+      "passed": 103,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "internal_fix_rereview": {
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "additional_sql_immutability_proof": {
+      "passed": 18,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "chrome": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "report": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/ui-chrome-04/chrome/report.json",
+      "screenshots": 10,
+      "api_dom_comparisons": 8,
+      "note": "Real installed Chrome, synthetic test_simulation confirmations; separate from Pytest/Vitest totals"
+    },
+    "common_old_backend_test_ids": 512,
+    "changed_old_backend_results": {},
+    "added_backend_cases": 124,
+    "removed_backend_cases": 0,
+    "skipped_details": [
+      {
+        "name": "tests.test_ai_import.test_algorithm_table_acceptance_sample_and_shared_identity",
+        "reason": "The legacy 174-row algorithm source is not part of the fictional public examples."
+      },
+      {
+        "name": "tests.test_catalog.test_snapshot_ids_counts_sources_topics_and_gaps",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_project_evidence_and_shared_identity",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_combined_filters_and_explicit_order",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_catalog.test_publish_is_deterministic_and_idempotent",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "tests.test_sync.test_full_registered_notes_copy_and_complete_spring_answer",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      }
+    ],
+    "fixed_sample_materialization": {
+      "passed": 15,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/fixed-sample-materialization/junit.xml",
+      "note": "Additional fixed-data recording run, not added to final backend629 count"
+    }
+  },
+  "migrations": {
+    "tests": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/k5-migrations-green-01",
+    "new_head_drill": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/k5-review-head-drill-02/drill/report.json",
+    "preserved_0009_drill": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/k5-review-0009-drill-02/drill/report.json",
+    "learning_event_drill": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/rounds/k5-learning-retained-drill-02/report.json",
+    "detailed_k5_report": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/k5-report.md",
+    "downgrade": "Only empty knowledge state may downgrade; retain frozen0009 gate. With facts use same-version feature-off or relation-release rollback, never drop immutable facts."
+  },
+  "review": {
+    "initial": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/internal-review.md",
+    "rereview": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/internal-rereview.md",
+    "initial_counterexamples": {
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0
+    },
+    "fixes": [
+      "Question identity always binds authoritative current content, including explicit manual sources",
+      "Per-kind source schema and intrinsic catalog fingerprint; snapshot_only is not current authority",
+      "Every historical release checks selected endpoint semantics against reviewed relation bindings"
+    ],
+    "separate_human_labels": "app/docs/2a-human-review-results-v1.json",
+    "accepted_human_labels": [
+      "HR-C01",
+      "HR-P01",
+      "HR-R01"
+    ],
+    "automatically_published": false,
+    "original_fifteen_automatically_accepted": false
+  },
+  "preservation": {
+    "precheck": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/preservation-precheck.json",
+    "final_audit": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/preservation-audit-final-v2.json",
+    "protected_sources": 71,
+    "old_artifact_files": 21001,
+    "precheck_failures": [],
+    "old_document_prefixes_preserved": {
+      "PLANS.md": true,
+      "app/docs/architecture.md": true,
+      "app/docs/behavior.md": true
+    },
+    "dependencies_unchanged": true
+  },
+  "evidence": {
+    "runs_index": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/runs-index-v2.json",
+    "source_before": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/source-before.json",
+    "source_final": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/source-final-v2.json",
+    "manifest": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/manifest.json",
+    "independent_checksums": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/checksums.sha256",
+    "seal_verification": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964-seal-verification.json",
+    "rule": "Manifest covers raw evidence; independent SHA list covers manifest body; verification written outside sealed root. No circular self hash."
+  },
+  "measurements": {
+    "performance": "未测量",
+    "retention": "未测量",
+    "real_workload_benefit": "未测量",
+    "overall_relation_accuracy": "未测量；三个人工接受正例不推算整体准确率",
+    "model_usage_and_cost": "不适用；没有真实外部模型调用",
+    "warmup": "not a performance experiment",
+    "repetitions_per_record": 1,
+    "all_elapsed_values": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/runs-index.json"
+  },
+  "limitations": [
+    "Six ignored private baseline skips",
+    "One missing historical174-row algorithm sample skip",
+    "Local single-user review labels are declarations, not authenticated external identity",
+    "Strict supported SQLite structures reject nonstandard extra objects; old binary may not detect fake old declarations",
+    "Deleting current private data does not remove historical ZIP or automatic SQLite backups",
+    "No real learning, retention, workload, performance or job outcome benefit was measured",
+    "Await coordinator acceptance; 2B not started"
+  ],
+  "resume_statement": "实现基于来源快照和人工审核的版本化知识关系，支持公私隔离、事务发布与回滚，并通过生命周期、备份恢复及真实浏览器闭环验证一致性。"
+}

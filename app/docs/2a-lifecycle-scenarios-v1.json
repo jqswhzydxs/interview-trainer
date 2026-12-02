@@ -1,0 +1,704 @@
+{
+  "format": "interview-knowledge-lifecycle-design-scenarios",
+  "schema_version": 1,
+  "dataset_version": "2a-lifecycle-v1",
+  "document_revision": "r2 D-013 proposed",
+  "run_id": "20261130T072013669502Z-c844614a",
+  "date_singapore": "2026-11-30",
+  "status": "设计场景已整理，待统筹复核；关键选择待用户确认；未实施",
+  "source_kind": "AI-assisted document preparation from public source and coordinator requirements",
+  "original_candidate_file": {
+    "path": "app/docs/2a-review-samples.json",
+    "sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+    "count": 15,
+    "changed": false
+  },
+  "sources": [
+    {
+      "id": "D013",
+      "path": "app/docs/2a-knowledge-review.md",
+      "section": "PLAN-2A-001..003 and P2A-01..06",
+      "kind": "coordinator review requirements, unchanged",
+      "file_sha256": "3b6d1846030cd61b607e33312fa909561a0c7d29607203b1daa5d04281505883",
+      "version": {
+        "kind": "file_sha256",
+        "value": "3b6d1846030cd61b607e33312fa909561a0c7d29607203b1daa5d04281505883"
+      }
+    },
+    {
+      "id": "MODEL-RQ",
+      "path": "app/backend/resume/models.py",
+      "start_line": 78,
+      "end_line": 109,
+      "kind": "read-only source; not executed",
+      "file_sha256": "4d03c84cea53d2ebe0db17179d066f3ac5d29e6a3376374e0c622a74353b50e6",
+      "version": {
+        "kind": "file_sha256",
+        "value": "4d03c84cea53d2ebe0db17179d066f3ac5d29e6a3376374e0c622a74353b50e6"
+      }
+    },
+    {
+      "id": "CURRENT-RQ",
+      "path": "app/backend/resume/service.py",
+      "start_line": 697,
+      "end_line": 738,
+      "kind": "read-only edit/delete/restore source; not executed",
+      "file_sha256": "6af176d4e5fde1d6adf0638cc2bc968e0026d32e101840e71f627d8a518b27ad",
+      "version": {
+        "kind": "file_sha256",
+        "value": "6af176d4e5fde1d6adf0638cc2bc968e0026d32e101840e71f627d8a518b27ad"
+      }
+    },
+    {
+      "id": "READER",
+      "path": "app/backend/images/full_backup.py",
+      "sections": [
+        "schema_head",
+        "manifest_context",
+        "restore_full"
+      ],
+      "kind": "static capability boundary; no database counterexample constructed",
+      "file_sha256": "ad1bb88b0d9c92796664bb0489edcb0515f29b11bbd8ee1ef6124bbf71542dca",
+      "version": {
+        "kind": "file_sha256",
+        "value": "ad1bb88b0d9c92796664bb0489edcb0515f29b11bbd8ee1ef6124bbf71542dca"
+      }
+    },
+    {
+      "id": "BACKUPS",
+      "path": "app/backend/sync/repository.py",
+      "section": "sqlite_backup",
+      "kind": "read-only automatic local snapshot path",
+      "file_sha256": "f59dc7bd700da2cce83240009fd3e149b6b0a3b4c3bfcd8d092b0bc23a7dbd35",
+      "version": {
+        "kind": "file_sha256",
+        "value": "f59dc7bd700da2cce83240009fd3e149b6b0a3b4c3bfcd8d092b0bc23a7dbd35"
+      }
+    },
+    {
+      "id": "MIGRATION-BACKUPS",
+      "path": "app/backend/migration_backup.py",
+      "section": "backup_before_migration",
+      "kind": "read-only automatic local snapshot caller",
+      "file_sha256": "743a671b97d8d36c9828c4ac6a2b515a3932edbca345fa48e6ee64b875dcfa29",
+      "version": {
+        "kind": "file_sha256",
+        "value": "743a671b97d8d36c9828c4ac6a2b515a3932edbca345fa48e6ee64b875dcfa29"
+      }
+    },
+    {
+      "id": "PUBLIC-Q",
+      "path": "examples/notes/示例题库.md",
+      "start_line": 3,
+      "end_line": 9,
+      "kind": "existing public fictional content",
+      "file_sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+      "version": {
+        "kind": "file_sha256",
+        "value": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a"
+      }
+    },
+    {
+      "id": "PUBLIC-UID",
+      "path": "examples/bank.json",
+      "json_pointers": [
+        "/questions/0",
+        "/questions/1"
+      ],
+      "kind": "public snapshot, not a database query",
+      "file_sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+      "version": {
+        "kind": "file_sha256",
+        "value": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce"
+      }
+    },
+    {
+      "id": "ORIGINAL-15",
+      "path": "app/docs/2a-review-samples.json",
+      "kind": "unchanged pending candidate reference, not human labels",
+      "file_sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+      "version": {
+        "kind": "file_sha256",
+        "value": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e"
+      }
+    }
+  ],
+  "synthetic_private_fixture": {
+    "nature": "explicit synthetic design input, never uploaded/read from a real resume",
+    "scope_key": "resume:fixture-resume-a",
+    "resume_id": "fixture-resume-a",
+    "resume_question_id": "fixture-private-question-a",
+    "initial_current": {
+      "title": "什么是幂等性？",
+      "answer": "同一请求重复执行多次，业务结果与执行一次相同。"
+    },
+    "changed_current": {
+      "title": "什么是事务？",
+      "answer": "事务把一组数据库操作作为一个整体提交或回滚。"
+    },
+    "public_origins": [
+      "q-710620d27e0774ce3ce4",
+      "q-e7885293803382a522d0"
+    ],
+    "source_refs": [
+      "PUBLIC-Q",
+      "PUBLIC-UID"
+    ],
+    "normalization_version": "resume-question-content-v1",
+    "normalization_status": "proposed, not frozen or implemented",
+    "notice": "Inputs only. No business content hash or runtime result calculated; future authorized implementation must apply the proposed canonical specification. Original resume sha/analysis metadata is held unchanged in the edit scenarios."
+  },
+  "synthetic_graph_notice": "A/B/K and every simulated review/acceptance are future test premises, never real human semantic labels.",
+  "scenarios": [
+    {
+      "scenario_id": "LC-001",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "审核后改当前title/answer，简历摘要保持不变",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "CURRENT-RQ",
+        "PUBLIC-Q"
+      ],
+      "intended_steps": [
+        "未来临时库使用fixture private q的幂等性内容；仅在测试中模拟接受该精确修订。",
+        "将当前题目改为事务内容，保持简历sha/analysis_version及来源快照不变。",
+        "读取当前可用图并重建派生视图。"
+      ],
+      "expected_future_assertions": [
+        "SOURCE_STALE且不在当前可用图；仍保留原审核和摘录。",
+        "派生键包含当前私有内容元组，不能复用只按简历摘要的结果。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-002",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "预览后改内容，确认时不同",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "CURRENT-RQ"
+      ],
+      "intended_steps": [
+        "未来生成发布预览并保存完整观察元组。",
+        "修改title或answer；再用旧预览确认。"
+      ],
+      "expected_future_assertions": [
+        "409；无release/成员/活动指针半发布；既有审核事实和收据事实不改。",
+        "零新增边/沿用旧边也执行重验。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-003",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "单题删除、当前不可用与P2A-06的历史选择",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "CURRENT-RQ",
+        "D013"
+      ],
+      "intended_steps": [
+        "未来在隔离副本模拟已有审核和发布预览。",
+        "只删除对应ResumeQuestion。",
+        "查当前图、同简历历史及旧预览确认。"
+      ],
+      "expected_future_assertions": [
+        "SOURCE_DELETED并排除当前边；旧预览409，不以同source_question_id的另一题替代。",
+        "若用户选择推荐方案，则同简历保留失效审核/摘录；若选择清除方案，须按另行确认的历史hash/闭包清除契约断言。",
+        "未确认前不得把任一选择写成已批准或实际结果。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-06",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-004",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "同身份精确恢复与内容CAS等价边界",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "CURRENT-RQ"
+      ],
+      "intended_steps": [
+        "未来编辑后恢复同resume、同题目ID及同规范内容。",
+        "重新读取并生成新预览。",
+        "另验证预览后编辑再精确恢复的等价当前元组边界。"
+      ],
+      "expected_future_assertions": [
+        "其他审核/节点/来源/公共基础版本条件均有效才恢复派生可用，不追加人工接受。",
+        "内容CAS对确认时完全等价元组可通过；不声称检测已消失的中间编辑历史。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-005",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "restore恢复不同于审核时的来源快照",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "CURRENT-RQ",
+        "PUBLIC-Q"
+      ],
+      "intended_steps": [
+        "未来先模拟审核自定义私有内容。",
+        "调用恢复，将当前内容还原成另一来源快照。"
+      ],
+      "expected_future_assertions": [
+        "仅函数名restore不授予有效性；内容hash不同仍SOURCE_STALE。",
+        "新内容须新候选和真实人工确认后才可用于业务。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-006",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "内容相同但私有ID或owner不同",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "MODEL-RQ"
+      ],
+      "intended_steps": [
+        "未来分别用另一ResumeQuestion.id或另一resume_id保存同样内容。",
+        "尝试复用原证据/审核。"
+      ],
+      "expected_future_assertions": [
+        "身份/归属不符，不继承授权；拒绝或排除，错误不泄露另一简历内容。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-007",
+      "plan_items": [
+        "PLAN-2A-001"
+      ],
+      "title": "内容规范版本和精度边界",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "PUBLIC-Q",
+        "D013"
+      ],
+      "intended_steps": [
+        "未来比较只含CRLF/CR→LF变化的输入。",
+        "分别改变空白、大小写、Unicode字形或规范版本。"
+      ],
+      "expected_future_assertions": [
+        "仅按resume-question-content-v1的精确规范判断；不strip/NFKC/casefold。",
+        "未知规范版本拒绝；不能把旧hash换标签；不新增通用题目版本框架。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-03",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-008",
+      "plan_items": [
+        "PLAN-2A-002"
+      ],
+      "title": "停用canonical知识点的三类入/出边",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "D013"
+      ],
+      "intended_steps": [
+        "未来用纯合成图分别设置q→K covers、A→K及K→B prerequisite、K↔A related_to。",
+        "模拟确认停用K并预览/发布。"
+      ],
+      "expected_future_assertions": [
+        "推荐方案下列出全部影响；所有相关边在当前可用图排除，原因KNOWLEDGE_INACTIVE。",
+        "原边/审核/历史保持，无自动withdraw；相关计数与查询一致。",
+        "此合成先修/相关图不是现实人工正例。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-02",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-009",
+      "plan_items": [
+        "PLAN-2A-002"
+      ],
+      "title": "merge终点停用和新的合并/断言",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "D013"
+      ],
+      "intended_steps": [
+        "未来纯合成A已merge到B，原边分别引用A和B；停用B。",
+        "尝试向停用canonical目标新增关系/merge；并覆盖同批明确重新启用的变体。"
+      ],
+      "expected_future_assertions": [
+        "引用A/B均按canonical B停用而排除；历史merge保留。",
+        "新关系/merge的canonical起点及终点在拟发布版本均须有效；不能隐式启用；完整断言图仍查环/自环。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-02",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-010",
+      "plan_items": [
+        "PLAN-2A-002"
+      ],
+      "title": "历史显示与回滚版本加当前来源重新判断",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "D013"
+      ],
+      "intended_steps": [
+        "未来R1启用K、R2停用K，读取两版历史。",
+        "回滚R1，分别令当前来源匹配或过期。"
+      ],
+      "expected_future_assertions": [
+        "历史分别显示对应版本状态；不是把旧版当当前可用图。",
+        "回滚按R1节点/公共基础版本+当前来源计算；来源过期仍排除，不改原人工事实。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-02",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-011",
+      "plan_items": [
+        "PLAN-2A-002",
+        "PLAN-2A-003"
+      ],
+      "title": "含合法停用/来源失效历史的完整备份",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "D013"
+      ],
+      "intended_steps": [
+        "未来对结构/审核闭包均合法、含停用节点/merge目标停用/失效来源的快照做完整往返。",
+        "另破坏版本、闭包或DAG。"
+      ],
+      "expected_future_assertions": [
+        "合法历史不可用不导致整份备份拒绝，恢复后仍按同一规则排除。",
+        "结构坏/未知规则/坏审核引用不能以历史名义放行；导出/恢复/确认共用规则。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-02",
+          "status": "推荐、待用户确认"
+        },
+        {
+          "id": "P2A-04",
+          "status": "推荐、待用户确认"
+        },
+        {
+          "id": "P2A-06",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-012",
+      "plan_items": [
+        "PLAN-2A-003"
+      ],
+      "title": "合法新head/reader/能力声明与当前1C reader",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "READER"
+      ],
+      "intended_steps": [
+        "未来获准后另建临时新head归档；声明0010/reader-v4/新能力。",
+        "分别用目标新reader验证和旧reader独立回归。"
+      ],
+      "expected_future_assertions": [
+        "当前旧代码静态分支会拒绝这些新声明；本轮没有运行此反例。",
+        "新reader仅在真实结构/版本/知识闭包都符合明确分支时允许。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-04",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-013",
+      "plan_items": [
+        "PLAN-2A-003"
+      ],
+      "title": "伪装旧声明并附知识表的边界",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "READER"
+      ],
+      "intended_steps": [
+        "未来仅在公开临时副本使manifest和alembic_version均声明0009/reader-v3/旧能力，同时附带新知识表。",
+        "区分旧reader的实际观察与新reader预期。"
+      ],
+      "expected_future_assertions": [
+        "本轮静态结论只是旧reader不能保证拒绝；未构造/运行，不能报告已拒绝或已放行。",
+        "未来新reader须按真实结构与版本不一致拒绝；不修改旧reader来补造保证。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-04",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-014",
+      "plan_items": [
+        "PLAN-2A-003"
+      ],
+      "title": "合法旧归档与未知扩展分别验证",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "READER"
+      ],
+      "intended_steps": [
+        "未来分别保留合法ZIP1旧head和ZIP2/0009正例。",
+        "在独立副本新增未知表/列、删除必要约束，或将manifest旧head与真实alembic新head混用。"
+      ],
+      "expected_future_assertions": [
+        "已知旧结构与声明一致的正例按兼容分支读取。",
+        "新reader拒绝未知/缺失结构或版本不一致；不由版本字符串单独认定认识全部schema。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-04",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-015",
+      "plan_items": [
+        "PLAN-2A-003"
+      ],
+      "title": "导出和确认前重验实际结构/语义",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "READER"
+      ],
+      "intended_steps": [
+        "未来导出时对一致快照重验；恢复发布前重验staging。",
+        "在恢复后确认前的公开副本中再改表结构或审核/发布闭包。"
+      ],
+      "expected_future_assertions": [
+        "三个入口均检查真实结构、版本及语义；失败不发布成功归档/恢复目录或解除pending。",
+        "保留原库与原始失败原因；本轮没有数据库或ZIP产物。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-04",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    },
+    {
+      "scenario_id": "LC-016",
+      "plan_items": [],
+      "title": "整份简历删除只作用当前库，历史副本仍可能保留",
+      "nature": "explicit_synthetic_future_design_scenario",
+      "source_refs": [
+        "BACKUPS",
+        "MIGRATION-BACKUPS",
+        "D013"
+      ],
+      "intended_steps": [
+        "未来公开合成临时库包含A/B私有scope和公共scope，并有独立历史ZIP/本地自动SQLite快照。",
+        "在用户确认P2A-05后删除当前库简历A。"
+      ],
+      "expected_future_assertions": [
+        "推荐方案下同事务清除当前A私有scope，B/公共不变；不阻止原删除入口。",
+        "历史ZIP及backups/before-*.db不会被自动清除，不能声称删除所有历史私有数据。",
+        "不将单题删除的摘录保留方案视作已确认。"
+      ],
+      "decision_dependencies": [
+        {
+          "id": "P2A-05",
+          "status": "推荐、待用户确认"
+        },
+        {
+          "id": "P2A-06",
+          "status": "推荐、待用户确认"
+        }
+      ],
+      "actual_execution": "未运行",
+      "actual_result": null,
+      "human_review": "未发生",
+      "reviewer": null,
+      "reviewed_at": null,
+      "human_acceptance_label": null,
+      "disclaimer": "Expected assertions and simulated setup do not establish actual human acceptance or runtime compatibility."
+    }
+  ],
+  "scenario_count": 16,
+  "actual_human_review": "未发生",
+  "reviewer": null,
+  "real_reviewed_prerequisite_positive": "缺少，仍为正式验收门槛",
+  "real_reviewed_related_to_positive": "缺少，仍为正式验收门槛",
+  "tests": {
+    "passed": "未运行",
+    "failed": "未运行",
+    "skipped": "未运行",
+    "errors": "未运行"
+  },
+  "experiments": "未运行",
+  "performance": "未测量",
+  "learning_benefits": "未测量",
+  "external_model_call": false,
+  "hashes": "Source files use raw-byte SHA256; this versioned document is hashed externally by delivery-index/manifest, never hashes itself."
+}

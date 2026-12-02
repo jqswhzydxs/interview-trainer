@@ -254,6 +254,10 @@ class ResumeService:
     def delete(self, identity):
         with writing(self.engine) as session:
             doc = owned(session, ResumeDocument, identity)
+            from backend.knowledge.goals import purge_resume
+            purge_resume(session, identity)
+            from backend.knowledge.service import purge_resume_scope
+            purge_resume_scope(session, identity)
             session.execute(
                 delete(ResumeQuestion).where(ResumeQuestion.resume_id == identity)
             )

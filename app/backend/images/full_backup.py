@@ -16,47 +16,59 @@ from sqlalchemy.orm import Session
 from backend.db import make_engine
 from backend.images.models import ImageResource
 from backend.images.storage import LocalImageStorage
+from backend.knowledge.structure import schema_head as schema_head, validate_structure
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-MINIMUM_READER = 'interview-study-reader-v3'
+MINIMUM_READER = 'interview-study-reader-v4'
+OLD_MINIMUM_READER = 'interview-study-reader-v3'
+PATH_MINIMUM_READER = 'interview-study-reader-v5'
 
 
-def schema_head(connection):
-    try:
-        rows = connection.execute('select version_num from alembic_version').fetchall()
-    except sqlite3.DatabaseError as error:
-        raise ValueError('完整备份缺少可验证 schema head') from error
-    if len(rows) != 1 or rows[0][0] not in tuple(f'{n:04d}' for n in range(1, 10)):
-        raise ValueError('完整备份 schema head 未受支持')
-    return rows[0][0]
+def reader_context(head):
+    from backend.review.event_backup_v3 import CAPABILITIES
+    if head == '0009':
+        return dict(minimum_reader=OLD_MINIMUM_READER, required_capabilities=list(CAPABILITIES))
+    if head == '0010':
+        return dict(minimum_reader=MINIMUM_READER,
+                    required_capabilities=[*CAPABILITIES, 'knowledge-relations-v1'])
+    if head == '0011':
+        return dict(minimum_reader=PATH_MINIMUM_READER,
+                    required_capabilities=[*CAPABILITIES, 'knowledge-relations-v1', 'learning-path-goals-v2'])
+    raise ValueError('ZIP v2 需要明确支持的 schema head')
 
 
 def manifest_context(engine, head):
     from backend.review.registry import validate_profiles
     from backend.review.models import SchedulerProfile
     from backend.review.online import policy
-    from backend.review.event_backup_v3 import CAPABILITIES
     with Session(engine) as session:
         session.connection().exec_driver_sql('BEGIN')
+        if validate_structure(session.connection()) != head:
+            raise ValueError('完整备份声明与实际 schema 不一致')
         schema = inspect(session.connection())
         profiles = [dict(id=p.id, config=p.config, config_hash=p.config_hash) for p in session.scalars(select(SchedulerProfile).order_by(SchedulerProfile.id))] if schema.has_table('scheduler_profiles') else []
         validate_profiles(profiles)
         source_policy = policy(session)
         if schema.has_table('scheduler_profiles') and not any(p['id'] == source_policy['profile_id'] and p['config_hash'] == source_policy['profile_hash'] for p in profiles):
             raise ValueError('来源策略缺少已登记的完整配置')
-        if head == '0009':
+        if head in ('0009', '0010', '0011'):
             from backend.review.event_backup_v3 import export
             export(session)
         elif schema.has_table('learning_events'):
             from backend.review.event_backup import export, validate
             validate(export(session))
-        return dict(schema_head=head, minimum_reader=MINIMUM_READER,
-                    required_capabilities=list(CAPABILITIES), profiles=profiles,
-                    source_policy=source_policy)
+        if head in ('0010', '0011'):
+            from backend.knowledge.service import validate_snapshot
+            validate_snapshot(session)
+        if head == '0011':
+            from backend.knowledge.goals import validate_snapshot as validate_goals
+            validate_goals(session)
+        return dict(schema_head=head, **(reader_context(head) if head in ('0009', '0010', '0011') else {}),
+                    profiles=profiles, source_policy=source_policy)
 
 
 def export_full(service, destination):
@@ -75,10 +87,12 @@ def export_full(service, destination):
             source.backup(target)
             if target.execute("pragma integrity_check").fetchone()[0] != "ok":
                 raise ValueError("数据库备份完整性校验失败")
-            head = schema_head(target)
+            head = validate_structure(target)
+            if target.execute('PRAGMA foreign_key_check').fetchone() is not None:
+                raise ValueError('数据库备份外键校验失败')
         manifest = {
             "format": "interview-study-full",
-            "version": 2 if head == '0009' else 1,
+            "version": 2 if head in ('0009', '0010', '0011') else 1,
             "database_sha256": digest(snapshot.read_bytes()),
             "images": [],
         }
@@ -94,7 +108,8 @@ def export_full(service, destination):
             ):
                 manifest['database_sha256'] = digest(snapshot.read_bytes())
                 z.write(snapshot, "study.db")
-                for row in session.scalars(select(ImageResource)):
+                rows = session.scalars(select(ImageResource)) if inspect(session.connection()).has_table('image_resources') else []
+                for row in rows:
                     data = (
                         row.pending_bytes
                         if row.pending_bytes is not None
@@ -137,11 +152,11 @@ def restore_full(archive, destination):
             manifest = json.loads(z.read("manifest.json"))
             if manifest["format"] != "interview-study-full" or type(manifest['version']) is not int or manifest["version"] not in (1, 2):
                 raise ValueError("完整备份格式无效")
-            from backend.review.event_backup_v3 import CAPABILITIES
             expected_fields = {'format', 'version', 'database_sha256', 'images'}
             if manifest['version'] == 2:
                 expected_fields |= {'schema_head', 'minimum_reader', 'required_capabilities', 'profiles', 'source_policy'}
-                if manifest.get('schema_head') != '0009' or manifest.get('minimum_reader') != MINIMUM_READER or manifest.get('required_capabilities') != CAPABILITIES:
+                if manifest.get('schema_head') not in ('0009', '0010', '0011') or any(
+                    manifest.get(key) != value for key, value in reader_context(manifest['schema_head']).items()):
                     raise ValueError('完整备份需要未知 schema、能力或读取器')
             if set(manifest) != expected_fields or type(manifest['images']) is not list:
                 raise ValueError('完整备份清单字段无效')
@@ -173,16 +188,16 @@ def restore_full(archive, destination):
                         != "ok"
                     ):
                         raise ValueError("恢复数据库完整性校验失败")
+                    head = validate_structure(connection)
                     if connection.execute('PRAGMA foreign_key_check').fetchone() is not None:
                         raise ValueError('恢复数据库外键校验失败')
-                    head = schema_head(connection)
                     if manifest['version'] == 1 and (head > '0008' or connection.execute("select 1 from sqlite_master where type='table' and name='review_commands'").fetchone()):
                         raise ValueError('ZIP v1 不得携带新 schema 或类型事实')
                     if manifest['version'] == 2 and head != manifest['schema_head']:
                         raise ValueError('完整备份声明与实际 schema 不一致')
                     rows = connection.execute(
                         "select storage_key, sha256, size from image_resources"
-                    ).fetchall()
+                    ).fetchall() if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='image_resources'").fetchone() else []
                 expected_rows = {
                     (v["key"], v["sha256"], v["size"]) for v in manifest["images"]
                 }
@@ -211,6 +226,11 @@ def restore_full(archive, destination):
                 z.fp.seek(position)
                 marker = dict(schema_version=1, restore_id=str(uuid4()), archive_sha256=archive_hash.hexdigest(), status='pending', source_policy=context['source_policy'], confirmed_request_key=None)
                 with closing(sqlite3.connect(str(db))) as connection:
+                    if head == '0011':
+                        # The new restore's context and pending marker commit
+                        # together; source signatures never authorize new writes.
+                        connection.execute('INSERT INTO app_settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
+                            ('learning-path:incarnation-v1', json.dumps(dict(schema_version=1, id=str(uuid4())))))
                     connection.execute('INSERT INTO app_settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', ('review:restore-v1', json.dumps(marker, ensure_ascii=False)))
                     connection.commit()
                 # Commit by renaming only after all checks. No existing tree is moved/deleted.

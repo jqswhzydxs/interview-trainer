@@ -1,0 +1,398 @@
+{
+  "format": "2b-coordinator-reacceptance-evidence-v1",
+  "run_id": "20261202T1249484766795Z-coordinator-reaccept",
+  "recorded_at": "2026-12-02T12:56:23.705735+00:00",
+  "decision": "D-024",
+  "status": "accepted_engineering_scope",
+  "submission_run_id": "20261202T1223428507338Z-acc-2b-001-c8abcb64",
+  "ACC_2B_001": {
+    "status": "closed",
+    "original_counterexamples_passed": 8,
+    "original_project_failures": 5,
+    "protection_checks": 3,
+    "independent_before_after_cases": 4,
+    "comparison_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/independent-before-after.json",
+    "non_dag_differences": 0
+  },
+  "all_round_groups_are_separate": true,
+  "rounds": {
+    "backend-all": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/backend-all/command.json",
+      "command_sha256": "b69aea3c2d32f66d21207ca2a9a56f6918b490267d50a1ae8bee70291ff1659a",
+      "seconds": 340.0913115000003,
+      "business_performance_experiment": false,
+      "tests": {
+        "passed": 818,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 7,
+        "total": 825,
+        "junit": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/backend-all/junit.xml",
+        "sha256": "75144d7bcd883810b667c6e1f3192e72569d822ec11481d02ec9485b721b9972",
+        "skips": [
+          {
+            "name": "test_algorithm_table_acceptance_sample_and_shared_identity",
+            "reason": "The legacy 174-row algorithm source is not part of the fictional public examples."
+          },
+          {
+            "name": "test_snapshot_ids_counts_sources_topics_and_gaps",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          },
+          {
+            "name": "test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          },
+          {
+            "name": "test_project_evidence_and_shared_identity",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          },
+          {
+            "name": "test_combined_filters_and_explicit_order",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          },
+          {
+            "name": "test_publish_is_deterministic_and_idempotent",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          },
+          {
+            "name": "test_full_registered_notes_copy_and_complete_spring_answer",
+            "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+          }
+        ]
+      }
+    },
+    "frontend-all": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/frontend-all/command.json",
+      "command_sha256": "0fbe09973f49e5c373a808eff93469a7f8c3f13ef74a1e18b9e23ee7ab0afcc7",
+      "seconds": 9.962038700003177,
+      "business_performance_experiment": false,
+      "tests": {
+        "passed": 130,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "total": 130,
+        "junit": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/frontend-all/junit.xml",
+        "sha256": "3354e6eac77d6fe192de592c3337f1a1cf6ecf68725efc5f4efe842f03b4b27b",
+        "skips": []
+      }
+    },
+    "normal-chrome": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/normal-chrome/command.json",
+      "command_sha256": "f4e2f81c4b45b78fe761486f24644928d8305b161cd6016a36d6f135e2115d78",
+      "seconds": 37.83966080000391,
+      "business_performance_experiment": false
+    },
+    "original-counterexamples": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/original-counterexamples/command.json",
+      "command_sha256": "64453b88b3321e6081342acd580c3fef1ecb104164f98f0557b0df88c6fa1aaa",
+      "seconds": 7.283713299955707,
+      "business_performance_experiment": false,
+      "tests": {
+        "passed": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "total": 8,
+        "junit": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/original-counterexamples/junit.xml",
+        "sha256": "dc37658d8ef82addb98490d1a90d5d65866a734707f2785553e276548fc0f2f0",
+        "skips": []
+      }
+    },
+    "project-chrome": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/project-chrome/command.json",
+      "command_sha256": "5c99dc7ed448fba8d663a919b3b6c332639f733098feddda2a7430e153b877cc",
+      "seconds": 30.443977599963546,
+      "business_performance_experiment": false
+    },
+    "typecheck": {
+      "exit_code": 0,
+      "command_file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/typecheck/command.json",
+      "command_sha256": "62b740133029a17962cd14b8ce12fdedbd4139d75c7b75db08add587c68f012f",
+      "seconds": 11.699814999999944,
+      "business_performance_experiment": false
+    }
+  },
+  "backend": {
+    "passed": 818,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "total": 825,
+    "junit": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/backend-all/junit.xml",
+    "sha256": "75144d7bcd883810b667c6e1f3192e72569d822ec11481d02ec9485b721b9972",
+    "skips": [
+      {
+        "name": "test_algorithm_table_acceptance_sample_and_shared_identity",
+        "reason": "The legacy 174-row algorithm source is not part of the fictional public examples."
+      },
+      {
+        "name": "test_snapshot_ids_counts_sources_topics_and_gaps",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_project_evidence_and_shared_identity",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_combined_filters_and_explicit_order",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_publish_is_deterministic_and_idempotent",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_full_registered_notes_copy_and_complete_spring_answer",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      }
+    ]
+  },
+  "frontend": {
+    "passed": 130,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 130,
+    "junit": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/frontend-all/junit.xml",
+    "sha256": "3354e6eac77d6fe192de592c3337f1a1cf6ecf68725efc5f4efe842f03b4b27b",
+    "skips": []
+  },
+  "typecheck_exit_code": 0,
+  "browsers": {
+    "project-chrome": {
+      "status": "passed",
+      "checks": 10,
+      "file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/project-chrome/project/app/artifacts/2b-fix/coordinator-chrome/browser-report.json",
+      "sha256": "670da090069d7e77ca3e9825b1ed1f15f4abcc0dc70a82374625c43796b7c62c",
+      "js_errors": 0,
+      "external_requests": 0,
+      "real_vite_build_before_browser": true
+    },
+    "normal-chrome": {
+      "status": "passed",
+      "checks": 14,
+      "file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/normal-chrome/project/app/artifacts/2b-implementation/coordinator-chrome/browser-report.json",
+      "sha256": "3867fc404eef193a2e5bdc11d725f3ab9dad980a861e50278f916166250dcf54",
+      "js_errors": 0,
+      "external_requests": 0,
+      "real_vite_build_before_browser": true
+    }
+  },
+  "reference_200": {
+    "sample": 200,
+    "file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/backend-all/tmp/test_online_and_offline_same_20/reference-200.json",
+    "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+    "cutoff": "2026-12-31T15:59:59Z",
+    "memory_differences": 0,
+    "due_differences": 0,
+    "C3_differences": 0
+  },
+  "prior_tables": {
+    "all_prior_tables": 62,
+    "prior_fact_tables": 61,
+    "changed_fact_tables": 0,
+    "file": "app/artifacts/2b-acceptance/20261202T1249484766795Z-coordinator-reaccept/rounds/backend-all/tmp/test_all_prior_tables_and_back0/all-prior-table-preservation.json",
+    "sha256": "b99e6d9bd498923372d510431c589893973dd69dfbb7ec174fbf8aa409b8f611",
+    "allowed_metadata_changes": [
+      "alembic_version 0010→0011",
+      "one new internal incarnation setting"
+    ]
+  },
+  "submission_static_audit": {
+    "format": "coordinator-2b-static-audit-v1",
+    "recorded_at": "2026-12-02T12:52:42.121140+00:00",
+    "submission_run_id": "20261202T1223428507338Z-acc-2b-001-c8abcb64",
+    "manifest_sha256": "fcd5b9a0ca7d8be5e5e5e3f542e7ce10c75271fb672589a2fc975513651ef21f",
+    "sealed_files": 11285,
+    "current_source_files": 400,
+    "frozen_and_protected": {
+      "app/docs/2b-learning-path-proposal.md": {
+        "expected": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b",
+        "actual": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b"
+      },
+      "app/docs/2b-path-scenarios-v2.json": {
+        "expected": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523",
+        "actual": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523"
+      },
+      "app/docs/2b-custom-role-requirements-v1.md": {
+        "expected": "b4e24e4226efaf7d29dd1bb4c5230279a2cc339a6273bbbac978e757bc11c0b7",
+        "actual": "b4e24e4226efaf7d29dd1bb4c5230279a2cc339a6273bbbac978e757bc11c0b7"
+      },
+      "app/docs/2b-custom-role-requirements-v1.json": {
+        "expected": "bcdb5e9b24ed047b0564f1b5f129357b4f95264d2d92163394650cd803fe1bbe",
+        "actual": "bcdb5e9b24ed047b0564f1b5f129357b4f95264d2d92163394650cd803fe1bbe"
+      },
+      "AGENTS.md": {
+        "expected": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e",
+        "actual": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e"
+      },
+      "app/backend/knowledge/structure_signatures.json": {
+        "expected": "ff5651a304af3a0072e47fae86305b0fde1fce76f496651d64e2bcb68b6de63f",
+        "actual": "ff5651a304af3a0072e47fae86305b0fde1fce76f496651d64e2bcb68b6de63f"
+      },
+      "app/backend/migrations/env.py": {
+        "expected": "e0db2e4eb6920fed8e1e3da83acfa43086f17770b14638ee57fb0fb17fb23ec2",
+        "actual": "e0db2e4eb6920fed8e1e3da83acfa43086f17770b14638ee57fb0fb17fb23ec2"
+      },
+      "app/backend/migrations/script.py.mako": {
+        "expected": "ee5dd9a388ee59fd3d089670c2f60db5f5904da6f21cfe3bfc44d7f567ee1546",
+        "actual": "ee5dd9a388ee59fd3d089670c2f60db5f5904da6f21cfe3bfc44d7f567ee1546"
+      },
+      "app/backend/migrations/versions/0001_initial_modular_study_schema.py": {
+        "expected": "0bf21a28307cafcc1600b8cd1edffd0fa4165f68adf999f4dae1baf03b60cfd0",
+        "actual": "0bf21a28307cafcc1600b8cd1edffd0fa4165f68adf999f4dae1baf03b60cfd0"
+      },
+      "app/backend/migrations/versions/0002_note_sync_identities_snapshots_staging_.py": {
+        "expected": "ba1cc3644cde143ddb3a343ecb87561789d7fceb49252d2d2410b840a5ce7af5",
+        "actual": "ba1cc3644cde143ddb3a343ecb87561789d7fceb49252d2d2410b840a5ce7af5"
+      },
+      "app/backend/migrations/versions/0003_ai_document_import.py": {
+        "expected": "c6c9180074caf2497a85ca35bf0dc45fe776f5a5352389b5e3e2c303c8eea75f",
+        "actual": "c6c9180074caf2497a85ca35bf0dc45fe776f5a5352389b5e3e2c303c8eea75f"
+      },
+      "app/backend/migrations/versions/0004_sync_async_preview_revisions.py": {
+        "expected": "82c3873a5e578d658955cd69e36b58317ed064c50c21768a56db7609b831d128",
+        "actual": "82c3873a5e578d658955cd69e36b58317ed064c50c21768a56db7609b831d128"
+      },
+      "app/backend/migrations/versions/0005_resume_notebooks.py": {
+        "expected": "ef761ea110e9b5e0a3672febe3cd01fa21fa936e32000bc0f4b178b1aedbebcb",
+        "actual": "ef761ea110e9b5e0a3672febe3cd01fa21fa936e32000bc0f4b178b1aedbebcb"
+      },
+      "app/backend/migrations/versions/0006_resume_question_imports.py": {
+        "expected": "eb35de5589f66d9f0ff60ad68c4237bda7f5dae78830cc3c44e50700c6c3a124",
+        "actual": "eb35de5589f66d9f0ff60ad68c4237bda7f5dae78830cc3c44e50700c6c3a124"
+      },
+      "app/backend/migrations/versions/0007_managed_images.py": {
+        "expected": "567c3721c553445becbdb744e55b6f22797039e00093fad838474fdad17515eb",
+        "actual": "567c3721c553445becbdb744e55b6f22797039e00093fad838474fdad17515eb"
+      },
+      "app/backend/migrations/versions/0008_learning_events.py": {
+        "expected": "a273c1af44ea4fdb7f2f0ff2625639f67c2c82742bc4eee844a5be953f5e689b",
+        "actual": "a273c1af44ea4fdb7f2f0ff2625639f67c2c82742bc4eee844a5be953f5e689b"
+      },
+      "app/backend/migrations/versions/0009_review_policy_states.py": {
+        "expected": "7f2dae5e1bff85643290d200cdf813f8b741e951d598d2fd05fd71b266ec7e03",
+        "actual": "7f2dae5e1bff85643290d200cdf813f8b741e951d598d2fd05fd71b266ec7e03"
+      },
+      "app/backend/migrations/versions/0010_knowledge_relations.py": {
+        "expected": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d",
+        "actual": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d"
+      },
+      "app/backend/migrations/versions/0011_learning_path_goals.py": {
+        "expected": "4ae60c5eab49c0030814a89d28b20764fa633b28ed2cf889beed876a8d84cf88",
+        "actual": "4ae60c5eab49c0030814a89d28b20764fa633b28ed2cf889beed876a8d84cf88"
+      },
+      "app/backend/requirements.lock.txt": {
+        "expected": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748",
+        "actual": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748"
+      },
+      "app/backend/review/fsrs_profile_v1.json": {
+        "expected": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+        "actual": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e"
+      },
+      "app/docs/2b-acceptance-evidence.json": {
+        "expected": "80ef608e55e1487604903f00a21ee6002df498aeaccd15ae0621aa820f17b7fd",
+        "actual": "80ef608e55e1487604903f00a21ee6002df498aeaccd15ae0621aa820f17b7fd"
+      },
+      "app/docs/2b-acceptance.md": {
+        "expected": "9544dc528456cde2cc6141e8526d4f4e8c53a77c024bc0dbb84a4e55e6f480f9",
+        "actual": "9544dc528456cde2cc6141e8526d4f4e8c53a77c024bc0dbb84a4e55e6f480f9"
+      },
+      "app/docs/2b-custom-role-requirements-acceptance-v1.json": {
+        "expected": "8b557ef5ca48f3d6ac3d200ed33a28d248b5452f4b1a514d70de3a69730b40b9",
+        "actual": "8b557ef5ca48f3d6ac3d200ed33a28d248b5452f4b1a514d70de3a69730b40b9"
+      },
+      "app/docs/2b-evidence.json": {
+        "expected": "1a9c18414fc5ef85b5a4d92cba37c0f63dadb140f6d224f77e9bc5ccfc325332",
+        "actual": "1a9c18414fc5ef85b5a4d92cba37c0f63dadb140f6d224f77e9bc5ccfc325332"
+      },
+      "app/docs/2b-human-review-pending-v1.json": {
+        "expected": "bfc78e974fb0408b73fde594d7f1db56d9ab6f94e76ecad65f91c25ebc8d34b5",
+        "actual": "bfc78e974fb0408b73fde594d7f1db56d9ab6f94e76ecad65f91c25ebc8d34b5"
+      },
+      "app/docs/2b-human-review-results-v1.json": {
+        "expected": "1267a0f497fc56cd2b9b551dbb5b90758061bd83b89a8c0067b2796ba2c4788b",
+        "actual": "1267a0f497fc56cd2b9b551dbb5b90758061bd83b89a8c0067b2796ba2c4788b"
+      },
+      "app/docs/2b-human-review-v1.md": {
+        "expected": "9007d9b3d07bca458980b4816140c513e4855934096cd692c320f5a2e3f385a5",
+        "actual": "9007d9b3d07bca458980b4816140c513e4855934096cd692c320f5a2e3f385a5"
+      },
+      "app/docs/2b-knowledge-path-rereview-evidence.json": {
+        "expected": "19b43b57e1f95b6f3c0fc03626ab1d2b5819abfd13be092757c80ea254216a0e",
+        "actual": "19b43b57e1f95b6f3c0fc03626ab1d2b5819abfd13be092757c80ea254216a0e"
+      },
+      "app/docs/2b-knowledge-path-rereview.md": {
+        "expected": "9df55ed2331d3109883db673fde288d418acbdb46f351935a1bbe16f60da23ff",
+        "actual": "9df55ed2331d3109883db673fde288d418acbdb46f351935a1bbe16f60da23ff"
+      },
+      "app/docs/2b-knowledge-path-review-evidence.json": {
+        "expected": "12eccec1dd48cfd565fd919739e0392dab1d0d6ad5adcd1a751008bf4ecbe213",
+        "actual": "12eccec1dd48cfd565fd919739e0392dab1d0d6ad5adcd1a751008bf4ecbe213"
+      },
+      "app/docs/2b-knowledge-path-review.md": {
+        "expected": "ded028608cc054b7fdd5d8286345a0fcd0ef69b131120711c6946f5a4464ed64",
+        "actual": "ded028608cc054b7fdd5d8286345a0fcd0ef69b131120711c6946f5a4464ed64"
+      },
+      "app/docs/2b-path-scenarios-v1.json": {
+        "expected": "5032234114c6c54087fe20ab4edd70e5e1e3e5534a8f8ce7aa2f2aea50740bef",
+        "actual": "5032234114c6c54087fe20ab4edd70e5e1e3e5534a8f8ce7aa2f2aea50740bef"
+      },
+      "app/docs/2b-work-log.md": {
+        "expected": "5272d38eabe2f89ee74232e573932b608897944522609fc916d2d1b64f6e20a6",
+        "actual": "5272d38eabe2f89ee74232e573932b608897944522609fc916d2d1b64f6e20a6"
+      },
+      "app/frontend/package-lock.json": {
+        "expected": "baae144c14182fc13bcadb32c5cadb6d3b70e29bd692c6e07e899d66bb19c6f8",
+        "actual": "baae144c14182fc13bcadb32c5cadb6d3b70e29bd692c6e07e899d66bb19c6f8"
+      },
+      "app/frontend/package.json": {
+        "expected": "e6c1b2b57df16f4f1cd0a6b9e84e62041b1468a054ee24fea495ed03b988ac9d",
+        "actual": "e6c1b2b57df16f4f1cd0a6b9e84e62041b1468a054ee24fea495ed03b988ac9d"
+      }
+    },
+    "human_review_binding": "matched",
+    "human_review_scope": "H01-H06 explanations only; H02 synthetic assumptions; no real graph publication",
+    "production_graph_publication": false,
+    "static_only": true,
+    "failures": [],
+    "status": "matched",
+    "original_coordinator_files_checked": 72
+  },
+  "source_preservation_before_coordinator_documents": {
+    "files": 400,
+    "changed": []
+  },
+  "review_modified_application_code": false,
+  "review_modified_application_tests": false,
+  "formal_database_opened": false,
+  "dependencies_installed": false,
+  "git_staged_or_committed": false,
+  "stage_1_and_2a_acceptance": "preserved",
+  "stage_2b": "accepted",
+  "stage_3_implementation_authorized": false,
+  "next_gate": "Prepare a third-stage proposal; implementation needs separate explicit authorization.",
+  "real_graph_publication_approved": false,
+  "human_review_scope": "H01-H06 given-input explanations only",
+  "real_learning_benefit": "未测量",
+  "burden_improvement": "未测量",
+  "performance_improvement": "未测量",
+  "cost_improvement": "未测量",
+  "rollback": "same-version LEARNING_PATH_ENABLED=0; retain facts, key guards and restore/backup checks",
+  "limitations": [
+    "Seven legacy skips are not passes",
+    "No real graph publication or formal-database cutover",
+    "fixed-only cannot create new four-level ratings; private questions have no independent rating facts",
+    "Synthetic engineering cases are not human gold data or a learning-effect experiment"
+  ]
+}

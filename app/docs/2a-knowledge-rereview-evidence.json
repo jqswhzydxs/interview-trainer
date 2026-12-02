@@ -1,0 +1,62 @@
+{
+  "run_id": "20261130T073623972976Z-556bb31e",
+  "decision": "D-014",
+  "date_singapore": "2026-11-30",
+  "status": "r2技术复核通过，待用户集中确认；未冻结、未授权实施",
+  "submission_run_id": "20261130T072013669502Z-c844614a",
+  "proposal_revision": "r2",
+  "proposal_sha256": "0e0eb24da20ec1e4759944ddb2a7763db918e661fb21a6fb3ed55a37d5ceee3c",
+  "lifecycle_dataset": "2a-lifecycle-v1",
+  "lifecycle_sha256": "7ef9629acb589e50ad30825c4e0c9c29f8097b5d8cc549d9b08ad3dd7b18e4cf",
+  "original_candidates_sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+  "review_methods": ["主审静态复核", "领域专项独立静态复核", "备份专项独立静态复核", "独立标准库文件及JSON审计"],
+  "closed_design_findings": ["PLAN-2A-001", "PLAN-2A-002", "PLAN-2A-003", "NOTE-2A-001"],
+  "closure_scope": "仅关闭设计契约缺口/勘误，不表示实现或运行验收；PLAN-2A-002推荐选择仍待P2A-02确认",
+  "residual_substantive_design_blockers": [],
+  "pending_user_decisions": ["P2A-01", "P2A-02", "P2A-03", "P2A-04", "P2A-05", "P2A-06"],
+  "pending_authorizations": ["是否按确认方案仅实施完整2A"],
+  "static_verification": {
+    "command": "app/.venv/Scripts/python.exe -B app/artifacts/2a-rereview/20261130T073623972976Z-556bb31e/audit.py begin",
+    "exit_code": 0,
+    "matched_checks": 17,
+    "issues": [],
+    "manifest_files": 38,
+    "checksum_entries": 39,
+    "protected_sources": 438,
+    "delivered_sources": 441,
+    "old_2a_artifacts": 68,
+    "lifecycle_source_references": 9,
+    "synthetic_lifecycle_scenarios": 16,
+    "original_candidates": 15,
+    "meaning": "字节/结构/引用核对，不是业务测试或真实人工语义标签"
+  },
+  "accepted_design_limits": [
+    "内容CAS允许确认时完整观察元组恢复等价，不承诺检测消失的中间编辑历史",
+    "停用、过期和合法删除历史可结构有效但当前不可用",
+    "旧reader不保证拒绝双重伪装旧声明的附加表",
+    "历史ZIP和自动SQLite快照仍可能含已删私有数据",
+    "单题删除保留失效审核摘录是待用户确认的推荐"
+  ],
+  "execution": {
+    "application": "未运行",
+    "tests": {"status": "未运行", "passed": null, "failed": null, "skipped": null},
+    "experiments": "未运行",
+    "benchmarks": "未运行",
+    "migrations": "未运行",
+    "database_connections": 0,
+    "dependencies_installed": false,
+    "external_model_calls": false,
+    "git_stage_commit": false,
+    "actual_human_semantic_labels": "未新增"
+  },
+  "stage_gate": {"stage1": "D-012已验收，保持", "2A": "技术方案可供确认，实施未开放", "2B_and_later": "未开放"},
+  "future_acceptance_gate": "正式2A验收前补齐真实用户审核且有来源的covers/先修/相关正例，不以合成标签替代",
+  "artifacts": {
+    "root": "app/artifacts/2a-rereview/20261130T073623972976Z-556bb31e",
+    "result": "static-result.json",
+    "preservation": "preservation.json",
+    "seal": "checksums.sha256"
+  },
+  "preserved": ["D-013原文", "D-012及一期验收", "C1-C5及冻结C4", "原15条候选", "修订r2及生命周期v1", "应用/测试/迁移/依赖", "用户已有修改及旧归档"],
+  "business_benefits": "记忆、负担、性能及成本收益未测量"
+}

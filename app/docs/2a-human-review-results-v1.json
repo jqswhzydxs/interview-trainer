@@ -1,0 +1,46 @@
+{
+  "format": "2a-human-semantic-review-results",
+  "version": 1,
+  "date_singapore": "2026-12-01",
+  "packet_path": "app/docs/2a-human-review-pending.json",
+  "packet_canonical_body_sha256": "01fb93cc8f961157678ae8594232ef273a191fc615abbd338261f2c123930c57",
+  "packet_file_sha256": "0370f87d6d215104a34ab7cc4a14a5d6fea5403d3c3854a6f5ab40d680636a48",
+  "labels": {
+    "HR-C01": {
+      "decision": "accept",
+      "raw_user_reply": "C01接受",
+      "recorded_at": "2026-11-30T08:12:44.992898+00:00",
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/human-review/user-reply-20261130T081244993134Z-c081f8a5.json"
+    },
+    "HR-P01": {
+      "decision": "accept",
+      "raw_user_reply": "接受",
+      "recorded_at": "2026-11-30T23:56:53.526354+00:00",
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/human-review/user-reply-20261130T235653526642Z-25e6ef1a.json"
+    },
+    "HR-R01": {
+      "decision": "accept",
+      "raw_user_reply": "接受",
+      "recorded_at": "2026-11-30T23:56:53.526354+00:00",
+      "evidence": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/human-review/user-reply-20261130T235653526642Z-25e6ef1a.json"
+    }
+  },
+  "evidence": [
+    {
+      "path": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/human-review/user-reply-20261130T081244993134Z-c081f8a5.json",
+      "sha256": "c57bcffc0df2b738aaddba2d47c2f8598f96d85777f582b43d3851161bc794b4"
+    },
+    {
+      "path": "app/artifacts/2a-implementation/20261130T075531140058Z-70767964/human-review/user-reply-20261130T235653526642Z-25e6ef1a.json",
+      "sha256": "3000173795aff5a5d3eb3491ee0c58d626f56db1819bfcc74faa12e0c4a6369c"
+    }
+  ],
+  "scope": "The user explicitly accepted these three packet items in this conversation; not authenticated external reviewer identity, not a bulk acceptance of original fifteen candidates.",
+  "reviewer_label": null,
+  "original_fifteen_bytes_unchanged": true,
+  "original_fifteen_automatically_accepted": false,
+  "application_write": false,
+  "automatic_publication": false,
+  "semantic_accuracy": "未测量；三条用户接受标签，不估计整体准确率",
+  "memory_or_workload_effect": "未测量"
+}

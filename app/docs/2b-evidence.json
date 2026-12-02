@@ -1,0 +1,816 @@
+{
+  "format": "2b-implementation-evidence-v1",
+  "run_id": "20261202T0450194201761Z-2b-9aeb22c2",
+  "status": "implemented_pending_coordinator_acceptance",
+  "complete": true,
+  "coordinator_acceptance": "not_self_approved",
+  "recorded_at_utc": "2026-12-02T06:54:57.441016+00:00",
+  "authority": [
+    "D-020",
+    "D-021",
+    "D-022"
+  ],
+  "frozen_inputs": {
+    "app/docs/2b-learning-path-proposal.md": {
+      "expected": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b",
+      "actual": "63fa97b615e8cdaae31dce83910742a4caf6777b590faed21d1a40c28c4d501b"
+    },
+    "app/docs/2b-path-scenarios-v2.json": {
+      "expected": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523",
+      "actual": "6e1283000fe3667a71a8f06dca1cfebe10d31a0cb20aa4bedf904df13d179523"
+    },
+    "app/docs/2b-custom-role-requirements-v1.md": {
+      "expected": "b4e24e4226efaf7d29dd1bb4c5230279a2cc339a6273bbbac978e757bc11c0b7",
+      "actual": "b4e24e4226efaf7d29dd1bb4c5230279a2cc339a6273bbbac978e757bc11c0b7"
+    },
+    "app/docs/2b-custom-role-requirements-v1.json": {
+      "expected": "bcdb5e9b24ed047b0564f1b5f129357b4f95264d2d92163394650cd803fe1bbe",
+      "actual": "bcdb5e9b24ed047b0564f1b5f129357b4f95264d2d92163394650cd803fe1bbe"
+    }
+  },
+  "protected_inputs": {
+    "app/backend/migrations/versions/0001_initial_modular_study_schema.py": {
+      "expected": "0bf21a28307cafcc1600b8cd1edffd0fa4165f68adf999f4dae1baf03b60cfd0",
+      "actual": "0bf21a28307cafcc1600b8cd1edffd0fa4165f68adf999f4dae1baf03b60cfd0"
+    },
+    "app/backend/migrations/versions/0002_note_sync_identities_snapshots_staging_.py": {
+      "expected": "ba1cc3644cde143ddb3a343ecb87561789d7fceb49252d2d2410b840a5ce7af5",
+      "actual": "ba1cc3644cde143ddb3a343ecb87561789d7fceb49252d2d2410b840a5ce7af5"
+    },
+    "app/backend/migrations/versions/0003_ai_document_import.py": {
+      "expected": "c6c9180074caf2497a85ca35bf0dc45fe776f5a5352389b5e3e2c303c8eea75f",
+      "actual": "c6c9180074caf2497a85ca35bf0dc45fe776f5a5352389b5e3e2c303c8eea75f"
+    },
+    "app/backend/migrations/versions/0004_sync_async_preview_revisions.py": {
+      "expected": "82c3873a5e578d658955cd69e36b58317ed064c50c21768a56db7609b831d128",
+      "actual": "82c3873a5e578d658955cd69e36b58317ed064c50c21768a56db7609b831d128"
+    },
+    "app/backend/migrations/versions/0005_resume_notebooks.py": {
+      "expected": "ef761ea110e9b5e0a3672febe3cd01fa21fa936e32000bc0f4b178b1aedbebcb",
+      "actual": "ef761ea110e9b5e0a3672febe3cd01fa21fa936e32000bc0f4b178b1aedbebcb"
+    },
+    "app/backend/migrations/versions/0006_resume_question_imports.py": {
+      "expected": "eb35de5589f66d9f0ff60ad68c4237bda7f5dae78830cc3c44e50700c6c3a124",
+      "actual": "eb35de5589f66d9f0ff60ad68c4237bda7f5dae78830cc3c44e50700c6c3a124"
+    },
+    "app/backend/migrations/versions/0007_managed_images.py": {
+      "expected": "567c3721c553445becbdb744e55b6f22797039e00093fad838474fdad17515eb",
+      "actual": "567c3721c553445becbdb744e55b6f22797039e00093fad838474fdad17515eb"
+    },
+    "app/backend/migrations/versions/0008_learning_events.py": {
+      "expected": "a273c1af44ea4fdb7f2f0ff2625639f67c2c82742bc4eee844a5be953f5e689b",
+      "actual": "a273c1af44ea4fdb7f2f0ff2625639f67c2c82742bc4eee844a5be953f5e689b"
+    },
+    "app/backend/migrations/versions/0009_review_policy_states.py": {
+      "expected": "7f2dae5e1bff85643290d200cdf813f8b741e951d598d2fd05fd71b266ec7e03",
+      "actual": "7f2dae5e1bff85643290d200cdf813f8b741e951d598d2fd05fd71b266ec7e03"
+    },
+    "app/backend/migrations/versions/0010_knowledge_relations.py": {
+      "expected": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d",
+      "actual": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d"
+    },
+    "app/backend/requirements.lock.txt": {
+      "expected": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748",
+      "actual": "47ea64da49af799a48875bc0f78f288cb5dc589249bf7a56967cf6b3c2089748"
+    },
+    "app/backend/review/fsrs_profile_v1.json": {
+      "expected": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+      "actual": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e"
+    },
+    "app/frontend/package-lock.json": {
+      "expected": "baae144c14182fc13bcadb32c5cadb6d3b70e29bd692c6e07e899d66bb19c6f8",
+      "actual": "baae144c14182fc13bcadb32c5cadb6d3b70e29bd692c6e07e899d66bb19c6f8"
+    },
+    "app/frontend/package.json": {
+      "expected": "e6c1b2b57df16f4f1cd0a6b9e84e62041b1468a054ee24fea495ed03b988ac9d",
+      "actual": "e6c1b2b57df16f4f1cd0a6b9e84e62041b1468a054ee24fea495ed03b988ac9d"
+    }
+  },
+  "isolation": "Every execution uses a fresh project/data copy under this run; dependencies reused, no production DB.",
+  "signing": {
+    "key_id": "isolated-key-v1 (runner), isolated-test-key-v1 (unit fixture)",
+    "secret": "secrets.token_hex(32) generated in child-local env; raw value never archived"
+  },
+  "command_groups_are_not_added_together": true,
+  "command_rounds": [
+    {
+      "round": "b1-b3-contracts-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b1-b3-contracts-r2/command.json",
+      "command_sha256": "60b30211f41a20a1c563e612f125903188fd0c7e89dea95a150d6eba89b00bd9",
+      "exit_code": 1,
+      "command_wall_seconds": 6.65484919998562,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b1-b3-contracts-r2\\project",
+      "tests": {
+        "passed": 51,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 52,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b1-b3-contracts-r2/junit.xml",
+        "junit_sha256": "1fd4fc23daa6997c3129039894d51aa7398f028c93d346305accefe26eeda179"
+      }
+    },
+    {
+      "round": "b1-b3-contracts-r3",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b1-b3-contracts-r3/command.json",
+      "command_sha256": "aeb6c94b54c9cab87de80e79d775d7e68e8057fe70b11b7ff145ace9ce63dd52",
+      "exit_code": 0,
+      "command_wall_seconds": 6.260667799971998,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b1-b3-contracts-r3\\project",
+      "tests": {
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 52,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b1-b3-contracts-r3/junit.xml",
+        "junit_sha256": "dbfc574a6b1f5470bebd745a8fd171e5910a37ce74404f94a6fd52bc4a4be450"
+      }
+    },
+    {
+      "round": "b2-b3-rules-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b2-b3-rules-r1/command.json",
+      "command_sha256": "2fe925f47a3ce567b1c1fa26ce2b74fd71c2953b6c8216e71c181b689de20254",
+      "exit_code": 1,
+      "command_wall_seconds": 4.118909399956465,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b2-b3-rules-r1\\project",
+      "tests": {
+        "passed": 45,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 46,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b2-b3-rules-r1/junit.xml",
+        "junit_sha256": "c521bdf6332ead5d6e578abf848de1dc0013c0be8d6ec2b73ab9e21315bc318a"
+      }
+    },
+    {
+      "round": "b4-2a-head-contracts-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-2a-head-contracts-r2/command.json",
+      "command_sha256": "1498522ddbb39f67204161d7bdb3f1b209d3c03bccd8fb94b4c6edc7fffad129",
+      "exit_code": 0,
+      "command_wall_seconds": 15.989954599994235,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b4-2a-head-contracts-r2\\project",
+      "tests": {
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 40,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-2a-head-contracts-r2/junit.xml",
+        "junit_sha256": "c0a7f3dc6c76c64cc9dc2927ba7c5d31dc53c6575068b78284ceb9d398d441b2"
+      }
+    },
+    {
+      "round": "b4-b6-compat-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-b6-compat-r2/command.json",
+      "command_sha256": "47d63bae8c172ec2a6427ebb29311044536bc22e8fb773ca351707b7d32be9cb",
+      "exit_code": 0,
+      "command_wall_seconds": 18.328762299963273,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b4-b6-compat-r2\\project",
+      "tests": {
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 28,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-b6-compat-r2/junit.xml",
+        "junit_sha256": "b40d6e5a1e5cc42e13607e1996ea7374608e18476caf10ea88daa5d6118b9856"
+      }
+    },
+    {
+      "round": "b4-full-regression-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-full-regression-r1/command.json",
+      "command_sha256": "0437070562094670df1f23a9c1eb21938e812527fd5c52934a166d99322defe0",
+      "exit_code": 1,
+      "command_wall_seconds": 232.48139609995997,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b4-full-regression-r1\\project",
+      "tests": {
+        "passed": 724,
+        "failed": 7,
+        "skipped": 7,
+        "errors": 0,
+        "total": 738,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-full-regression-r1/junit.xml",
+        "junit_sha256": "d82357f79be52d11383e302f34fce6cefd3cae35a81267d23021b20e478b0153"
+      }
+    },
+    {
+      "round": "b4-goals-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-goals-r1/command.json",
+      "command_sha256": "02dace8ae9eabbde8ba5eb2c1e405bd82de664c3f3590749d4621cdf98a27347",
+      "exit_code": 0,
+      "command_wall_seconds": 12.926634400035255,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b4-goals-r1\\project",
+      "tests": {
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 22,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b4-goals-r1/junit.xml",
+        "junit_sha256": "ec50bb315e03b29f2c9af39ff590ae7751ce8be825abd4d1ba8e060a41dd4e9d"
+      }
+    },
+    {
+      "round": "b5-frontend-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-frontend-r1/command.json",
+      "command_sha256": "30bee30e0c2d321fb02c2de5520642bdb9c2deea41fbc66217648504c5d4dc25",
+      "exit_code": 0,
+      "command_wall_seconds": 8.697925199987367,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-frontend-r1\\project",
+      "tests": {
+        "passed": 114,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 114,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-frontend-r1/junit.xml",
+        "junit_sha256": "5a3737687e94505c6b47a016f92613bb935e069b6162ed38b7e42fb61c909ef2"
+      }
+    },
+    {
+      "round": "b5-paging-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-paging-r1/command.json",
+      "command_sha256": "0fe14484725711167f0da2923fe9356bcd6c853e1a754b178f1d4c7c9ab55db0",
+      "exit_code": 0,
+      "command_wall_seconds": 48.181139199994504,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-paging-r1\\project",
+      "tests": {
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 22,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-paging-r1/junit.xml",
+        "junit_sha256": "1c3445cd164a981bd08af2b336585e823c5a656b147dc2364584c45ed4d5d93a"
+      }
+    },
+    {
+      "round": "b5-paging-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-paging-r2/command.json",
+      "command_sha256": "539a64df500f6b78f4569059584a93a366195ede711d504370d50b8898ff8b2c",
+      "exit_code": 0,
+      "command_wall_seconds": 55.48752079997212,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-paging-r2\\project",
+      "tests": {
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 24,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-paging-r2/junit.xml",
+        "junit_sha256": "e446916ddd95381b59a34f20c683fedc65af6e2fffd2898d0afc4591fd99d5a9"
+      }
+    },
+    {
+      "round": "b5-ui-build-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-ui-build-r1/command.json",
+      "command_sha256": "ec7cd4ad858024503bac3674dd5be0bde17a76a1735728d114c021505c4e8f1c",
+      "exit_code": 0,
+      "command_wall_seconds": 8.605493900016882,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-ui-build-r1\\project"
+    },
+    {
+      "round": "b5-ui-typecheck-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-ui-typecheck-r1/command.json",
+      "command_sha256": "75a0bcca041b3acbc2b4e4ba7300f7f81b258fa877aa7ed2ae95dfbf2688bb05",
+      "exit_code": 0,
+      "command_wall_seconds": 8.917362799984403,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-ui-typecheck-r1\\project"
+    },
+    {
+      "round": "b5-ui-typecheck-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b5-ui-typecheck-r2/command.json",
+      "command_sha256": "81fa258c0ba6af8e42f64ea33deaad2d0d760bc75a66742acacdaab6b4d7082b",
+      "exit_code": 0,
+      "command_wall_seconds": 7.2565210000029765,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b5-ui-typecheck-r2\\project"
+    },
+    {
+      "round": "b6-authority-recovery-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-authority-recovery-r1/command.json",
+      "command_sha256": "c9792f6848ad6fc781151c9872b87ca2bb7aaa5c5e2666dcbb3f691e747af987",
+      "exit_code": 0,
+      "command_wall_seconds": 19.216501499991864,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-authority-recovery-r1\\project",
+      "tests": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 11,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-authority-recovery-r1/junit.xml",
+        "junit_sha256": "7688be83037c4e2bbf09b3f670f2cd2cee2e67e5fced1c6a69838770f80abba2"
+      }
+    },
+    {
+      "round": "b6-auxiliary-contracts-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-auxiliary-contracts-r1/command.json",
+      "command_sha256": "3e87cbe489c65730dc6c611db80dcda1dc380842ae9aa47c697f4ebcb3eae7ff",
+      "exit_code": 0,
+      "command_wall_seconds": 4.977847600006498,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-auxiliary-contracts-r1\\project"
+    },
+    {
+      "round": "b6-chrome-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-chrome-r1/command.json",
+      "command_sha256": "37537f83e641fff224a5b6bbc4a21869943d6ad25c8869ecbd8eb6f8054561d5",
+      "exit_code": 1,
+      "command_wall_seconds": 40.68501760001527,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-chrome-r1\\project"
+    },
+    {
+      "round": "b6-chrome-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-chrome-r2/command.json",
+      "command_sha256": "0b96f56469c7a9242908a5f22f7f9a278a29ae029ca626c79f9e5a1909cd1f8d",
+      "exit_code": 0,
+      "command_wall_seconds": 43.483932800008915,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-chrome-r2\\project"
+    },
+    {
+      "round": "b6-concurrent-private-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-concurrent-private-r1/command.json",
+      "command_sha256": "d4f684b3aecdbeeda410c31858f320c561dcdd7f5dcf0c83aca428866dad691f",
+      "exit_code": 0,
+      "command_wall_seconds": 33.99187579995487,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-concurrent-private-r1\\project",
+      "tests": {
+        "passed": 33,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 33,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-concurrent-private-r1/junit.xml",
+        "junit_sha256": "00ac9007f2d9cba9e40577ce63535b11f8b1e6f361831874afaf5a8c350de62a"
+      }
+    },
+    {
+      "round": "b6-deep-privacy-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-deep-privacy-r1/command.json",
+      "command_sha256": "be05e2eb2868d06046f73f56acb7cebd309c5af9e9f7221092a0bcccd02a4b38",
+      "exit_code": 0,
+      "command_wall_seconds": 73.64409980003256,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-deep-privacy-r1\\project",
+      "tests": {
+        "passed": 94,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 94,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-deep-privacy-r1/junit.xml",
+        "junit_sha256": "75e857be2a19c4d4ad570e7715709e10141924e75b73d49f5ccc3bd70ea3608c"
+      }
+    },
+    {
+      "round": "b6-fixed-comparison-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-fixed-comparison-r1/command.json",
+      "command_sha256": "308577c0ed3ad5bbd7d592a7923715a53ae8f5c287046eb1ace28504be0639cd",
+      "exit_code": 0,
+      "command_wall_seconds": 1.3116394000244327,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-fixed-comparison-r1\\project"
+    },
+    {
+      "round": "b6-fixed-comparison-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-fixed-comparison-r2/command.json",
+      "command_sha256": "3a44a0c77c174414509b485f61a13ef198b916ba8570271022063579d978e6e8",
+      "exit_code": 0,
+      "command_wall_seconds": 1.4554263000027277,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-fixed-comparison-r2\\project"
+    },
+    {
+      "round": "b6-full-backend-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r1/command.json",
+      "command_sha256": "7e53a4acda30fbedd961e81d3e4e4dd55a80bb30a693f1d5887f4f0a9565dd84",
+      "exit_code": 0,
+      "command_wall_seconds": 359.72871060000034,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-full-backend-r1\\project",
+      "tests": {
+        "passed": 793,
+        "failed": 0,
+        "skipped": 7,
+        "errors": 0,
+        "total": 800,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r1/junit.xml",
+        "junit_sha256": "ccc96db2da2546269a29fbf25ddadb05da3f66171739012e7061d51d2f129285"
+      }
+    },
+    {
+      "round": "b6-full-backend-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r2/command.json",
+      "command_sha256": "7c4f6beb688c86f1e737cef8e90abd4486125961a6d9be11443a2e3c3b93e5f8",
+      "exit_code": 0,
+      "command_wall_seconds": 359.6654021999566,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-full-backend-r2\\project",
+      "tests": {
+        "passed": 797,
+        "failed": 0,
+        "skipped": 7,
+        "errors": 0,
+        "total": 804,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r2/junit.xml",
+        "junit_sha256": "4e1fdade5498f9c7180c9de67bc3ac30bc8e509827b8e3334b18079bade12554"
+      }
+    },
+    {
+      "round": "b6-full-frontend-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-frontend-r1/command.json",
+      "command_sha256": "bdabdae79296b0540d47d11dac8b395a15c7f5868e8c14b38bb436c9bc038b1d",
+      "exit_code": 0,
+      "command_wall_seconds": 10.913805899966974,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-full-frontend-r1\\project",
+      "tests": {
+        "passed": 116,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 116,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-frontend-r1/junit.xml",
+        "junit_sha256": "bd4ce3fa6d1c309c8a762193d777006594b720e0ac06689985e7d28271037f88"
+      }
+    },
+    {
+      "round": "b6-migration-compat-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-migration-compat-r1/command.json",
+      "command_sha256": "cf3f0ce7a214ad43a68ad5a333507a92c5aa14a1be49403256b90df9fb648cc6",
+      "exit_code": 1,
+      "command_wall_seconds": 10.723209299962036,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-migration-compat-r1\\project",
+      "tests": {
+        "passed": 10,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "total": 11,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-migration-compat-r1/junit.xml",
+        "junit_sha256": "d12e09caff62d9a60e3b637f6866309f1c21e636755ae02907dc8106932d8a7c"
+      }
+    },
+    {
+      "round": "b6-old-reader-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-old-reader-r1/command.json",
+      "command_sha256": "db7b5acd454ff86018050b2311038eb63cb4209a8dc44b440257135a0f586ac0",
+      "exit_code": 0,
+      "command_wall_seconds": 0.9220428999979049,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-old-reader-r1\\project"
+    },
+    {
+      "round": "b6-reader-producer-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-reader-producer-r1/command.json",
+      "command_sha256": "f87fbcdb5a6d28658cef5a01147fe98fa519426cb4e5806fa0ee2f48b9648231",
+      "exit_code": 0,
+      "command_wall_seconds": 2.335689800034743,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-reader-producer-r1\\project"
+    },
+    {
+      "round": "b6-typecheck-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-typecheck-r1/command.json",
+      "command_sha256": "9eeee7a185b207b2cb6cf69b9ed68a52f6ac8f96f249a3b072dbf77fe82351b6",
+      "exit_code": 0,
+      "command_wall_seconds": 11.989050100033637,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\b6-typecheck-r1\\project"
+    },
+    {
+      "round": "baseline-backend",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-backend/command.json",
+      "command_sha256": "0f7c815a8957bf20ffa77d94885733f1f46eada75c2a41e5269e8ea1888e4ff5",
+      "exit_code": 1,
+      "command_wall_seconds": 221.50826380000217,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\baseline-backend\\project",
+      "tests": {
+        "passed": 639,
+        "failed": 23,
+        "skipped": 7,
+        "errors": 0,
+        "total": 669,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-backend/junit.xml",
+        "junit_sha256": "afad4c18ebb5cdd65c0ab8b435fadcd0afc8b489fbecab11933dcd0b6076ff00"
+      }
+    },
+    {
+      "round": "baseline-backend-configured",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-backend-configured/command.json",
+      "command_sha256": "a8fbdfa9bf7f3df82a609900c8c63e2bdd75623f6f3715517102baf3b3a4c1e9",
+      "exit_code": 0,
+      "command_wall_seconds": 215.52840409998316,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\baseline-backend-configured\\project",
+      "tests": {
+        "passed": 662,
+        "failed": 0,
+        "skipped": 7,
+        "errors": 0,
+        "total": 669,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-backend-configured/junit.xml",
+        "junit_sha256": "963558bd0ed0fe21079e1ee31d4214ebd98539baaf65b20e7b9afb135dc0c03c"
+      }
+    },
+    {
+      "round": "baseline-frontend",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-frontend/command.json",
+      "command_sha256": "a7d5443c6a8fa614a338f7dc9e3a9d98967e656578730eb934ec20ccd9721182",
+      "exit_code": 1,
+      "command_wall_seconds": 0.04138369997963309,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\baseline-frontend\\project"
+    },
+    {
+      "round": "baseline-frontend-configured",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-frontend-configured/command.json",
+      "command_sha256": "a9bbe9d221b29655b01599877b59195a5004dfea363a1163ab7f2b091eccd5c0",
+      "exit_code": 0,
+      "command_wall_seconds": 8.783636100008152,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\baseline-frontend-configured\\project",
+      "tests": {
+        "passed": 104,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 104,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-frontend-configured/junit.xml",
+        "junit_sha256": "158686a9f24d0107271f8906157aa65d76fb74c72cf560f142fd4e9ea79de78a"
+      }
+    },
+    {
+      "round": "baseline-frontend-node",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-frontend-node/command.json",
+      "command_sha256": "d62ac40aa470c918d67fa4988d75c855325affcd7f7add91336a59e9961db902",
+      "exit_code": 1,
+      "command_wall_seconds": 8.489429100009147,
+      "business_latency_measurement": false,
+      "source_mode": "baseline",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\baseline-frontend-node\\project"
+    },
+    {
+      "round": "human-review-packet-r1",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/human-review-packet-r1/command.json",
+      "command_sha256": "97e49efb544e2f27e7b2c1173f97a5a5aa1a78a145726c0d00db3e616ff51e4c",
+      "exit_code": 0,
+      "command_wall_seconds": 4.900586400006432,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\human-review-packet-r1\\project",
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 1,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/human-review-packet-r1/junit.xml",
+        "junit_sha256": "2c42f75b5e2d16f291ac687db6b35ef8deb3119512dabba5779cdc0f6ad6619a"
+      }
+    },
+    {
+      "round": "human-review-packet-r2",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/human-review-packet-r2/command.json",
+      "command_sha256": "0eb9203129e421ec08d819556b5ceff5b668bb5e5cc859e73beeb738d462469e",
+      "exit_code": 0,
+      "command_wall_seconds": 4.776800199993886,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\human-review-packet-r2\\project",
+      "tests": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total": 1,
+        "junit_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/human-review-packet-r2/junit.xml",
+        "junit_sha256": "bc5d006cee9881ba1c2d62e84d46e1e92f459ff5e698fd7432fd666d4a1dc675"
+      }
+    },
+    {
+      "round": "schema-0011-freeze",
+      "command_file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/schema-0011-freeze/command.json",
+      "command_sha256": "0970deb7ef9024fd5b2ad27048f6a01a5113234c3082ba6d7039b47326e3e4eb",
+      "exit_code": 0,
+      "command_wall_seconds": 2.634523699991405,
+      "business_latency_measurement": false,
+      "source_mode": "current",
+      "execution_copy": "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-implementation\\20261202T0450194201761Z-2b-9aeb22c2\\rounds\\schema-0011-freeze\\project"
+    }
+  ],
+  "human_review": {
+    "file": "app/docs/2b-human-review-results-v1.json",
+    "sha256": "1267a0f497fc56cd2b9b551dbb5b90758061bd83b89a8c0067b2796ba2c4788b",
+    "raw_reply": "接受 H01～H06 原因解释，不批准真实图发布",
+    "explanation_cases_accepted": 6,
+    "production_publication_approved": false,
+    "new_local_human_confirmation_records": 0,
+    "premise_limit": "H02 synthetic prerequisite graph; all DB reviews test_simulation"
+  },
+  "gaps": [],
+  "real_learning_benefit": "未测量",
+  "burden_improvement": "未测量",
+  "performance": "未测量",
+  "cost_improvement": "未测量",
+  "dependency_installs": false,
+  "production_database_connected": false,
+  "git_staged_or_committed": false,
+  "third_stage_started": false,
+  "B1_B6": {
+    "B1": "implemented_and_isolated_engineering_verification_completed",
+    "B2": "implemented_and_isolated_engineering_verification_completed",
+    "B3": "implemented_and_isolated_engineering_verification_completed",
+    "B4": "implemented_and_isolated_engineering_verification_completed",
+    "B5": "implemented_and_isolated_engineering_verification_completed",
+    "B6": "implemented_and_isolated_engineering_verification_completed"
+  },
+  "final_backend": {
+    "failed": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 797,
+    "total": 804,
+    "junit": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r2/junit.xml",
+    "sha256": "4e1fdade5498f9c7180c9de67bc3ac30bc8e509827b8e3334b18079bade12554",
+    "skips": [
+      {
+        "name": "test_algorithm_table_acceptance_sample_and_shared_identity",
+        "reason": "The legacy 174-row algorithm source is not part of the fictional public examples."
+      },
+      {
+        "name": "test_snapshot_ids_counts_sources_topics_and_gaps",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_sources_are_contiguous_and_unlocated_are_snapshot_only",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_project_evidence_and_shared_identity",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_combined_filters_and_explicit_order",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_publish_is_deterministic_and_idempotent",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      },
+      {
+        "name": "test_full_registered_notes_copy_and_complete_spring_answer",
+        "reason": "Legacy 1250-question regressions require the ignored personal baseline; see docs/repository-privacy.md. Public bootstrap tests run independently."
+      }
+    ]
+  },
+  "final_frontend": {
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 116,
+    "total": 116,
+    "junit": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-frontend-r1/junit.xml",
+    "sha256": "bd4ce3fa6d1c309c8a762193d777006594b720e0ac06689985e7d28271037f88",
+    "skips": []
+  },
+  "final_typecheck": {
+    "round": "b6-typecheck-r1",
+    "exit_code": 0
+  },
+  "final_build_and_chrome": {
+    "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-chrome-r2/project/app/artifacts/2b-implementation/browser-r2/browser-report.json",
+    "sha256": "094db4f55e55ea5b1811cb1d36cb07d1c8a0d4a581edfe4adfd4d671b61ffb8c",
+    "checks": 14,
+    "build": "real Vite build before Chrome in the same source copy",
+    "status": "passed",
+    "js_errors": 0,
+    "external_requests": 0
+  },
+  "coverage": {
+    "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/case-coverage-v1/coverage.json",
+    "sha256": "bbb26e496f97d94bdf1b86ac7304414232ecf40efa35016646b10b25ef82621a",
+    "design_contracts": 94,
+    "pure_replays": 33,
+    "representative_integration_or_ui_contracts": 61,
+    "not_94_literal_database_imports": true,
+    "not_human_gold": true
+  },
+  "fixed_comparison": {
+    "cases": 33,
+    "unit": "per-case synthetic design knowledge identity instances",
+    "baseline_omissions": 70,
+    "candidate_omissions": 0,
+    "candidate_extras": 0,
+    "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-fixed-comparison-r2/comparison/comparison.json",
+    "sha256": "d8a7d684642d609125febac882e3e9f8b9d33931b9575048453a51952ee13ce3",
+    "human_path_quality": "未测量",
+    "learning_effect": "未测量"
+  },
+  "reference_200": {
+    "sample": 200,
+    "at": "2026-12-31T15:59:59Z",
+    "memory_differences": 0,
+    "due_differences": 0,
+    "C3_differences": 0,
+    "raw": {
+      "baseline-backend-configured": {
+        "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/baseline-backend-configured/tmp/test_online_and_offline_same_20/reference-200.json",
+        "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+        "preserved_copy": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/finalization/20261202T065455986604Z/baseline-backend-configured-reference-200.json"
+      },
+      "b6-full-backend-r2": {
+        "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r2/tmp/test_online_and_offline_same_20/reference-200.json",
+        "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4",
+        "preserved_copy": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/finalization/20261202T065455986604Z/b6-full-backend-r2-reference-200.json"
+      }
+    }
+  },
+  "all_prior_table_preservation": {
+    "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-full-backend-r2/tmp/test_all_prior_tables_and_back0/all-prior-table-preservation.json",
+    "sha256": "240653224cf3c20417d4e39173263815e61d5ec04c5f614d0178655dcfe8a030",
+    "old_fact_tables": 61,
+    "all_prior_tables": 62,
+    "allowed_metadata_changes": [
+      "alembic_version 0010→0011",
+      "one new internal incarnation setting"
+    ]
+  },
+  "migration": {
+    "head": "0011",
+    "old_0001_through_0010_unchanged": true,
+    "signature_old_heads_unchanged": true,
+    "first_ten_signature_records": "byte-equivalent JSON values",
+    "unique_backup_and_failure_atomicity": "actual tests, final full JUnit",
+    "only_retired_is_fact": true,
+    "rollback": "same-version LEARNING_PATH_ENABLED=0"
+  },
+  "old_reader_execution": {
+    "file": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/rounds/b6-old-reader-r1/old-reader-result.json",
+    "status": "frozen reader-v4 actually rejected truthful new 0011 ZIP"
+  },
+  "delivery_records": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/finalization/20261202T065455986604Z",
+  "source_inventory": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/finalization/20261202T065455986604Z/source-after.json",
+  "change_list": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/finalization/20261202T065455986604Z/changes.json",
+  "expected_seal": "app/artifacts/2b-implementation/20261202T0450194201761Z-2b-9aeb22c2/seal-v1/manifest.json",
+  "limits": [
+    "Real graph publication is not approved; all engineering publications test_simulation.",
+    "M2 human-audited prerequisite-expression quality is not measured; 33 AI design comparisons are engineering assertions only.",
+    "Fixed-only cannot produce new qualified four-level ratings; private questions remain read-only gaps.",
+    "Seven existing skips are not passes; no true learning/burden/performance/cost benefit measured.",
+    "Old full backups may bring back earlier goals after explicit recovery; no deletion facts invented."
+  ]
+}

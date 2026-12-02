@@ -1,0 +1,66 @@
+{
+  "run_id": "20261201T081459734100Z-coord-ea8ae06e",
+  "date_singapore": "2026-12-01",
+  "decision": "D-016",
+  "status": "2A首次统筹验收暂不通过，六项P2待集中修复后总复验",
+  "submission_run_id": "20261130T075531140058Z-70767964",
+  "review_methods": ["独立全量后端/前端", "独立类型与构建", "独立正常真实Chrome闭环", "领域/备份/前端标签三路静态复审", "新增后端反例与真实sync发布", "新增真实Chrome错误展示复现", "独立封存及来源哈希核对"],
+  "independent_results": {
+    "backend": {"passed": 629, "failed": 0, "errors": 0, "skipped": 7, "path": "rounds/backend-all/junit.xml"},
+    "frontend": {"passed": 102, "failed": 0, "skipped": 0, "path": "rounds/frontend-all/stdout.txt"},
+    "typecheck_and_build": {"exit_code": 0, "path": "rounds/frontend-build/command.json"},
+    "normal_chrome": {"passed": 50, "failed": 0, "skipped": 0, "path": "rounds/chrome/browser/report.json", "nature": "公开合成，test_simulation审核"},
+    "counterexamples": {"passed": 0, "failed": 7, "errors": 0, "skipped": 0, "path": "rounds/counterexamples/junit.xml"},
+    "real_sync_counterexample": {"passed": 0, "failed": 1, "errors": 0, "skipped": 0, "deselected": 7, "path": "rounds/live-sync-counterexample/junit.xml"},
+    "counterexamples_final_reproduction": {"passed": 0, "failed": 8, "errors": 0, "skipped": 0, "path": "rounds/counterexamples-final/junit.xml", "note": "当前固定反例脚本的完整重跑，不与历史轮次相加"},
+    "ui_counterexamples": {"observed_incorrect_behaviors": 3, "app_page_errors": [], "path": "rounds/ui-counterexamples/proof/observed.json", "note": "用于确认两个展示缺陷，不计入正常测试通过数"},
+    "integration_head": {"status": "passed", "path": "rounds/integration-head/drill/report.json"},
+    "learning_event_drill": {"status": "passed", "old_tables_unchanged": 43, "path": "rounds/learning-drill/report.json"},
+    "reference_200": {"sample_size": 200, "differences": 0, "sha256": "9445e35d63f7757380c5a1bad5a5487fa317c35abc3fd47e10d9140b8a8f01d4", "path": "rounds/backend-all/tmp/test_online_and_offline_same_20/reference-200.json"},
+    "skips": "6项私有基线和缺失旧174行样本；详情见JUnit，不计为通过"
+  },
+  "findings": [
+    {"id": "ACC-2A-001", "priority": "P2", "status": "open", "summary": "题目答案更新后旧版本来源仍current，新capture也选择旧答案", "actual_reproduction": "3条失败断言，含真实sync扫描/事务发布", "files": ["app/backend/knowledge/provenance.py:21", "app/backend/knowledge/provenance.py:145"]},
+    {"id": "ACC-2A-002", "priority": "P2", "status": "open", "summary": "伪造来源路径/行号/文档hash/source_id/版本的展开快照仍可接受并标current", "actual_reproduction": "1条失败断言", "files": ["app/backend/knowledge/provenance.py:34", "app/backend/knowledge/provenance.py:106"]},
+    {"id": "ACC-2A-003", "priority": "P2", "status": "open", "summary": "关系类型由related_to改prerequisite且不改hash，三个备份入口仍接受", "actual_reproduction": "export/restore/confirm三条失败断言，原schema触发器恢复且FK/完整性合法", "files": ["app/backend/knowledge/service.py:98", "app/backend/knowledge/service.py:517"]},
+    {"id": "ACC-2A-004", "priority": "P2", "status": "open", "summary": "后续知识命令占用恢复确认键，原确认结果无法幂等重取", "actual_reproduction": "1条失败断言", "files": ["app/backend/knowledge/service.py:59", "app/backend/review/restore.py:67"]},
+    {"id": "ACC-2A-005", "priority": "P2", "status": "open", "summary": "关系审核和私有旧版本标题使用最新端点名称，偏离实际绑定修订", "actual_reproduction": "真实Chrome两条路径及截图", "files": ["app/frontend/src/pages/KnowledgePage.vue:30", "app/frontend/src/pages/KnowledgePage.vue:260", "app/frontend/src/pages/KnowledgePage.vue:302"]},
+    {"id": "ACC-2A-006", "priority": "P2", "status": "open", "summary": "最终发布/回滚预览仅计数，无具体前后差异且撤回对象消失", "actual_reproduction": "真实Chrome及实际API预览，截图和原始JSON", "files": ["app/backend/knowledge/service.py:449", "app/frontend/src/pages/KnowledgePage.vue:276"]}
+  ],
+  "preservation_verification": {
+    "manifest_files": 10873,
+    "independent_checksum_entries": 10874,
+    "source_files": 473,
+    "protected_sources": 71,
+    "old_artifact_files": 21001,
+    "issues": [],
+    "installed_packages_unchanged": true,
+    "submission_checksums_sha256": "fac1859e49fd09f4a1cd8f56e23edb5ff8177ed9e0a4fae25b1fba20591280c9",
+    "code_sha256": "4a68d4337d1dc1adb885f97f19149d85349534fba370535301a934f3b2f89bec",
+    "path": "delivery-verification.json"
+  },
+  "human_semantic_review": {
+    "accepted_packet_ids": ["HR-C01", "HR-P01", "HR-R01"],
+    "reply_files": 2,
+    "evidence_internally_consistent": true,
+    "scope": "本机用户对独立包三项接受的归档声明；非外部认证身份，非原15全接受，非业务库具体revision自动审核",
+    "automatic_publication": false,
+    "original_fifteen_unchanged": true,
+    "overall_accuracy": "未测量"
+  },
+  "scope": {
+    "application_source_modified": false,
+    "repository_tests_modified": false,
+    "dependencies_installed": false,
+    "formal_database_access": false,
+    "external_model_calls": false,
+    "git_stage_or_commit": false,
+    "phase_2b_started": false,
+    "writes": "独立公开/合成验收目录、两份验收文档及PLANS追加；前端构建生成dist"
+  },
+  "stage_gate": {"stage1": "D-012已验收保持", "2A": "六项P2集中修复后统筹总复验", "2B_and_later": "未开放"},
+  "preserved_decisions": ["D-015和P2A-01～06", "C1-C5及冻结C4", "D-012一期验收", "D-013/D-014设计审核历史"],
+  "artifact_root": "app/artifacts/2a-implementation/20261201T081459734100Z-coord-ea8ae06e",
+  "measurements": {"real_memory": "未测量", "workload_benefit": "未测量", "performance_benefit": "未测量", "test_count_is_business_gain": false},
+  "next_step": "原完整2A范围集中修复ACC-2A-001～006，保留原反例和旧证据；实施方提交后由统筹统一复验关闭，不自行开始2B"
+}

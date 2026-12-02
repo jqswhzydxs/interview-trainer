@@ -58,15 +58,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output-dir', required=True, type=Path)
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--target-revision', choices=('0009', '0010', 'head'), default='head',
+                        help='Keep the original 0009 branch explicit; head records its actual schema')
     args = parser.parse_args()
     folder = args.output_dir.resolve()
-    if not folder.is_relative_to(APP/'artifacts/1c') or folder.exists():
-        parser.error('a NEW directory under app/artifacts/1c is required')
+    if not any(folder.is_relative_to(APP / root) for root in ('artifacts/1c', 'artifacts/2a-implementation')) or folder.exists():
+        parser.error('a NEW directory under app/artifacts/1c or app/artifacts/2a-implementation is required')
     folder.mkdir(parents=True)
-    report = dict(started_at=datetime.now(timezone.utc).isoformat(), database=str(folder/'study.db'), nature='public-synthetic', checks=[])
+    report = dict(started_at=datetime.now(timezone.utc).isoformat(), database=str(folder/'study.db'), nature='public-synthetic',
+                  target_revision_requested=args.target_revision, checks=[])
     try:
-        engine = prepare(folder, 'head' if args.prepare_only else '0008')
+        engine = prepare(folder, args.target_revision if args.prepare_only else '0008')
         if args.prepare_only:
+            with engine.connect() as connection:
+                report['schema_head'] = connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()
             engine.dispose()
             save(folder/'prepared.json', report)
             print('PUBLIC_REVIEW_DB_READY', folder/'study.db')
@@ -89,12 +94,15 @@ def main():
         with writing(engine) as session:
             identity = session.scalar(select(Question.id).where(Question.active))
             service.act(session, identity, 'checkin')
-        before = audit(folder/'study.db'); save(folder/'before-0009.json', before)
-        command.upgrade(cfg, 'head')
-        after = audit(folder/'study.db'); save(folder/'after-0009.json', after)
+        before = audit(folder/'study.db'); save(folder/'before-0008.json', before)
+        command.upgrade(cfg, args.target_revision)
+        with engine.connect() as connection:
+            actual_head = connection.exec_driver_sql('SELECT version_num FROM alembic_version').scalar()
+        report.update(schema_before='0008', schema_after=actual_head)
+        after = audit(folder/'study.db'); save(folder/('after-' + actual_head + '.json'), after)
         assert all(after['tables'][t] == value for t,value in before['tables'].items())
-        report['checks'].append('0008-to-0009 preserves every old table row/hash')
-        command.downgrade(cfg, '0008'); command.upgrade(cfg, 'head')
+        report['checks'].append('0008-to-' + actual_head + ' preserves every old table row/hash')
+        command.downgrade(cfg, '0008'); command.upgrade(cfg, args.target_revision)
         report['checks'].append('empty additive tables downgrade and re-upgrade')
         with TestClient(create_app(engine)) as client:
             caps = client.get('/api/review/capabilities').json()
@@ -113,7 +121,7 @@ def main():
             payload=client.get('/api/backup/export').json(); assert payload['version']==3
             save(folder/'source-v3.json',payload)
             with Session(engine) as session: original_events=read_events(session)
-            second=folder/'merged'; second.mkdir(); target=prepare(second)
+            second=folder/'merged'; second.mkdir(); target=prepare(second, args.target_revision)
             with TestClient(create_app(target)) as target_client:
                 preview=target_client.post('/api/backup/preview',json=dict(payload=payload)).json()
                 response=target_client.post('/api/backup/import',json=dict(payload=payload,digest=preview['digest'],target_digest=preview['target_digest']))

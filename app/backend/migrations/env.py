@@ -19,6 +19,8 @@ else:
             # Python sqlite3 does not begin a transaction for DDL by default.
             # An explicit reservation makes a failed schema upgrade fully retryable.
             connection.exec_driver_sql("BEGIN IMMEDIATE")
+            if connection.exec_driver_sql('PRAGMA foreign_key_check').fetchone() is not None:
+                raise ValueError('迁移前数据库外键校验失败；未修改 schema，请从完整备份恢复')
             context.configure(
                 connection=connection, target_metadata=Base.metadata, render_as_batch=True
             )

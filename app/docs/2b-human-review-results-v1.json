@@ -1,0 +1,65 @@
+{
+  "format": "2b-human-explanation-review-results-v1",
+  "version": 1,
+  "recorded_at_utc": "2026-12-02T05:16:16.4255106Z",
+  "run_id": "20261202T0450194201761Z-2b-9aeb22c2",
+  "confirmation_source": "Actual user response to the six-chain review question in this conversation",
+  "raw_user_reply": "接受 H01～H06 原因解释，不批准真实图发布",
+  "pending_file_sha256": "bfc78e974fb0408b73fde594d7f1db56d9ab6f94e76ecad65f91c25ebc8d34b5",
+  "review_document_sha256": "9007d9b3d07bca458980b4816140c513e4855934096cd692c320f5a2e3f385a5",
+  "raw_output_sha256": "9fa36cfff5e3aa3424dd0fc230b636016507cf7ed0d6eb9e4d1358b985dda3e0",
+  "scope": "H01-H06 explanations only; H02 synthetic assumptions; no real graph publication",
+  "production_publication_approved": false,
+  "local_human_confirmation_records_created": 0,
+  "case_decisions": [
+    {
+      "id": "H01",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "ea1fa1f09044bbf46a1d6777ee4c7c46f064cbfce8fc1d7e9862df87b49f6627",
+      "output_sha256": "8b838f66ee3e76a368d86cc9fadbb04146a76b6d7cc1d3ef3d1c46d743c29d9b",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    },
+    {
+      "id": "H02",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "77a7714307e8e3415d16379c52feb35442d7e87cb518f788d44c05944bfb6530",
+      "output_sha256": "60fed6a83703a0b0ee654c5926e8edbeec22ff4a5901156f216ba05793fbd409",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    },
+    {
+      "id": "H03",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "1d3a5e1d6f75d0f15606bde948386835170ab296036e44e856b701bb190f2ce4",
+      "output_sha256": "b5b3d81a4d9f7d796b277ef9ead7db45b7a36ace2d3b07501430d6d44fa9e7ec",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    },
+    {
+      "id": "H04",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "387ae8f54b5eb554e9b0ad83ffff315842400bbf52e48418dbb1755950ad0a32",
+      "output_sha256": "df1c6457979695b15e122c1520e00cd516fd7f8b3aa0239f28d09f65d8d95ce4",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    },
+    {
+      "id": "H05",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "cf965c1849c67611d72ccbb5eed08c742595850cf9665895e21241025226f238",
+      "output_sha256": "7dbf0835686e246fed0f32f66f93d4c77eddb23528c7cfa92d69834d2b06c711",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    },
+    {
+      "id": "H06",
+      "decision": "accept_explanation_for_given_inputs",
+      "input_sha256": "6f6ac59a915bd773e1ff64b1f02dbd294c14d72224ecba9d8f4f83b8a59d346c",
+      "output_sha256": "68a6a00d167749547c1a8adf080caf6934cbc7308369820bf5e1103fa410073b",
+      "limitations": "给定输入下的原因解释；不是实际先修/映射发布或真实学习标签",
+      "production_publication_approved": false
+    }
+  ],
+  "real_learning_benefit": "未测量"
+}

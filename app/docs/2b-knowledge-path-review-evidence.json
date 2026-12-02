@@ -1,0 +1,414 @@
+{
+  "format": "2b-coordinator-proposal-review-v1",
+  "decision": "D-018",
+  "date_singapore": "2026-12-01",
+  "run_id": "20261201T150029534939Z-8bcb344d",
+  "verdict": "revision_required",
+  "technical_review_passed": false,
+  "implementation_authorized": false,
+  "reviewed_proposal": "2b-proposal-r1",
+  "reviewed_scenarios": "2b-path-scenarios-v1",
+  "retained_decisions": [
+    "D-012",
+    "D-015",
+    "D-017",
+    "C1-C5",
+    "frozen C4"
+  ],
+  "findings": [
+    {
+      "id": "PLAN-2B-001",
+      "priority": "P2",
+      "status": "open",
+      "title": "Retain ancestor ordering and blockers across ready intermediate nodes",
+      "proposal_lines": [
+        134,
+        137
+      ]
+    },
+    {
+      "id": "PLAN-2B-002",
+      "priority": "P2",
+      "status": "open",
+      "title": "Define cross-request pagination anchors and current validity checks",
+      "proposal_lines": [
+        166,
+        170
+      ]
+    },
+    {
+      "id": "PLAN-2B-003",
+      "priority": "P2",
+      "status": "open",
+      "title": "Define deleted-goal creation replay and key retention/reuse",
+      "proposal_lines": [
+        84,
+        88
+      ]
+    }
+  ],
+  "note": {
+    "id": "NOTE-2B-001",
+    "source": "app/backend/review/online.py:rate rejects POLICY_FIXED; private questions have no own rating events",
+    "consequence": "Under proposed rules, a fixed-mode learner with only checkins/self-reported mastered cannot acquire ready status; private-only question evidence remains unknown even when public FSRS is enabled.",
+    "required_decision": "Disclose restricted/diagnostic paths and precise unavailable progression actions in P2B-02/03; do not silently enable FSRS, synthesize ratings, or add private scoring. This note does not override the pending product choices.",
+    "execution": "source inspection only"
+  },
+  "counterexamples": {
+    "format": "2b-coordinator-static-design-counterexamples",
+    "version": 1,
+    "nature": "manual design reasoning; no application, path generator, tests or database executed",
+    "human_review_labels": [],
+    "cases": [
+      {
+        "finding": "PLAN-2B-001",
+        "proposal_lines": [
+          134,
+          137
+        ],
+        "graph": {
+          "prerequisites": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "role_seed": "C"
+        },
+        "states": {
+          "A": "unknown",
+          "B": "ready_by_rule",
+          "C": "weak"
+        },
+        "role_weights": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "r1_literal_pending_induced_graph": {
+          "nodes": [
+            "A",
+            "C"
+          ],
+          "edges": []
+        },
+        "manual_derivation": "Both pending nodes become indegree-zero if B is removed before ordering. C has severity 1 and A severity 2, so the documented priority puts C first. This contradicts retaining unknown ancestors across a ready intermediate node.",
+        "required_contract": "Retain transitive precedence across ready intermediates, e.g. order the full closure then omit ready steps; define inherited blockers. A must precede C and C must not be executable while A is unmet.",
+        "execution": "not run"
+      },
+      {
+        "finding": "PLAN-2B-002",
+        "proposal_lines": [
+          166,
+          170
+        ],
+        "first_page": {
+          "T": "2026-12-01T04:00:00Z",
+          "D": "2026-12-01",
+          "position": 0,
+          "all_fact_versions": "unchanged"
+        },
+        "second_page": {
+          "T": "2026-12-01T04:01:00Z",
+          "D": "2026-12-01",
+          "position": 1,
+          "all_fact_versions": "unchanged"
+        },
+        "manual_derivation": "Each request captures a new exact T while cursor binds input_digest and position. If digest covers the full declared input including T, page 2 mismatches despite unchanged facts. If T is omitted, its role in event/expiry selection still needs a defined contract.",
+        "required_contract": "Define a verifiable pagination anchor versus current-validity fingerprint. Unchanged pages must succeed; relevant fact, authorization, day/window or expiry changes must invalidate. Do not accept an arbitrary client replay time as current authorization.",
+        "execution": "not run"
+      },
+      {
+        "finding": "PLAN-2B-003",
+        "proposal_lines": [
+          84,
+          88
+        ],
+        "sequence": [
+          "Create goal G with collection-level POST /goals/confirm and key Kcreate.",
+          "Delete G while its resume owner and shared requirements remain; remove goal revisions and all goal receipts as proposed.",
+          "An earlier duplicate Kcreate request with its original valid creation payload arrives; graph and requirements have not changed."
+        ],
+        "manual_derivation": "G and Kcreate no longer exist. The ordinary same-key lookup and global conflict checks cannot distinguish this duplicate from a fresh create. A 404 rule on DELETE /goals/G alone does not constrain the collection-level creation endpoint.",
+        "required_contract": "Define server-enforced anti-recreation and key reuse semantics after deletion and restart. A minimal non-content deletion/key marker is one option, but its fields, scope, retention and privacy deletion policy need explicit review. Do not rely on the client stopping retries.",
+        "execution": "not run"
+      }
+    ],
+    "product_boundary_note": {
+      "id": "NOTE-2B-001",
+      "source": "app/backend/review/online.py:rate rejects POLICY_FIXED; private questions have no own rating events",
+      "consequence": "Under proposed rules, a fixed-mode learner with only checkins/self-reported mastered cannot acquire ready status; private-only question evidence remains unknown even when public FSRS is enabled.",
+      "required_decision": "Disclose restricted/diagnostic paths and precise unavailable progression actions in P2B-02/03; do not silently enable FSRS, synthesize ratings, or add private scoring. This note does not override the pending product choices.",
+      "execution": "source inspection only"
+    }
+  },
+  "pending_user_decisions": [
+    {
+      "id": "P2B-01",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-02",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-03",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-04",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-05",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-06",
+      "status": "not confirmed by coordinator or user in this review"
+    },
+    {
+      "id": "P2B-07",
+      "status": "not confirmed by coordinator or user in this review"
+    }
+  ],
+  "missing_inputs": [
+    "specific role and level",
+    "reviewable JD or explicit custom requirements and source/date",
+    "must/nice priorities",
+    "public/private scope and owner",
+    "actual human path explanation labels"
+  ],
+  "independent_static_verification": {
+    "run_id": "20261201T150029534939Z-8bcb344d",
+    "date_singapore": "2026-12-01",
+    "nature": "independent static file/JSON/hash verification only",
+    "status": "matched",
+    "failures": [],
+    "submitted_manifest_files": 37,
+    "submitted_checksum_entries": 38,
+    "submitted_manifest_sha256": "b4559a0d5a01e1b6de8eb9df811a3b12c7a83ef967168c0d8b23e8fa57d07cef",
+    "submitted_checksums_sha256": "3f71cbe482dcc28b53369cf3a2bf5ee164e73ba57752371991fccbceb859fc49",
+    "protected_before_count": 308,
+    "current_source_files_checked": 310,
+    "changed_preexisting_paths": [
+      "PLANS.md"
+    ],
+    "D017_code_files_unchanged": 673,
+    "scenario_count": 58,
+    "unique_scenario_ids": 58,
+    "human_review_states": [
+      {
+        "decision": null,
+        "expected_origin": "AI_design",
+        "golden_label": false,
+        "reviewed_at": null,
+        "reviewer": null,
+        "status": "pending_human_review"
+      }
+    ],
+    "execution_states": [
+      {
+        "actual_output": null,
+        "metrics": "未测量",
+        "run_id": null,
+        "status": "未运行"
+      }
+    ],
+    "input_hashes": {
+      "app/docs/2b-learning-path-proposal.md": "6a5cbe9686cd15f08c9500e53ca832f7b8087956b852f527f542fb0106f899a8",
+      "app/docs/2b-path-scenarios-v1.json": "5032234114c6c54087fe20ab4edd70e5e1e3e5534a8f8ce7aa2f2aea50740bef",
+      "PLANS.md": "9206ef5ed8f7b627c56448c3077837e936c4e2b2426196f0633413389056bb41"
+    },
+    "business_tests_executed": false,
+    "application_imports": false,
+    "database_connections": false,
+    "experiments_executed": false,
+    "command": [
+      "D:\\桌面\\interview-trainer\\app\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:\\桌面\\interview-trainer\\app\\artifacts\\2b-review\\20261201T150029534939Z-8bcb344d\\verify_documents.py"
+    ]
+  },
+  "source_references": [
+    {
+      "path": "AGENTS.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/AGENTS.md",
+      "sha256": "eb661500e35e605ff99b751f7e5e1ced17c49fc6c92641e27c47949db625993e",
+      "matched": true
+    },
+    {
+      "path": "PLANS.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/PLANS.md",
+      "sha256": "168d28f514a301eaa41ecf23f8b71b9b11e4b5c014e133550bd594db87f1397c",
+      "matched": true
+    },
+    {
+      "path": "app/docs/architecture.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/architecture.md",
+      "sha256": "75badc53b85cf937cdcf54b800311a18d54821665228705bc11b09245b013468",
+      "matched": true
+    },
+    {
+      "path": "app/docs/behavior.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/behavior.md",
+      "sha256": "f674e6a9cefe573a46964765de2d6c90e1bb621297c7c9074933cde1cbf921b4",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-knowledge-proposal.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-knowledge-proposal.md",
+      "sha256": "0e0eb24da20ec1e4759944ddb2a7763db918e661fb21a6fb3ed55a37d5ceee3c",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-reacceptance.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-reacceptance.md",
+      "sha256": "6edb829e9350e3f3c538207f03dfbb4d1b3cba1dd3fc10c980babed4882a45e9",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-reacceptance-evidence.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-reacceptance-evidence.json",
+      "sha256": "af99f9322346cecf09da817c00fb3d3d68e56583698e95b1f07ffc23fcc6eba4",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-human-review-pending.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-human-review-pending.json",
+      "sha256": "0370f87d6d215104a34ab7cc4a14a5d6fea5403d3c3854a6f5ab40d680636a48",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-human-review-results-v1.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-human-review-results-v1.json",
+      "sha256": "33bf8fa2400205adcba97ddd0fbe787d31d5ece8ef26a58b4467bb0b6c6e6183",
+      "matched": true
+    },
+    {
+      "path": "app/docs/2a-review-samples.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/docs/2a-review-samples.json",
+      "sha256": "325597c5ec66d893c596476245404b6c5083fab34cbc50271c69186881ae248e",
+      "matched": true
+    },
+    {
+      "path": "examples/bank.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/examples/bank.json",
+      "sha256": "bf76733f19e81777d3e21cc7701f770c539f6cd20386e88e29e0734f2ddf43ce",
+      "matched": true
+    },
+    {
+      "path": "examples/notes/示例题库.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/examples/notes/示例题库.md",
+      "sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a",
+      "matched": true
+    },
+    {
+      "path": "examples/notes/示例简历.md",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/examples/notes/示例简历.md",
+      "sha256": "3f4279dd122601a837eea4a78bcebbf783c7d1fc0d797ba4e717955fef436cf7",
+      "matched": true
+    },
+    {
+      "path": "app/tests/fixtures/public-1a-v2.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/tests/fixtures/public-1a-v2.json",
+      "sha256": "b85f3f3d7d6e50510a78311e52f37abd82feec8b41ac8e75b75c4ceea4504667",
+      "matched": true
+    },
+    {
+      "path": "app/tests/fixtures/fsrs-public-paired-v1.json",
+      "observed_path": "app/artifacts/2b-proposal/20261201T1432233055828Z-2b-proposal-77cb62f0/inputs/app/tests/fixtures/fsrs-public-paired-v1.json",
+      "sha256": "4b16b4df2031c825ff7007fafdf69752d885ad9fbdcaff9437d543de233fe56d",
+      "matched": true
+    },
+    {
+      "path": "app/tests/test_review_public_reference.py",
+      "observed_path": "app/tests/test_review_public_reference.py",
+      "sha256": "fa8cd5d471029134670ae5e1bd9543278f3d9eda50adb05f15bca0add7320dda",
+      "matched": true
+    },
+    {
+      "path": "app/backend/review/fsrs_profile_v1.json",
+      "observed_path": "app/backend/review/fsrs_profile_v1.json",
+      "sha256": "d85daaf64e16fbe56444e45d040b6227585aa852c54ec48150eec5c778dd975e",
+      "matched": true
+    },
+    {
+      "path": "app/backend/knowledge/rules.py",
+      "observed_path": "app/backend/knowledge/rules.py",
+      "sha256": "7c050dc9b33bc8d4016f760bcceae987873822b012426f9b4a04d25e8be391ae",
+      "matched": true
+    },
+    {
+      "path": "app/backend/knowledge/service.py",
+      "observed_path": "app/backend/knowledge/service.py",
+      "sha256": "852520627d758bbf2e49ed554cd89e0f7035ff59e67fa24e9d344f71a7fb22c9",
+      "matched": true
+    },
+    {
+      "path": "app/backend/knowledge/provenance.py",
+      "observed_path": "app/backend/knowledge/provenance.py",
+      "sha256": "3404b78ab8fba5bb97517cfc05f89342ad6b0892c42cfd1f40ea31797302f508",
+      "matched": true
+    },
+    {
+      "path": "app/backend/review/online.py",
+      "observed_path": "app/backend/review/online.py",
+      "sha256": "1372dd31746a5396f4d8fbe858ba81a25e0fcbcecd5eb6adc6c5364aa2d72704",
+      "matched": true
+    },
+    {
+      "path": "app/backend/resume/service.py",
+      "observed_path": "app/backend/resume/service.py",
+      "sha256": "e57ca0fb0819a9c4327c6e12e695204978140bb02418ae0bc4e7f5a8afe8945c",
+      "matched": true
+    },
+    {
+      "path": "app/backend/images/full_backup.py",
+      "observed_path": "app/backend/images/full_backup.py",
+      "sha256": "65882bbd525258eddd5d50f077e829ca7f6482be36e70259566ab5d4d325e548",
+      "matched": true
+    },
+    {
+      "path": "app/backend/migrations/versions/0010_knowledge_relations.py",
+      "observed_path": "app/backend/migrations/versions/0010_knowledge_relations.py",
+      "sha256": "2b2f719f0055f8547e5de241e5d6fb1c88a10083af469c796f03a1364c45482d",
+      "matched": true
+    }
+  ],
+  "code_inspection": {
+    "migration_file_head": "0010",
+    "formal_database_head": "not queried",
+    "existing_scoring_policy": "fixed rejects new ratings with POLICY_FIXED; private questions have no own rating events",
+    "D017_code_map_files_unchanged": 673
+  },
+  "execution": {
+    "application": false,
+    "tests": false,
+    "algorithms": false,
+    "experiments": false,
+    "migrations": false,
+    "database_connections": false,
+    "dependency_install": false,
+    "external_model_calls": false,
+    "git_stage_or_commit": false
+  },
+  "metrics": {
+    "functional_results": "not measured",
+    "path_quality": "not measured",
+    "real_learning_benefit": "not measured",
+    "performance": "not measured"
+  },
+  "allowed_next_step": "revise proposal and add versioned design scenarios; then coordinator re-review and user decisions before any implementation",
+  "output_scope": [
+    "new coordinator review documents",
+    "append-only PLANS decision",
+    "new isolated documentation evidence"
+  ],
+  "evidence_root": "app/artifacts/2b-review/20261201T150029534939Z-8bcb344d",
+  "seal_verification": "app/artifacts/2b-review/20261201T150029534939Z-8bcb344d-seal-verification.json"
+}

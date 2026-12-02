@@ -1,0 +1,92 @@
+{
+  "packet_sha256": "01fb93cc8f961157678ae8594232ef273a191fc615abbd338261f2c123930c57",
+  "hash_rule": "SHA256 of canonical body, UTF-8/sorted keys/compact JSON",
+  "body": {
+    "format": "2a-real-human-semantic-review",
+    "version": 1,
+    "scope": "semantic labels only; no automatic publication or business DB write",
+    "source_query_date": "2026-11-30",
+    "reviewer": null,
+    "reviewed_at": null,
+    "items": [
+      {
+        "id": "HR-C01",
+        "type": "covers",
+        "from_endpoint": {
+          "type": "question",
+          "id": "q-1f4fbc530061fc355c94",
+          "title": "为什么需要结构化输出？"
+        },
+        "to_endpoint": {
+          "type": "knowledge",
+          "name": "模型结构化输出",
+          "domain": "llm-output",
+          "aliases": [
+            "结构化输出"
+          ]
+        },
+        "source": {
+          "file": "examples/notes/示例题库.md",
+          "lines": [
+            11,
+            13
+          ],
+          "file_sha256": "19325e730c59595131700865682f27c505dbcabfe6f46284f484a6daadc6021a"
+        },
+        "reason": "题面及答案说明字段解析、类型和必填项校验。",
+        "ambiguity": "不表示已覆盖JSON Schema/Pydantic等具体格式或库。",
+        "actual_label": null
+      },
+      {
+        "id": "HR-P01",
+        "type": "prerequisite",
+        "from_endpoint": {
+          "type": "knowledge",
+          "name": "Pydantic BaseModel模型定义",
+          "domain": "python-web",
+          "aliases": []
+        },
+        "to_endpoint": {
+          "type": "knowledge",
+          "name": "FastAPI基于Pydantic模型的请求体声明",
+          "domain": "python-web",
+          "aliases": []
+        },
+        "source": {
+          "url": "https://fastapi.tiangolo.com/tutorial/body/#create-your-data-model",
+          "section": "Create your data model",
+          "excerpt": "Then you declare your data model as a class that inherits from BaseModel.",
+          "excerpt_sha256": "8429a017cafb1f8b4d6276cf2fd02f1734a01f7125e74bd4984395b2a9e8aaee"
+        },
+        "reason": "官方教程先定义BaseModel子类，再将模型声明为请求体参数；此处建议将模型定义作为该特定声明方式的先修知识。",
+        "ambiguity": "这是待人工判断的学习先修；不声称所有HTTP请求体都需要Pydantic，官方另有Without Pydantic路径。",
+        "actual_label": null
+      },
+      {
+        "id": "HR-R01",
+        "type": "related_to",
+        "from_endpoint": {
+          "type": "knowledge",
+          "name": "FastAPI基于Pydantic模型的请求体声明",
+          "domain": "python-web",
+          "aliases": []
+        },
+        "to_endpoint": {
+          "type": "knowledge",
+          "name": "FastAPI响应模型声明",
+          "domain": "python-web",
+          "aliases": []
+        },
+        "source": {
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+          "section": "Response Model - Return Type",
+          "excerpt": "the same way you would for input data",
+          "excerpt_sha256": "5dd8ec7a9c0aaf4feaad577fe05026753fdf7dc2024f5a67a3e5bd0e02ac4052"
+        },
+        "reason": "官方响应模型文档直接与输入参数的类型声明方式比较，二者共享模型/类型校验概念，提议无向相关。",
+        "ambiguity": "不表示两者相同，也不推断任何学习先后或自动成为prerequisite。",
+        "actual_label": null
+      }
+    ]
+  }
+}
